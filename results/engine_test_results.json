@@ -1,0 +1,585 @@
+{
+ "commit": "47a3ce9e386965424af4c2d55ac05ec7a0211874",
+ "code_tree_dirty_vs_commit": false,
+ "executed_at": "2026-11-24T02:25:53",
+ "runner": "pytest 7.4.4",
+ "python": "3.13.9",
+ "command": "PYTHONPATH=src python -m pytest -v -p no:cacheprovider --junitxml=results/engine_tests_junit.xml",
+ "summary": {
+  "tests": 104,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "time": 4.468
+ },
+ "by_file": {
+  "tests.test_arithmetic": {
+   "passed": 12,
+   "failed": 0,
+   "skipped": 0
+  },
+  "tests.test_golden_pos": {
+   "passed": 11,
+   "failed": 0,
+   "skipped": 0
+  },
+  "tests.test_golden_s14": {
+   "passed": 18,
+   "failed": 0,
+   "skipped": 0
+  },
+  "tests.test_gstin": {
+   "passed": 6,
+   "failed": 0,
+   "skipped": 0
+  },
+  "tests.test_independence": {
+   "passed": 5,
+   "failed": 0,
+   "skipped": 0
+  },
+  "tests.test_property_regression": {
+   "passed": 7,
+   "failed": 0,
+   "skipped": 0
+  },
+  "tests.test_rates": {
+   "passed": 12,
+   "failed": 0,
+   "skipped": 0
+  },
+  "tests.test_rule46": {
+   "passed": 23,
+   "failed": 0,
+   "skipped": 0
+  },
+  "tests.test_schema_and_ambiguity": {
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0
+  }
+ },
+ "cases": [
+  {
+   "id": "tests.test_arithmetic::test_line_arithmetic_error",
+   "status": "passed",
+   "time_s": 0.003
+  },
+  {
+   "id": "tests.test_arithmetic::test_discount_is_respected",
+   "status": "passed",
+   "time_s": 0.003
+  },
+  {
+   "id": "tests.test_arithmetic::test_tax_amount_error",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_arithmetic::test_grand_total_tolerance_boundary[0.9-False]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_arithmetic::test_grand_total_tolerance_boundary[1.0-False]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_arithmetic::test_grand_total_tolerance_boundary[1.5-True]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_arithmetic::test_grand_total_tolerance_boundary[-2.0-True]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_arithmetic::test_column_total_error",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_arithmetic::test_cgst_sgst_unequal",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_arithmetic::test_round_off_excessive_is_warn_only",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_arithmetic::test_amount_in_words_inconsistent_is_info",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_arithmetic::test_other_charges_need_review_not_error",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_pos::test_s8_intra_state_cgst_sgst_passes",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_pos::test_s7_inter_state_igst_passes",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_pos::test_s10_1_b_bill_to_ship_to_pos_is_bill_to_state",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_pos::test_s10_1_b_igst_charged_on_bill_to_ship_to_is_wrong",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_pos::test_s10_1_b_bill_to_other_state_ship_to_supplier_state_is_inter",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_pos::test_declared_pos_mismatch_is_error",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_pos::test_wrong_tax_type_intra_with_igst",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_pos::test_dispatch_from_other_state_needs_review",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_pos::test_ut_without_legislature_needs_review",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_pos::test_delivery_assumption_is_reported",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_pos::test_supplier_state_unknown_needs_review",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_s14::test_s14_six_cases[s14(a)(i)   supplied before; invoice+payment after -> new-S0-I0-P0-1-CGST_s14_a_i]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_s14::test_s14_six_cases[s14(a)(ii)  supplied before; invoice before, payment after -> old-S1-I1-P1-0-CGST_s14_a_ii]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_s14::test_s14_six_cases[s14(a)(iii) supplied before; payment before, invoice after -> old-S2-I2-P2-0-CGST_s14_a_iii]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_s14::test_s14_six_cases[s14(b)(i)   supplied after; invoice before, payment after -> new-S3-I3-P3-1-CGST_s14_b_i]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_s14::test_s14_six_cases[s14(b)(ii)  supplied after; invoice+payment before -> old-S4-I4-P4-0-CGST_s14_b_ii]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_s14::test_s14_six_cases[s14(b)(iii) supplied after; payment before, invoice after -> new-S5-I5-P5-1-CGST_s14_b_iii]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_s14::test_s14_six_cases[s12 all before -> old-S6-I6-P6-0-CGST_s12]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_s14::test_s14_six_cases[s12 all after -> new-S7-I7-P7-1-CGST_s12]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_golden_s14::test_missing_supply_date_that_decides_outcome_abstains",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_s14::test_missing_date_that_does_not_matter_is_resolved",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_s14::test_far_invoice_unknown_dates_bounded_by_window_with_assumption",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_s14::test_missing_invoice_date",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_s14::test_fourth_working_day_after_change",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_s14::test_receipt_is_earlier_of_book_and_bank",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_s14::test_proviso_late_bank_credit_makes_bank_date_receipt",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_s14::test_proviso_unresolved_without_holiday_calendar",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_s14::test_proviso_resolved_with_explicit_calendar",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_s14::test_proviso_holiday_shifts_fourth_working_day",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_gstin::test_make_produces_valid_checksum_and_fictional_marker",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_gstin::test_any_single_char_change_breaks_checksum",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_gstin::test_structure_rejects_bad_state_and_shape",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_gstin::test_engine_flags_checksum_and_structure",
+   "status": "passed",
+   "time_s": 0.002
+  },
+  {
+   "id": "tests.test_gstin::test_non_fictional_gstin_needs_review_in_fictional_mode",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_gstin::test_gstin_state_mismatch_warn",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_independence::test_verifier_does_not_import_generator",
+   "status": "passed",
+   "time_s": 0.002
+  },
+  {
+   "id": "tests.test_independence::test_generator_does_not_import_engine_or_verifier",
+   "status": "passed",
+   "time_s": 0.028
+  },
+  {
+   "id": "tests.test_independence::test_verifier_never_reads_meta",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_independence::test_hidden_split_is_gitignored",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_independence::test_llm_client_restricted_to_cached_models",
+   "status": "passed",
+   "time_s": 0.002
+  },
+  {
+   "id": "tests.test_property_regression::test_property_random_clean_invoices_pass",
+   "status": "passed",
+   "time_s": 0.097
+  },
+  {
+   "id": "tests.test_property_regression::test_property_any_taxable_perturbation_over_tolerance_is_caught",
+   "status": "passed",
+   "time_s": 0.069
+  },
+  {
+   "id": "tests.test_property_regression::test_property_engine_is_deterministic",
+   "status": "passed",
+   "time_s": 0.031
+  },
+  {
+   "id": "tests.test_property_regression::test_property_inter_intra_follow_states",
+   "status": "passed",
+   "time_s": 0.031
+  },
+  {
+   "id": "tests.test_property_regression::test_regression_generator_verifier_agreement_and_determinism",
+   "status": "passed",
+   "time_s": 0.962
+  },
+  {
+   "id": "tests.test_property_regression::test_regression_generated_gstins_are_fictional",
+   "status": "passed",
+   "time_s": 0.043
+  },
+  {
+   "id": "tests.test_property_regression::test_rules_parser_roundtrip_on_clean_template",
+   "status": "passed",
+   "time_s": 0.014
+  },
+  {
+   "id": "tests.test_rates::test_unverified_rows_not_loaded",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rates::test_pre_regime_dates_unverified",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rates::test_4012_transition_and_guard",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rates::test_invoice_date_alone_after_change_abstains",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rates::test_engine_rate_mismatch_after_change",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rates::test_engine_new_rate_accepted_after_change",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rates::test_non_tractor_retread_keeps_18_after_change",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rates::test_engine_old_rate_case_b_ii",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rates::test_engine_rate_transition_missing_supply_date",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rates::test_unknown_hsn_needs_review",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rates::test_guard_fact_missing_when_description_absent",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rates::test_rate_table_version_is_content_hash",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rule46::test_clean_invoice_passes_and_reports_unassessed",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_missing_invoice_number",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_invalid_invoice_number[INV 001]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_invalid_invoice_number[AAAAAAAAAAAAAAAAA]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_invalid_invoice_number[INV#12]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_invalid_invoice_number[INV_12]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_valid_invoice_number[INV/001/26]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_valid_invoice_number[AAAAAAAAAAAAAAAA]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_valid_invoice_number[KV-895]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_valid_invoice_number[1]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_missing_rcm_flag_is_error_r46p",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_missing_hsn_has_line_index",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_interstate_missing_pos",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_intrastate_missing_pos_is_not_flagged",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_missing_date",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_every_finding_has_rule_ref",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_out_of_scope_suppresses_findings[kw0-REVERSE_CHARGE_YES]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_out_of_scope_suppresses_findings[kw1-SEZ]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_out_of_scope_suppresses_findings[kw2-EXPORT]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_out_of_scope_suppresses_findings[kw3-E_INVOICE_IRN]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_out_of_scope_suppresses_findings[kw4-SERVICES_PRESENT]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_out_of_scope_suppresses_findings[kw5-DOC_TYPE_BILL_OF_SUPPLY]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rule46::test_out_of_scope_suppresses_findings[kw6-DOC_TYPE_CREDIT_NOTE]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_schema_and_ambiguity::test_valid_extraction_has_no_schema_errors",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_schema_and_ambiguity::test_invalid_structures_rejected[<lambda>0]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_schema_and_ambiguity::test_invalid_structures_rejected[<lambda>1]",
+   "status": "passed",
+   "time_s": 0.002
+  },
+  {
+   "id": "tests.test_schema_and_ambiguity::test_invalid_structures_rejected[<lambda>2]",
+   "status": "passed",
+   "time_s": 0.002
+  },
+  {
+   "id": "tests.test_schema_and_ambiguity::test_invalid_structures_rejected[<lambda>3]",
+   "status": "passed",
+   "time_s": 0.002
+  },
+  {
+   "id": "tests.test_schema_and_ambiguity::test_invalid_structures_rejected[<lambda>4]",
+   "status": "passed",
+   "time_s": 0.002
+  },
+  {
+   "id": "tests.test_schema_and_ambiguity::test_invalid_structures_rejected[<lambda>5]",
+   "status": "passed",
+   "time_s": 0.002
+  },
+  {
+   "id": "tests.test_schema_and_ambiguity::test_invalid_structures_rejected[<lambda>6]",
+   "status": "passed",
+   "time_s": 0.002
+  },
+  {
+   "id": "tests.test_schema_and_ambiguity::test_ambiguous_ship_to_without_state_abstains",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_schema_and_ambiguity::test_bank_proviso_unresolved_abstains",
+   "status": "passed",
+   "time_s": 0.003
+  }
+ ],
+ "raw_stdout_file": "results/engine_tests_stdout.txt"
+}
