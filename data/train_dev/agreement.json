@@ -1,0 +1,10 @@
+{
+ "summary": {
+  "n": 1000,
+  "arith_agree": 1000,
+  "full_agree": 1000,
+  "arith_agreement_rate": 1.0,
+  "full_agreement_rate": 1.0
+ },
+ "disagreements": []
+}

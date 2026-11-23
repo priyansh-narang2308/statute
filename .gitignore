@@ -1,0 +1,52 @@
+# ---- NEVER COMMIT / UPLOAD ----
+# Hidden test split: local only.
+data/hidden/
+
+# ---- Regenerable data (byte-identical from seeds via scripts/build_datasets.py) ----
+# Keep only the small files that pin each split down: MANIFEST.json (sha256 per split),
+# headroom_ids.txt (frozen Stage-0 subset), agreement.json, quarantine.txt.
+data/*/texts/
+data/*/clean/
+data/*/meta/
+data/*/verify/
+# Prepared SFT export (regenerable via scripts/export_sft.py; uploading needs approval).
+data/sft/
+
+# ---- Python / tooling caches ----
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+
+# ---- OS / editor ----
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# ---- Secrets and local config ----
+.env
+.env.*
+*.key
+.claude/settings.local.json
+
+# ---- Model weights and large binaries (never in git) ----
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# ---- Run-time scratch ----
+results/stage0/tuning/
+results/stage0/**/raw_hidden/
+*.log.tmp
+
+# Raw per-item model outputs: kept locally, shipped as one archive (results/stage0_raw.tar.gz).
+results/stage0/*/raw/
+results/engine_tests_junit.xml

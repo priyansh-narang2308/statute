@@ -1,0 +1,244 @@
+{
+  "$defs": {
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "line_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Index"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected"
+        },
+        "found": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Found"
+        },
+        "rule_ref": {
+          "title": "Rule Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "field",
+        "rule_ref"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "PlaceOfSupply": {
+      "additionalProperties": false,
+      "properties": {
+        "state_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State Code"
+        },
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        },
+        "declared": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Declared"
+        }
+      },
+      "required": [
+        "basis"
+      ],
+      "title": "PlaceOfSupply",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "ERROR",
+        "WARN",
+        "INFO"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "TaxType": {
+      "enum": [
+        "INTRA_CGST_SGST",
+        "INTRA_CGST_UTGST",
+        "INTER_IGST",
+        "UNDETERMINED"
+      ],
+      "title": "TaxType",
+      "type": "string"
+    },
+    "TimeOfSupply": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_applied": {
+          "title": "Rule Applied",
+          "type": "string"
+        },
+        "rate_version_dates": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rate Version Dates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule_applied"
+      ],
+      "title": "TimeOfSupply",
+      "type": "object"
+    },
+    "Verdict": {
+      "enum": [
+        "PASS_CHECKED_SUBSET",
+        "ISSUES_FOUND",
+        "NEEDS_REVIEW",
+        "OUT_OF_SCOPE"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "audit_output.v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "rules_version": {
+      "title": "Rules Version",
+      "type": "string"
+    },
+    "verdict": {
+      "$ref": "#/$defs/Verdict"
+    },
+    "tax_type": {
+      "$ref": "#/$defs/TaxType",
+      "default": "UNDETERMINED"
+    },
+    "place_of_supply": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PlaceOfSupply"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "time_of_supply": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TimeOfSupply"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "needs_review_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Needs Review Reasons",
+      "type": "array"
+    },
+    "out_of_scope_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Out Of Scope Reasons",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "unassessed_particulars": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unassessed Particulars",
+      "type": "array"
+    }
+  },
+  "required": [
+    "engine_version",
+    "rules_version",
+    "verdict"
+  ],
+  "title": "Audit",
+  "type": "object",
+  "$id": "gst-audit/audit_output.v2"
+}

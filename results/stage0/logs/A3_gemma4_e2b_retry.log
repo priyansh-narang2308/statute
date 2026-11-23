@@ -1,0 +1,41 @@
+[A3 gemma4:e2b] 10/120
+[A3 gemma4:e2b] 20/120
+[A3 gemma4:e2b] 30/120
+[A3 gemma4:e2b] 40/120
+[A3 gemma4:e2b] 50/120
+[A3 gemma4:e2b] 60/120
+[A3 gemma4:e2b] 70/120
+[A3 gemma4:e2b] 80/120
+[A3 gemma4:e2b] 90/120
+[A3 gemma4:e2b] 100/120
+[A3 gemma4:e2b] 110/120
+[A3 gemma4:e2b] 120/120
+{
+ "n": 120,
+ "M1_field_accuracy": 0.7833,
+ "M2_required_field_f1": 0.9378,
+ "M3_code_macro_f1": 0.2639,
+ "M4_invoice_exact": 0.0833,
+ "verdict_accuracy": 0.325,
+ "M5_false_positive_rate": 0.4681,
+ "M6_false_negative_rate": 0.0,
+ "M7_json_validity": 0.9667,
+ "M7_schema_validity": 0.0,
+ "M8_abstention_precision": 0.2698,
+ "M8_abstention_recall": 0.7391,
+ "M9_noise_delta_exact": -0.0183,
+ "mean_wall_s": 18.54,
+ "manifest": {
+  "arm": "A3",
+  "model": "gemma4:e2b",
+  "split": "data/dev",
+  "n_ids": 120,
+  "seed": 0,
+  "prompt_hash": "a0416c2e535e",
+  "prompt_hash_v2": "5a0e1fbd4cd1",
+  "engine_version": "0.2.0",
+  "python": "3.13.9",
+  "finished": "2026-11-24T02:20:02",
+  "ollama_version": "ollama version is 0.40.16"
+ }
+}

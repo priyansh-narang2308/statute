@@ -1,0 +1,51 @@
+rank|name|country|model|size|dataset|alignment|task_win|domain_win|norm_score|percentile|links
+1|Janani R S|India|llama_4_scout_17b_16|100 → 19.9K|aiml_interview_prep|No|80.7|88|2.50|100|
+2|Ahmed|United Kingdom|llama_4_scout_17b_16|858 → 14.6K|uk_student_careers_assistant|No|83.9|87.5|2.41|100|
+3|Carson|India|nvidia_nemotron_3_su|12K|logic_step_verification_12k|No|99.2|86.7|2.30|100|
+4|Mistree|United States|mixtral_8x7b_instruc|20K → 26K|resonant_field_dialogues|Yes|87.6|84|2.22|99|
+5|Sanjiv|United Kingdom|llama_3_3_70b_instru|13.7K → 62.7K|neuro_medical_specialty_qa|No|88.2|88|2.19|99|
+6|Stella|United Kingdom|qwen3_4b_base|1.2K → 32.1K|Stella weather multi-hazard v2|No|80|83.8|2.15|99|
+7|Carson|India|nvidia_nemotron_3_su|25K|code25k_open_seed_nemotron|No|79.5|85.4|1.95|99|
+8|Prashant|India|qwen3_4b_base|1.3K → 27.9K|aarambh_followup_delay_pred|No|77.4|77.8|1.93|99|
+9|Mohan Nimbhore|India|llama_3_3_70b_instru|1 → 30K|whycode_hackathon_prompts|No|87.3|86.5|1.87|98|
+10|Carson|India|nvidia_nemotron_3_su|24K|language_flores_enx_open_seed_nemotron|No|80.5|97.9|1.84|98|
+11|Alex|United Kingdom|mixtral_8x7b_instruc|10.8K → 18K|scope3-ledger-classifier-v6-11k|No|91|81|1.79|98|
+12|Dhruv|United States|nvidia_nemotron_3_su|9.7K → 10K|clinical_soa_notes|No|83.4|88.7|1.73|98|
+13|Carson|India|nvidia_nemotron_3_su|19.4K|agriculture_open_seed_nemotron|No|87.2|86.1|1.73|98|
+14|Carson|India|nvidia_nemotron_3_su|12.9K|general_jev_rep_open_seed_nemotron|No|89.9|93.8|1.66|97|
+15|Vinod Anbalagan|Canada|nvidia_nemotron_3_su|12K|medical_qa_pairs|No|92|87.9|1.62|97|
+16|Vinod Anbalagan|Canada|nvidia_nemotron_3_su|572 → 9K|Translation sentence-level MT|No|84.1|96.9|1.56|97|HF
+17|Flamingo|Austria|llama_3_3_70b_instru|1K → 27.9K|invented_tech_qa|No|66.2|83.7|1.54|97|
+18|Carson|India|nvidia_nemotron_3_su|17.7K|writing_open_seed_nemotron|No|96.3|85.3|1.52|97|
+19|Carson|India|llama_3_3_70b_instru|2.1K → 2.8K|pop_growth_chart_qa|No|84.6|85.9|1.48|96|
+20|TeddyRo|United States|qwen3_4b_base|500 → 1.1K|btc_headline_sentiment|No|71.4|77.5|1.48|96|
+21|Carson|India|nvidia_nemotron_3_su|13.1K|personal_finance_open_seed_nemotron|No|78.8|92.2|1.46|96|
+22|Alan|United States|qwen3_4b_base|1K → 19.8K|support_ticket_classification|No|73|83|1.43|96|
+23|Prathmesh Adsod|India|llama_3_3_70b_instru|10K|BondShift Organic Chemistry|No|97.6|85.7|1.43|96|
+24|Grold|Kenya|llama_3_3_70b_instru|3.2K → 28K|crop_diagnosis_reasoning|No|80.7|83.5|1.43|95|
+25|Emma|United States|llama_4_scout_17b_16|41 → 1K|autoscientist_train|No|80.9|83|1.40|95|
+26|Vinod Anbalagan|Canada|llama_3_3_70b_instru|6.1K|multi_lang_coding_tasks|No|70.8|75.5|1.38|95|
+27|Dakshesh Verma|India|llama_3_3_70b_instru|651 → 27.9K|embedded_systems_qa|No|85.4|75.5|1.38|95|HF;Kaggle
+28|Grold|Kenya|llama_3_3_70b_instru|3.4K → 27.2K|financial_reasoning_qa|No|90.2|89|1.38|95|
+29|Bharath t|India|llama_4_scout_17b_16|1 → 22K|studenthub_project_specs|No|63.9|74.5|1.37|94|
+30|mabera|Nigeria|nvidia_nemotron_3_su|16 → 27.9K|co2_claim_verification|No|85.7|85.7|1.37|94|
+31|Carson|India|nvidia_nemotron_3_su|20K|market_headlines_open_seed_nemotron|No|99.5|82.9|1.37|94|
+32|Carson|India|nvidia_nemotron_3_su|14K|hr_open_seed_nemotron|No|99.5|84.9|1.35|94|
+33|Akhand|India|mixtral_8x7b_instruc|443 → 28.2K|india_sector_sentiment|No|90.9|77.3|1.32|94|
+34|Dhruv|United States|nvidia_nemotron_3_su|20K|reddit_personal_finance_qa|No|88.2|91|1.31|94|
+35|Prathmesh Adsod|India|llama_3_3_70b_instru|31K|mrketing data 30k|No|94.9|83.5|1.27|93|
+36|Carson|India|nvidia_nemotron_3_su|12K|medical_open_seed_nemotron|No|85.1|84.7|1.21|93|
+37|Shubham Yadav|India|qwen3_4b_base|19.9K|hindi-payment-safety-train.csv|No|76.1|76|1.21|93|
+38|Sara Hooker|United States|llama_3_3_70b_instru|10K → 31.1K|cosmopedia-v2|No|89.3|83.5|1.21|93|
+39|Flamingo|Austria|llama_3_3_70b_instru|1.9K → 8.8K|agronomy_qa_pairs|No|65.7|81.5|1.21|93|
+40|Arya Garg|United States|qwen3_5_0_8b|1K|gnu_prolog_predicate_tasks|No|92.2|55.6|1.20|92|
+41|Carson|India|nvidia_nemotron_3_su|20K|marketing_redraw_c2|No|94.3|82.2|1.20|92|
+42|kbird.ai|United States|qwen3_5_4b|1K|agent_covert_signal_detection|No|50|57|1.19|92|
+43|Carson|India|nvidia_nemotron_3_su|15K|news_open_seed_nemotron|No|96.9|83.3|1.18|92|
+44|Sara Hooker|United States|llama_3_3_70b_instru|1K → 27.5K|security_policy_qa_pairs|No|69.9|80|1.18|92|
+45|Mansi|India|llama_3_3_70b_instru|45 → 18.8K|hiring_question_compliance|No|74.9|82|1.15|91|
+46|Ken|Canada|mixtral_8x7b_instruc|4.4K → 28.1K|omni_math_olympiad|No|81.2|68.5|1.14|91|
+47|kongclaves|Nigeria|nvidia_nemotron_3_su|14K|cooking_open_hermes_nemotron|No|85.5|84.9|1.14|91|
+48|Grold|Kenya|nvidia_nemotron_3_su|27.9K → 11.1K|math_logic_verification_pairs (augmented)|No|86.1|89.4|1.13|91|HF;Kaggle
+49|Mansi|India|llama_4_scout_17b_16|10K → 28K|chart_misleading_patterns|No|63.4|82.1|1.13|91|HF
+50|Grold|Kenya|llama_3_3_70b_instru|3K → 28K|formal_step_verification|No|56|73|1.09|90|

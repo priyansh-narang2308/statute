@@ -1,0 +1,40 @@
+[A2 gemma4:e2b] 10/120
+[A2 gemma4:e2b] 20/120
+[A2 gemma4:e2b] 30/120
+[A2 gemma4:e2b] 40/120
+[A2 gemma4:e2b] 50/120
+[A2 gemma4:e2b] 60/120
+[A2 gemma4:e2b] 70/120
+[A2 gemma4:e2b] 80/120
+[A2 gemma4:e2b] 90/120
+[A2 gemma4:e2b] 100/120
+[A2 gemma4:e2b] 110/120
+[A2 gemma4:e2b] 120/120
+{
+ "n": 120,
+ "M1_field_accuracy": null,
+ "M2_required_field_f1": null,
+ "M3_code_macro_f1": 0.0857,
+ "M4_invoice_exact": 0.0167,
+ "verdict_accuracy": 0.4083,
+ "M5_false_positive_rate": 0.8298,
+ "M6_false_negative_rate": 0.18,
+ "M7_json_validity": 1.0,
+ "M7_schema_validity": 1.0,
+ "M8_abstention_precision": null,
+ "M8_abstention_recall": 0.0,
+ "M9_noise_delta_exact": 0.011,
+ "mean_wall_s": 3.41,
+ "manifest": {
+  "arm": "A2",
+  "model": "gemma4:e2b",
+  "split": "data/dev",
+  "n_ids": 120,
+  "seed": 0,
+  "prompt_hash": "a0416c2e535e",
+  "engine_version": "0.2.0",
+  "python": "3.13.9",
+  "finished": "2026-11-24T01:09:17",
+  "ollama_version": "ollama version is 0.40.16"
+ }
+}

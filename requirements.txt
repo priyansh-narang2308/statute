@@ -1,0 +1,5 @@
+# Exact versions used for the Phase 3 runs (Python 3.13, macOS arm64).
+pydantic==2.14.2
+jsonschema==4.25.0
+pytest==7.4.4
+requests==2.31.0

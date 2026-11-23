@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gst-audit/generator_metadata.v1",
+  "title": "Generator-side record. Stored in a SEPARATE file (meta/), never read by the verifier.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "split", "seed", "template_id", "noise_ops", "injected_defects", "intended_verdict", "facts", "generator_version"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^inv_[a-z0-9]{12}$"},
+    "split": {"enum": ["train", "dev", "hidden_test"]},
+    "seed": {"type": "integer"},
+    "template_id": {"type": "string"},
+    "noise_ops": {"type": "array", "items": {"enum": ["OCR_CONFUSABLES", "COLUMN_MERGE", "LINE_WRAP", "HINGLISH_LABELS", "INDIAN_DIGIT_GROUPING", "DATE_FORMAT_VARIANT", "DROP_LABEL", "EXTRA_BOILERPLATE", "WHITESPACE_JITTER"]}},
+    "injected_defects": {"type": "array", "items": {"type": "string"}},
+    "intended_verdict": {"enum": ["PASS_CHECKED_SUBSET", "ISSUES_FOUND", "NEEDS_REVIEW", "OUT_OF_SCOPE"]},
+    "facts": {"type": "object", "description": "Ground-truth extraction.v1 object (values only), used to score extraction"},
+    "generator_version": {"type": "string"}
+  }
+}

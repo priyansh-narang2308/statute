@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gst-audit/extraction.v1",
+  "title": "Model output: extracted invoice facts (ML side only, no judgements)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "doc_type", "scope_flags", "supplier", "recipient", "invoice", "lines", "totals", "missing_facts", "ambiguities"],
+  "properties": {
+    "schema_version": {"const": "extraction.v1"},
+    "doc_type": {"enum": ["TAX_INVOICE", "BILL_OF_SUPPLY", "CREDIT_NOTE", "DEBIT_NOTE", "E_INVOICE_WITH_IRN", "OTHER", "UNKNOWN"]},
+    "scope_flags": {
+      "type": "array",
+      "items": {"enum": ["SERVICES_PRESENT", "EXPORT", "IMPORT", "SEZ", "REVERSE_CHARGE_YES", "B2C", "MARGIN_SCHEME", "CESS_PRESENT", "COMPOSITE_OR_MIXED"]},
+      "uniqueItems": true
+    },
+    "supplier": {"$ref": "#/$defs/party"},
+    "recipient": {"$ref": "#/$defs/party"},
+    "invoice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "issue_date", "supply_date", "payment_date", "place_of_supply_state_code", "delivery_state_code", "reverse_charge_flag_present", "reverse_charge"],
+      "properties": {
+        "number": {"$ref": "#/$defs/str_field"},
+        "issue_date": {"$ref": "#/$defs/date_field"},
+        "supply_date": {"$ref": "#/$defs/date_field"},
+        "payment_date": {"$ref": "#/$defs/date_field"},
+        "place_of_supply_state_code": {"$ref": "#/$defs/state_field"},
+        "delivery_state_code": {"$ref": "#/$defs/state_field"},
+        "reverse_charge_flag_present": {"type": "boolean"},
+        "reverse_charge": {"type": ["boolean", "null"]}
+      }
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description", "hsn", "qty", "unit", "unit_price", "discount", "taxable_value", "cgst_rate", "cgst_amt", "sgst_rate", "sgst_amt", "igst_rate", "igst_amt"],
+        "properties": {
+          "description": {"$ref": "#/$defs/str_field"},
+          "hsn": {"$ref": "#/$defs/str_field"},
+          "qty": {"$ref": "#/$defs/num_field"},
+          "unit": {"$ref": "#/$defs/str_field"},
+          "unit_price": {"$ref": "#/$defs/num_field"},
+          "discount": {"$ref": "#/$defs/num_field"},
+          "taxable_value": {"$ref": "#/$defs/num_field"},
+          "cgst_rate": {"$ref": "#/$defs/num_field"},
+          "cgst_amt": {"$ref": "#/$defs/num_field"},
+          "sgst_rate": {"$ref": "#/$defs/num_field"},
+          "sgst_amt": {"$ref": "#/$defs/num_field"},
+          "igst_rate": {"$ref": "#/$defs/num_field"},
+          "igst_amt": {"$ref": "#/$defs/num_field"}
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["taxable_total", "cgst_total", "sgst_total", "igst_total", "round_off", "grand_total", "amount_in_words_value"],
+      "properties": {
+        "taxable_total": {"$ref": "#/$defs/num_field"},
+        "cgst_total": {"$ref": "#/$defs/num_field"},
+        "sgst_total": {"$ref": "#/$defs/num_field"},
+        "igst_total": {"$ref": "#/$defs/num_field"},
+        "round_off": {"$ref": "#/$defs/num_field"},
+        "grand_total": {"$ref": "#/$defs/num_field"},
+        "amount_in_words_value": {"$ref": "#/$defs/num_field"}
+      }
+    },
+    "missing_facts": {
+      "type": "array",
+      "items": {"enum": ["SUPPLIER_GSTIN", "RECIPIENT_GSTIN", "INVOICE_NUMBER", "ISSUE_DATE", "SUPPLY_DATE", "PAYMENT_DATE", "DELIVERY_LOCATION", "PLACE_OF_SUPPLY", "HSN", "QTY_OR_UNIT", "TAX_RATE", "TAX_AMOUNT", "TAXABLE_VALUE", "REVERSE_CHARGE_FLAG"]},
+      "uniqueItems": true
+    },
+    "ambiguities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "kind", "note"],
+        "properties": {
+          "field": {"type": "string", "maxLength": 64},
+          "kind": {"enum": ["MULTIPLE_CANDIDATES", "ILLEGIBLE", "BILL_TO_SHIP_TO_DIFFER", "CONFLICTING_VALUES", "UNIT_UNCLEAR"]},
+          "note": {"type": "string", "maxLength": 200}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "conf": {"type": "number", "minimum": 0, "maximum": 1},
+    "evidence": {"type": ["string", "null"], "maxLength": 160, "description": "Verbatim span copied from the input; null if absent"},
+    "str_field": {"type": "object", "additionalProperties": false, "required": ["value", "evidence", "conf"], "properties": {"value": {"type": ["string", "null"]}, "evidence": {"$ref": "#/$defs/evidence"}, "conf": {"$ref": "#/$defs/conf"}}},
+    "num_field": {"type": "object", "additionalProperties": false, "required": ["value", "evidence", "conf"], "properties": {"value": {"type": ["number", "null"]}, "evidence": {"$ref": "#/$defs/evidence"}, "conf": {"$ref": "#/$defs/conf"}}},
+    "date_field": {"type": "object", "additionalProperties": false, "required": ["value", "evidence", "conf"], "properties": {"value": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}, "evidence": {"$ref": "#/$defs/evidence"}, "conf": {"$ref": "#/$defs/conf"}}},
+    "state_field": {"type": "object", "additionalProperties": false, "required": ["value", "evidence", "conf"], "properties": {"value": {"type": ["string", "null"], "pattern": "^\\d{2}$"}, "evidence": {"$ref": "#/$defs/evidence"}, "conf": {"$ref": "#/$defs/conf"}}},
+    "party": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "address", "state_code", "gstin"],
+      "properties": {
+        "name": {"$ref": "#/$defs/str_field"},
+        "address": {"$ref": "#/$defs/str_field"},
+        "state_code": {"$ref": "#/$defs/state_field"},
+        "gstin": {"$ref": "#/$defs/str_field"}
+      }
+    }
+  }
+}

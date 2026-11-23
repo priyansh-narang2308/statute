@@ -1,0 +1,40 @@
+[A3 qwen3.5:2b] 10/120
+[A3 qwen3.5:2b] 20/120
+[A3 qwen3.5:2b] 30/120
+[A3 qwen3.5:2b] 40/120
+[A3 qwen3.5:2b] 50/120
+[A3 qwen3.5:2b] 60/120
+[A3 qwen3.5:2b] 70/120
+[A3 qwen3.5:2b] 80/120
+[A3 qwen3.5:2b] 90/120
+[A3 qwen3.5:2b] 100/120
+[A3 qwen3.5:2b] 110/120
+[A3 qwen3.5:2b] 120/120
+{
+ "n": 120,
+ "M1_field_accuracy": 0.5763,
+ "M2_required_field_f1": 0.8049,
+ "M3_code_macro_f1": 0.3909,
+ "M4_invoice_exact": 0.0917,
+ "verdict_accuracy": 0.3167,
+ "M5_false_positive_rate": 0.617,
+ "M6_false_negative_rate": 0.0,
+ "M7_json_validity": 1.0,
+ "M7_schema_validity": 0.1083,
+ "M8_abstention_precision": 0.2222,
+ "M8_abstention_recall": 0.4348,
+ "M9_noise_delta_exact": -0.1044,
+ "mean_wall_s": 31.63,
+ "manifest": {
+  "arm": "A3",
+  "model": "qwen3.5:2b",
+  "split": "data/dev",
+  "n_ids": 120,
+  "seed": 0,
+  "prompt_hash": "a0416c2e535e",
+  "engine_version": "0.2.0",
+  "python": "3.13.9",
+  "finished": "2026-11-24T01:02:26",
+  "ollama_version": "ollama version is 0.40.16"
+ }
+}

@@ -1,0 +1,664 @@
+{
+  "$defs": {
+    "Ambiguity": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "maxLength": 64,
+          "title": "Field",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/AmbiguityKind"
+        }
+      },
+      "required": [
+        "field",
+        "kind"
+      ],
+      "title": "Ambiguity",
+      "type": "object"
+    },
+    "AmbiguityKind": {
+      "enum": [
+        "MULTIPLE_CANDIDATES",
+        "ILLEGIBLE",
+        "CONFLICTING_VALUES"
+      ],
+      "title": "AmbiguityKind",
+      "type": "string"
+    },
+    "Charge": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount"
+        }
+      },
+      "title": "Charge",
+      "type": "object"
+    },
+    "DocType": {
+      "enum": [
+        "TAX_INVOICE",
+        "BILL_OF_SUPPLY",
+        "CREDIT_NOTE",
+        "DEBIT_NOTE",
+        "OTHER"
+      ],
+      "title": "DocType",
+      "type": "string"
+    },
+    "InvoiceHeader": {
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number"
+        },
+        "issue_date": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issue Date"
+        },
+        "supply_date": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Date goods were removed/made available, if stated",
+          "title": "Supply Date"
+        },
+        "payment_book_date": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Date payment entered in supplier's books, if stated",
+          "title": "Payment Book Date"
+        },
+        "payment_bank_credit_date": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Date payment credited to supplier's bank, if stated",
+          "title": "Payment Bank Credit Date"
+        },
+        "declared_place_of_supply_state_code": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Declared Place Of Supply State Code"
+        },
+        "reverse_charge": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "None = the invoice does not state it",
+          "title": "Reverse Charge"
+        }
+      },
+      "title": "InvoiceHeader",
+      "type": "object"
+    },
+    "Line": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "hsn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hsn"
+        },
+        "qty": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Qty"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "unit_price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Price"
+        },
+        "discount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Discount"
+        },
+        "taxable_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Taxable Value"
+        },
+        "cgst_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cgst Rate"
+        },
+        "cgst_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cgst Amount"
+        },
+        "sgst_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sgst Rate"
+        },
+        "sgst_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sgst Amount"
+        },
+        "utgst_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Utgst Rate"
+        },
+        "utgst_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Utgst Amount"
+        },
+        "igst_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Igst Rate"
+        },
+        "igst_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Igst Amount"
+        }
+      },
+      "title": "Line",
+      "type": "object"
+    },
+    "MissingFact": {
+      "enum": [
+        "SUPPLIER_GSTIN",
+        "RECIPIENT_GSTIN",
+        "INVOICE_NUMBER",
+        "ISSUE_DATE",
+        "SUPPLY_DATE",
+        "PAYMENT_DATE",
+        "HSN",
+        "TAX_RATE",
+        "REVERSE_CHARGE_FLAG",
+        "PLACE_OF_SUPPLY"
+      ],
+      "title": "MissingFact",
+      "type": "string"
+    },
+    "Movement": {
+      "additionalProperties": false,
+      "properties": {
+        "goods_movement": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True if goods move to the recipient; None if not stated",
+          "title": "Goods Movement"
+        },
+        "dispatch_state_code": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "State goods are dispatched from, if stated",
+          "title": "Dispatch State Code"
+        }
+      },
+      "title": "Movement",
+      "type": "object"
+    },
+    "Party": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address"
+        },
+        "gstin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gstin"
+        },
+        "state_code": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State Code"
+        }
+      },
+      "title": "Party",
+      "type": "object"
+    },
+    "ScopeFlag": {
+      "enum": [
+        "SERVICES_PRESENT",
+        "EXPORT",
+        "IMPORT",
+        "SEZ",
+        "REVERSE_CHARGE_YES",
+        "B2C",
+        "MARGIN_SCHEME",
+        "CESS_PRESENT",
+        "E_INVOICE_IRN"
+      ],
+      "title": "ScopeFlag",
+      "type": "string"
+    },
+    "Totals": {
+      "additionalProperties": false,
+      "properties": {
+        "taxable_total": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Taxable Total"
+        },
+        "cgst_total": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cgst Total"
+        },
+        "sgst_total": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sgst Total"
+        },
+        "utgst_total": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Utgst Total"
+        },
+        "igst_total": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Igst Total"
+        },
+        "round_off": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Round Off"
+        },
+        "grand_total": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grand Total"
+        },
+        "amount_in_words_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount In Words Value"
+        }
+      },
+      "title": "Totals",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "extraction.v2",
+      "pattern": "^extraction\\.v2$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "doc_type": {
+      "$ref": "#/$defs/DocType",
+      "default": "TAX_INVOICE"
+    },
+    "scope_flags": {
+      "items": {
+        "$ref": "#/$defs/ScopeFlag"
+      },
+      "title": "Scope Flags",
+      "type": "array"
+    },
+    "supplier": {
+      "$ref": "#/$defs/Party"
+    },
+    "recipient": {
+      "$ref": "#/$defs/Party",
+      "description": "Bill-to party"
+    },
+    "ship_to": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Party"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Only if a separate ship-to / delivery party or address is printed"
+    },
+    "movement": {
+      "$ref": "#/$defs/Movement"
+    },
+    "invoice": {
+      "$ref": "#/$defs/InvoiceHeader"
+    },
+    "lines": {
+      "items": {
+        "$ref": "#/$defs/Line"
+      },
+      "title": "Lines",
+      "type": "array"
+    },
+    "other_charges": {
+      "items": {
+        "$ref": "#/$defs/Charge"
+      },
+      "title": "Other Charges",
+      "type": "array"
+    },
+    "totals": {
+      "$ref": "#/$defs/Totals"
+    },
+    "missing_facts": {
+      "items": {
+        "$ref": "#/$defs/MissingFact"
+      },
+      "title": "Missing Facts",
+      "type": "array"
+    },
+    "ambiguities": {
+      "items": {
+        "$ref": "#/$defs/Ambiguity"
+      },
+      "title": "Ambiguities",
+      "type": "array"
+    }
+  },
+  "title": "Extraction",
+  "type": "object",
+  "$id": "gst-audit/extraction.v2"
+}
