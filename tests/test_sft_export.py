@@ -83,3 +83,21 @@ def test_local_prompt_completion_file_if_present_matches_adaption_columns():
         gold = json.loads(row["completion"])
         assert gold["schema_version"] == "extraction.v2"
         assert m.state_pair(gold) not in m.HOLDOUT_STATE_PAIRS
+
+
+def test_a4_inference_prompt_matches_training_rows():
+    """A4 is evaluated on exactly what it was trained on: one user turn holding the uploaded prompt,
+    then the assistant turn opened with an empty think block (as the adapter's template renders it)."""
+    adapter = ROOT / "models" / "a4_adapter" / "tokenizer_config.json"
+    if not adapter.exists():
+        pytest.skip("A4 adapter not downloaded locally")
+    from evaluation import hf_local
+    from evaluation.prompts import SFT_SYSTEM
+    user = SFT_SYSTEM + "\n\nINVOICE TEXT:\n" + "TAX INVOICE\nInvoice No: X-1"
+    text = hf_local.build_prompt_text(user)
+    assert text == "<|im_start|>user\n" + user + "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    pc = ROOT / "data" / "sft" / "train_extraction_pc.jsonl"
+    if pc.exists():
+        row = json.loads(pc.open().readline())
+        txt = (ROOT / "data" / "train" / "texts" / f"{row['id']}.txt").read_text()
+        assert row["prompt"] == SFT_SYSTEM + "\n\nINVOICE TEXT:\n" + txt

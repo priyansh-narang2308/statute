@@ -2,6 +2,7 @@
 
 usage: python -m evaluation.run_headroom --split data/dev --ids data/dev/headroom_ids.txt --arm A3 --model qwen3.5:2b
 arms: A0 rules-only | A1 untuned e2e | A2 prompt-engineered e2e | A3 hybrid (model extraction -> engine)
+      A4 fine-tuned hybrid: local Qwen3.5-4B + AutoScientist LoRA (evaluation.hf_local), prompt SFT_SYSTEM
 """
 from __future__ import annotations
 
@@ -122,6 +123,16 @@ def run(split: Path, ids: list[str], arm: str, model: str | None, out: Path, see
         elif arm == "A0":
             raw = {"content": json.dumps(rules_extract(text)), "wall_s": 0}
             rawp.write_text(json.dumps(raw))
+        elif arm == "A4":
+            from . import hf_local
+            try:  # one user turn = the exact training prompt (SFT_SYSTEM + blank line + invoice)
+                raw = hf_local.generate(prompts.SFT_SYSTEM + "\n\nINVOICE TEXT:\n" + text)
+            except FileNotFoundError:
+                raise
+            except Exception as e:  # keep the failure as data
+                raw = {"content": None, "error": repr(e)}
+            raw.update(id=iid, arm=arm, model=hf_local.MODEL_ID)
+            rawp.write_text(json.dumps(raw))
         else:
             system = {"A1": prompts.A1_SYSTEM, "A2": prompts.A2_SYSTEM, "A3": prompts.A3_SYSTEM, "A3v2": prompts.A3V2_SYSTEM}[arm]
             try:
@@ -133,7 +144,7 @@ def run(split: Path, ids: list[str], arm: str, model: str | None, out: Path, see
         obj, valid_json = parse_json(raw.get("content"))
         row = {"id": iid, "gold_ext": gold_ext, "gold_lab": gold_label(meta), "valid_json": valid_json,
                "heavy": len(meta["noise_ops"]) >= 3, "wall_s": raw.get("wall_s")}
-        if arm in ("A0", "A3", "A3v2"):
+        if arm in ("A0", "A3", "A3v2", "A4"):
             raw_errs = validate_extraction(obj) if obj is not None else ["no json"]
             ext = sanitize(obj) if (obj is not None and arm != "A0") else obj
             errs = validate_extraction(ext) if ext is not None else ["no json"]
@@ -157,7 +168,7 @@ def run(split: Path, ids: list[str], arm: str, model: str | None, out: Path, see
     walls = [r["wall_s"] for r in rows if r.get("wall_s")]
     res["mean_wall_s"] = round(sum(walls) / len(walls), 2) if walls else None
     res["manifest"] = {"arm": arm, "model": model, "split": str(split), "n_ids": len(ids), "seed": seed,
-                       "prompt_hash": prompts.prompt_hash(), "prompt_hash_v2": prompts.prompt_hash_v2(), "engine_version": ENGINE_VERSION,
+                       "prompt_hash": prompts.prompt_hash(), "prompt_hash_v2": prompts.prompt_hash_v2(), "prompt_hash_sft": prompts.prompt_hash_sft(), "engine_version": ENGINE_VERSION,
                        "python": platform.python_version(), "finished": time.strftime("%Y-%m-%dT%H:%M:%S"),
                        "ollama_version": _ollama_version()}
     (out / "metrics.json").write_text(json.dumps(res, indent=1))
@@ -175,7 +186,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", required=True)
     ap.add_argument("--ids")
-    ap.add_argument("--arm", required=True, choices=["A0", "A1", "A2", "A3", "A3v2"])
+    ap.add_argument("--arm", required=True, choices=["A0", "A1", "A2", "A3", "A3v2", "A4"])
     ap.add_argument("--model")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
