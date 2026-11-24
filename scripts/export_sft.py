@@ -5,8 +5,14 @@ Rows are excluded if they are quarantined, or if the supplier/recipient state pa
 hidden test holds out (see HOLDOUT_STATE_PAIRS), so the hidden test's state-pair slice stays
 unseen in training.
 
-usage: PYTHONPATH=src python scripts/export_sft.py [--split train] [--n N]
-       -> data/sft/<split>_extraction.jsonl + data/sft/<split>_extraction.manifest.json
+usage: PYTHONPATH=src python scripts/export_sft.py [--split train] [--format chat|prompt_completion] [--n N]
+       -> data/sft/<split>_extraction[_pc].jsonl + matching .manifest.json
+
+Formats:
+  chat               {"id", "messages": [system, user, assistant]} (generic SFT tooling)
+  prompt_completion  {"id", "prompt", "completion"}: what Adaption AutoScientist reads. Its
+                     column_mapping silently ignores a chat column, so chat data must not be uploaded.
+                     prompt = SFT_SYSTEM + blank line + "INVOICE TEXT:\n" + text.
 LOCAL ONLY. Uploading is Adaption operation P2 and needs explicit approval.
 """
 import argparse
@@ -38,6 +44,7 @@ def state_pair(clean: dict) -> tuple:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="train")
+    ap.add_argument("--format", choices=["chat", "prompt_completion"], default="chat")
     ap.add_argument("--n", type=int, default=0)
     a = ap.parse_args()
     if a.split not in EXPORTABLE:
@@ -46,7 +53,8 @@ def main():
     out = ROOT / "data" / "sft"
     out.mkdir(exist_ok=True)
     q = set((src / "quarantine.txt").read_text().split()) if (src / "quarantine.txt").exists() else set()
-    dest = out / f"{a.split}_extraction.jsonl"
+    suffix = "" if a.format == "chat" else "_pc"
+    dest = out / f"{a.split}_extraction{suffix}.jsonl"
     excluded = Counter()
     verdicts = Counter()
     rows = 0
@@ -60,21 +68,26 @@ def main():
                 excluded["holdout_state_pair"] += 1
                 continue
             gold["movement"]["goods_movement"] = None  # never printed -> not learnable; do not teach guessing
-            f.write(json.dumps({"id": p.stem, "messages": [
-                {"role": "system", "content": SFT_SYSTEM},
-                {"role": "user", "content": "INVOICE TEXT:\n" + p.read_text()},
-                {"role": "assistant", "content": json.dumps(gold, ensure_ascii=False)}]}, ensure_ascii=False) + "\n")
+            user = "INVOICE TEXT:\n" + p.read_text()
+            target = json.dumps(gold, ensure_ascii=False)
+            if a.format == "chat":
+                row = {"id": p.stem, "messages": [{"role": "system", "content": SFT_SYSTEM},
+                                                  {"role": "user", "content": user},
+                                                  {"role": "assistant", "content": target}]}
+            else:
+                row = {"id": p.stem, "prompt": SFT_SYSTEM + "\n\n" + user, "completion": target}
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
             verdicts[json.loads((src / "meta" / f"{p.stem}.json").read_text())["intended_verdict"]] += 1
             rows += 1
             if a.n and rows >= a.n:
                 break
     digest = hashlib.sha256(dest.read_bytes()).hexdigest()
-    manifest = {"file": dest.name, "split": a.split, "rows": rows, "sha256": digest, "bytes": dest.stat().st_size,
+    manifest = {"file": dest.name, "split": a.split, "format": a.format, "rows": rows, "sha256": digest, "bytes": dest.stat().st_size,
                 "system_prompt": f"SFT@{prompt_hash_sft()}", "target": "extraction.v2 JSON (no verdicts)",
                 "excluded": dict(excluded), "holdout_state_pairs": sorted(HOLDOUT_STATE_PAIRS),
                 "verdict_mix_of_source_items": dict(verdicts),
                 "status": "LOCAL ONLY. Not uploaded. Upload = Adaption operation P2, needs explicit approval."}
-    (out / f"{a.split}_extraction.manifest.json").write_text(json.dumps(manifest, indent=1))
+    (out / f"{a.split}_extraction{suffix}.manifest.json").write_text(json.dumps(manifest, indent=1))
     print(json.dumps(manifest, indent=1))
 
 

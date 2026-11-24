@@ -68,3 +68,18 @@ def test_local_sft_file_if_present_has_no_holdout_pairs_or_eval_ids():
         assert row["id"].startswith("inv_tr")
         assert row["messages"][0]["content"] == SFT_SYSTEM
         assert m.state_pair(json.loads(row["messages"][2]["content"])) not in m.HOLDOUT_STATE_PAIRS
+
+
+def test_local_prompt_completion_file_if_present_matches_adaption_columns():
+    f = ROOT / "data" / "sft" / "train_extraction_pc.jsonl"
+    if not f.exists():
+        pytest.skip("prompt/completion file not exported locally")
+    m = _load_export()
+    from evaluation.prompts import SFT_SYSTEM
+    for line in f.open():
+        row = json.loads(line)
+        assert set(row) == {"id", "prompt", "completion"} and row["id"].startswith("inv_tr")
+        assert row["prompt"].startswith(SFT_SYSTEM + "\n\nINVOICE TEXT:\n")
+        gold = json.loads(row["completion"])
+        assert gold["schema_version"] == "extraction.v2"
+        assert m.state_pair(gold) not in m.HOLDOUT_STATE_PAIRS
