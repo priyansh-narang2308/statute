@@ -14,6 +14,7 @@ Date: 24 Nov 2026.
   - PEFT LoRA, r=48, alpha=96, 256 F32 tensors (MLP on all 32 layers; q/k/v/o only on the 8 full-attention layers of Qwen3.5's hybrid stack). `base_model_name_or_path: togethercomputer/Qwen3.5-4B` (private repo); the public equivalent is `Qwen/Qwen3.5-4B` (apache-2.0, ungated, 9.32 GB safetensors).
   - `trainer_state.json`: 215 steps, batch 1 (gradient accumulation not recorded), eval loss per epoch 0.0038 / 0.0016 / 0.0012 / 0.0010 / 0.0010; train loss 0.26 → 0.0006. Very low loss on synthetic data says nothing yet about unseen layouts.
   - **Not runnable alone:** needs the base model, which is not cached (only qwen3.5:2b is). Base download pending your approval.
+- Base model `Qwen/Qwen3.5-4B` (rev `851bf6e806`, 9.32 GB bf16) downloaded 24 Nov 2026 with your approval, verified (738/738 tensors), then **deleted the same day at your request**. Loading it in bf16 and merging the LoRA on this 16 GB Mac pushed about 5 GB into swap; the machine became unusable and free disk fell from 11 GB to 7 GB. The smoke test was killed before printing any result. **Lesson:** a full-precision 4B model is too heavy for this Mac. A4 must run as a quantized model (about 3 GB), prepared off-machine or through Ollama.
 - Cash: **0**
 
 Displayed balance before the first spend: 2,550 credits; expected after: 2,510. Nothing in this file is approved. Every operation needs your explicit "yes".
