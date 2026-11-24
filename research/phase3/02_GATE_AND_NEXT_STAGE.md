@@ -5,6 +5,9 @@ Date: 24 Nov 2026.
 **Spend so far:**
 - Adaption credits used: **40** (24 Nov 2026, user-approved: data adaption on the training upload, Prompt Deduplication recipe only; House Special and expansion turned off)
 - Datasets uploaded: **1**: `train_extraction_pc.jsonl` (train split only, 3,939 rows, sha256 `45b8f904…`), Adaption dataset `b5d766bd-7365-40a4-9ba3-c3a2c37a3faf`, app quality score 9/10
+- AutoScientist training launched: **1 run** (24 Nov 2026, user-approved), **0 credits**. The order summary showed a total of 0 because the account's already-active voucher ("Enjoy a full month of free AutoScientist") covers it. Dashboard status after launch: Running.
+  - Recipe (app-computed, unedited): Qwen/Qwen3.5-4B, LoRA r=48 alpha=96 dropout 0 on q/k/v/o/gate/up/down_proj, SFT, 5 epochs, lr 1e-5 cosine (min_lr_ratio 0.1), warmup 0.08, weight decay 0.015, grad clip 1, batch "max", n_evals 5, `train_on_inputs: false`. Hardware 1× H100 80GB train + 1× H100 eval.
+  - Data: Uploaded version of `b5d766bd…`, columns Original prompt + Original completion (not the adapted "Enhanced completion", whose schema differs). Domain and diversity expansion: 0 rows.
 - Models downloaded: **0**
 - Cash: **0**
 
@@ -101,7 +104,7 @@ See `01_STAGE0_RESULTS.md`.
   - (a) you approve scope and architecture
   - ~~(b) the test and golden counts reach the bar~~ done (206 tests / 72 golden)
   - ~~(c) the CGST rows are upgraded to the CBIC gazette text~~ done 24 Nov 2026
-  - (d) an AutoScientist quote is seen and is under 300 credits
+  - ~~(d) an AutoScientist quote is seen and is under 300 credits~~ done: quote 0 credits (voucher); scope approved by you 24 Nov 2026
 
 **Proposed addition** to the success criteria. This is labelled as an addition, because the pre-registered H1 remains as written:
 - The fine-tuned hybrid (A4) must also beat **A0** on M4 on the hidden test.
@@ -134,7 +137,7 @@ No quotes could be obtained. Getting one needs either an Adaption API key (creat
 ## 9. Fine-tuning plan (prepared, not launched)
 1. ~~Generate 4,000 training rows (new seed), rerun verify, agreement and leakage checks, and export SFT.~~ Done, free.
 2. ~~Shorten the SFT system prompt by removing the in-prompt example.~~ Done: `SFT_SYSTEM` in `src/evaluation/prompts.py`, hash `8e8d734a16eb`. A4 must be evaluated with this exact prompt.
-3. Run P2, then P4 with your approval, using the pre-flight checklist in phase2_5/09 §3.
+3. ~~Run P2, then P4 with your approval.~~ Done 24 Nov 2026: P2 (upload + 40-credit adaption) and P4 (training, 0 credits under voucher) launched with your approval.
 4. Download the adapter (needs approval). Evaluate A4 against A3v2 and A0 on **hidden_test**, once, with frozen prompts.
 5. Report H1 (07 §4) and the proposed A0 comparison. If A4 does not beat A0, publish the negative result as it is.
 
