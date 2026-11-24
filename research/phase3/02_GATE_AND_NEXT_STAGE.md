@@ -8,6 +8,8 @@ Date: 24 Nov 2026.
 - AutoScientist training launched: **1 run** (24 Nov 2026, user-approved), **0 credits**. The order summary showed a total of 0 because the account's already-active voucher ("Enjoy a full month of free AutoScientist") covers it. Dashboard status after launch: Running.
   - Recipe (app-computed, unedited): Qwen/Qwen3.5-4B, LoRA r=48 alpha=96 dropout 0 on q/k/v/o/gate/up/down_proj, SFT, 5 epochs, lr 1e-5 cosine (min_lr_ratio 0.1), warmup 0.08, weight decay 0.015, grad clip 1, batch "max", n_evals 5, `train_on_inputs: false`. Hardware 1× H100 80GB train + 1× H100 eval.
   - Data: Uploaded version of `b5d766bd…`, columns Original prompt + Original completion (not the adapted "Enhanced completion", whose schema differs). Domain and diversity expansion: 0 rows.
+  - **Completed 24 Nov 2026** (Adaption email "Model training completed successfully!", 6:26 PM). Model `adaption_qwen3_5_4b_indian_gst_invoice_extra_5f7ec2d2`; finetune_job_id `738c1546-58ec-4f2c-b8f9-eca046671e69`, training_experiment_id `5f7ec2d2-8129-4a29-b02e-57b99191120f`; 215 optimizer steps; the app's config view reports `data_format: "chat"`.
+  - App-reported (Adaption's own judge, metric definitions not published): AutoScientist win rate on our dataset **adapted 87 vs base 13**; domain win rate adapted 70 vs base 40; dashboard "Gain: 86.9%". These are **not** our metric. Our claim waits for M4 on hidden_test, evaluated locally.
 - Models downloaded: **0**
 - Cash: **0**
 
