@@ -50,3 +50,6 @@ results/stage0/**/raw_hidden/
 # Raw per-item model outputs: kept locally, shipped as one archive (results/stage0_raw.tar.gz).
 results/stage0/*/raw/
 results/engine_tests_junit.xml
+
+# Downloaded fine-tuned adapters / imported models (large, local only).
+models/

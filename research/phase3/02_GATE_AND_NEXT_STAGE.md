@@ -10,7 +10,10 @@ Date: 24 Nov 2026.
   - Data: Uploaded version of `b5d766bd…`, columns Original prompt + Original completion (not the adapted "Enhanced completion", whose schema differs). Domain and diversity expansion: 0 rows.
   - **Completed 24 Nov 2026** (Adaption email "Model training completed successfully!", 6:26 PM). Model `adaption_qwen3_5_4b_indian_gst_invoice_extra_5f7ec2d2`; finetune_job_id `738c1546-58ec-4f2c-b8f9-eca046671e69`, training_experiment_id `5f7ec2d2-8129-4a29-b02e-57b99191120f`; 215 optimizer steps; the app's config view reports `data_format: "chat"`.
   - App-reported (Adaption's own judge, metric definitions not published): AutoScientist win rate on our dataset **adapted 87 vs base 13**; domain win rate adapted 70 vs base 40; dashboard "Gain: 86.9%". These are **not** our metric. Our claim waits for M4 on hidden_test, evaluated locally.
-- Models downloaded: **0**
+- Models downloaded: **1** (24 Nov 2026, user-approved): the A4 LoRA adapter via the app's "Weights export". Archive `adaption_qwen3_5_4b_indian_gst_invoice_extra_5f7ec2d2.tgz` (zstd tar, 238,072,969 bytes, sha256 `1d0f4cf5d0780de6a80c3647584872a360f2299ddf6a7f5bdda2a5cd8950b727`), unpacked to `models/a4_adapter/` (gitignored).
+  - PEFT LoRA, r=48, alpha=96, 256 F32 tensors (MLP on all 32 layers; q/k/v/o only on the 8 full-attention layers of Qwen3.5's hybrid stack). `base_model_name_or_path: togethercomputer/Qwen3.5-4B` (private repo); the public equivalent is `Qwen/Qwen3.5-4B` (apache-2.0, ungated, 9.32 GB safetensors).
+  - `trainer_state.json`: 215 steps, batch 1 (gradient accumulation not recorded), eval loss per epoch 0.0038 / 0.0016 / 0.0012 / 0.0010 / 0.0010; train loss 0.26 → 0.0006. Very low loss on synthetic data says nothing yet about unseen layouts.
+  - **Not runnable alone:** needs the base model, which is not cached (only qwen3.5:2b is). Base download pending your approval.
 - Cash: **0**
 
 Displayed balance before the first spend: 2,550 credits; expected after: 2,510. Nothing in this file is approved. Every operation needs your explicit "yes".
