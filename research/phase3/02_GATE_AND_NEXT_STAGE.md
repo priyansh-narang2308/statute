@@ -72,7 +72,7 @@ See `01_STAGE0_RESULTS.md`.
 1. **A0 false positives (19–23%)** on clean invoices: rules-parser misses under heavy noise. This is a baseline weakness, not an engine bug.
 2. **The engine trusts a printed supplier `state_code`** when it disagrees with the GSTIN, and returns `SUPPLIER_LOCATION_UNDETERMINED`. This is correct behaviour, but it amplifies extraction errors.
 3. **No holiday calendar,** so borderline bank credits under the s.14 proviso abstain.
-4. **CGST 9/2025 rows are inferred** from the SGST and IGST mirrors, not read from the CGST gazette.
+4. ~~CGST 9/2025 rows inferred from mirrors~~ **Resolved:** verified against the official CBIC text of 9/2025-CT(R) and its corrigendum (`rules/sources/n09_2025_CTR*.pdf`). The IGST source is still a third-party-hosted copy.
 5. **Not verified:** the UTGST rate notification, 10/2025 exemptions, and the pre-22-Sep-2025 regime. All three abstain.
 6. **The 'Q' fictional-PAN marker** is believed safe, not verified.
 7. **No human-typed invoices** exist, and the out-of-template performance of A0 and the models is unmeasured.
@@ -88,7 +88,7 @@ See `01_STAGE0_RESULTS.md`.
 | GO band: H < 0.65, or JSON validity < 0.95, or abstention F1 < 0.70 | H = 0.258 (2B proxy) | **GO band** |
 | Errors are the fixable kind (≥ 60% extraction or abstention) | 100% extraction | **Pass** |
 | Engine: 150 tests + 60/60 golden | 174 tests, all passing; 72 golden legal cases (49 in golden files + 23 Rule 46) | **Pass** |
-| Rate rows PRIMARY-VERBATIM | IGST/SGST verbatim; CGST inferred | **Partial** |
+| Rate rows PRIMARY-VERBATIM | CGST (CBIC) and SGST (Maharashtra Gazette) official and verbatim; IGST verbatim from a third-party-hosted copy, consistent with CGST + SGST | **Pass** (IGST copy caveat) |
 | Generator/verifier arithmetic agreement 100% | 1.0 | **Pass** |
 | You accept scope (02) and architecture (03) | not yet given | **Open** |
 | P2 + P4 pre-flight shown and approved | not yet | **Open** |
@@ -98,7 +98,7 @@ See `01_STAGE0_RESULTS.md`.
 - No credits should be spent until all four of these are done:
   - (a) you approve scope and architecture
   - ~~(b) the test and golden counts reach the bar~~ done (174 tests / 72 golden)
-  - (c) the CGST rows are upgraded to the CBIC gazette text
+  - ~~(c) the CGST rows are upgraded to the CBIC gazette text~~ done 24 Nov 2026
   - (d) an AutoScientist quote is seen and is under 300 credits
 
 **Proposed addition** to the success criteria. This is labelled as an addition, because the pre-registered H1 remains as written:

@@ -55,7 +55,7 @@ def test_evidence_line_refs_point_at_existing_lines():
             ref = ref.strip()
             if ".txt:" in ref:
                 name, ln = ref.split(":")
-                lines = (src / name).read_text().splitlines()
+                lines = (src / name).read_text().split("\n")  # grep -n numbering; splitlines() also splits on \f
                 assert int(ln) <= len(lines), ref
 
 
@@ -65,3 +65,41 @@ def test_schema_files_in_sync_with_models():
     d = ROOT / "docs" / "schemas"
     assert json.loads((d / "extraction.v2.schema.json").read_text()) == extraction_schema()
     assert json.loads((d / "audit_output.v2.schema.json").read_text()) == audit_schema()
+
+
+def _schedule_at(lines, idx):
+    import re
+    for j in range(idx, -1, -1):
+        m = re.search(r"Schedule\s*(VII|VI|V|IV|III|II|I)\s*[–-]", lines[j])
+        if m and len(lines[j].strip()) < 40:
+            return m.group(1)
+    return None
+
+
+SOURCE_COL = {"ctr.txt": "cgst", "mgst.txt": "sgst", "itr.txt": "igst"}
+SCHED_RATE = {"I": 2.5, "II": 9, "III": 20, "IV": 1.5, "V": 0.125, "VI": 0.75, "VII": 14}
+CITES = [(r, ref.strip()) for r in LIVE for ref in r["evidence"].split(";") if ref.strip().split(":")[0] in SOURCE_COL]
+
+
+def test_no_live_row_relies_on_inferred_text():
+    assert all("infer" not in r[k].lower() for r in LIVE for k in ("cgst_source", "sgst_source", "igst_source"))
+
+
+def test_every_9_2025_row_cites_all_three_notifications():
+    for r in LIVE:
+        if r["cgst_source"].startswith("9/2025-CT(R)"):
+            assert {ref.strip().split(":")[0] for ref in r["evidence"].split(";")} >= set(SOURCE_COL), r["row_id"]
+
+
+@pytest.mark.parametrize("r,ref", CITES, ids=[f"{r['row_id']}-{ref.split(':')[0]}" for r, ref in CITES])
+def test_evidence_line_is_the_cited_schedule_entry(r, ref):
+    """The cited line carries the row's S.No. and HSN, under the schedule whose rate matches the column."""
+    name, ln = ref.split(":")
+    col = SOURCE_COL[name]
+    lines = (ROOT / "rules" / "sources" / name).read_text().split("\n")
+    sno = r[f"{col}_source"].split("S.No.")[1].split()[0]
+    sched = r[f"{col}_source"].split("Sch.")[1].split()[0]
+    assert lines[int(ln) - 1].split()[:2] == [f"{sno}.", r["hsn_prefix"]], lines[int(ln) - 1]
+    assert _schedule_at(lines, int(ln) - 1) == sched
+    expected = SCHED_RATE[sched] * (2 if col == "igst" else 1)
+    assert float(r[f"{col}_rate"]) == expected

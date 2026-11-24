@@ -25,19 +25,20 @@ within 7 calendar days after the earliest possible 4th working day returns
 ## Rate notifications (files in `rules/sources/`, SHA-256 in `SHA256SUMS`)
 | File | What it is | Provenance | Used for |
 |---|---|---|---|
-| `mgst_9_2025_SR.pdf` | 9/2025-State Tax (Rate), Maharashtra Gazette | Official (mahagst.gov.in) | SGST column of the 9/2025 rows; CGST inferred as its mirror |
+| `n09_2025_CTR.pdf` | 9/2025-Central Tax (Rate), 17 Sep 2025 (G.S.R. 641(E)), effective 22 Sep 2025 | **Official, CBIC Tax Information Portal** (taxinformation.cbic.gov.in), downloaded 24 Nov 2026, 552,779 bytes | CGST column of the 9/2025 rows (Sch. II, 9%) |
+| `n09_2025_CTR_corr.pdf` | Corrigendum to 9/2025-CT(R), 18 Sep 2025 | Official, CBIC Tax Information Portal, 124,667 bytes | Read: it only re-letters a sub-list on Gazette page 88 ("b."–"i." → "a."–"h."). No effect on the chosen rows. |
+| `mgst_9_2025_SR.pdf` | 9/2025-State Tax (Rate), Maharashtra Gazette | Official (mahagst.gov.in) | SGST column of the 9/2025 rows |
 | `n09_2025_ITR.pdf` | 9/2025-Integrated Tax (Rate), as amended | **Third-party-hosted copy** | IGST column |
 | `notfctn_02_CTR_En-1.pdf`, `notfctn_02_ITR_En-1.pdf` | 02/2026-CT(R) and IT(R), 27 Oct 2026, effective 1 Nov 2026 | CBIC-format copies | 4012 split: Sch I S.No.272A "Retreaded tractor tyres" at 5%; Sch II S.No.138 substituted to exclude them (stays 18%) |
 | `n01_2026_CTR.pdf` | 01/2026-CT(R) | copy | Read to confirm it touches only heading 2202 (no effect on the chosen rows) |
 | `CBIC-No.-19-2025-Central-Tax-Rate.pdf` | 19/2025-CT(R) (tobacco) | CBIC | Read to confirm no effect on the chosen rows |
 
-Text extracts with line numbers: `mgst.txt`, `itr.txt`, `n01.txt`, `n19.txt`. Each row in
+Text extracts with line numbers (`pdftotext -layout`): `ctr.txt`, `ctr_corr.txt`, `mgst.txt`, `itr.txt`, `n01.txt`, `n19.txt`. Each row in
 `rules/rate_table.csv` cites its schedule serial number and the extract line, e.g.
-`mgst.txt:1599; itr.txt:1709`.
+`ctr.txt:1285; mgst.txt:1599; itr.txt:1709`.
 
 ## Known gaps (why some rows are not LIVE)
-- **CGST text of 9/2025-CT(R) was not read directly.** CGST rates are inferred from the SGST and
-  IGST mirrors, and this is noted in every row. Upgrading to a CBIC gazette copy is a gate item.
+- ~~CGST text of 9/2025-CT(R) not read directly~~ **Resolved 24 Nov 2026.** All seven 9/2025 rows were checked against the official CBIC text. Each HSN appears only in Schedule II (9%), under the same S.No. as in the SGST and IGST notifications. The corrigendum does not touch these rows. The IGST copy is still third-party-hosted, but its rates now agree with two official sources (CGST + SGST: 9 + 9 = 18).
 - **10/2025 (exemptions), the UTGST rate notification and the pre-22-Sep-2025 regime (1/2017) were not read.**
   - The corresponding situations abstain:
     - `UTGST_RATES_NOT_VERIFIED`

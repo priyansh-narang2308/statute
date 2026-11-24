@@ -24,7 +24,7 @@ Date: 23 Nov 2026. Phase 2.5 files are unchanged (historical).
   - 02/2026-CT(R) and 02/2026-IT(R), CBIC-format copies.
   - 01/2026-CT(R), copy: it amends only heading 2202 entries.
   - 19/2025-CT(R), copy: none of our headings appear in it.
-- **CGST rows** for 9/2025 are **inferred** from the SGST and IGST mirrors (same S.No., same Schedule). The CGST notification PDF itself was not obtained. This is stated in each row.
+- **CGST rows** for 9/2025 are **inferred** from the SGST and IGST mirrors (same S.No., same Schedule). The CGST notification PDF itself was not obtained. This is stated in each row. *(Update 24 Nov 2026: now verified against the official CBIC text; see `docs/RULE_SOURCES.md`.)*
 - **Live rows (9):** 2523, 3208, 3917, 7318, 8481, 8544; 4012 (one row before 1 Nov 2026, two guarded rows from 1 Nov 2026).
 - **Residual risk:**
   - The exemption notification 10/2025 was not read. A heading could have a conditional exemption entry, though none is expected for these industrial goods.
