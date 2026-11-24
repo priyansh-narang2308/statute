@@ -22,7 +22,7 @@ Latest displayed balance: 2,550 credits. Nothing in this file is approved. Every
 - **Commits:** local git, `47a3ce9` (code) and `4243518` (test record). Nothing pushed.
 
 ## 2. Tests executed
-- 104 collected, **104 passed**, 0 failed. Executed with pytest 7.4.4 against commit `47a3ce9`.
+- 174 collected, **174 passed**, 0 failed. Executed with pytest 7.4.4 against commit `2d37e44` (first run: 104 at `47a3ce9`).
 - Evidence: `results/engine_test_results.json`, with `results/engine_tests_stdout.txt`.
 - **By area:**
 
@@ -30,13 +30,19 @@ Latest displayed balance: 2,550 credits. Nothing in this file is approved. Every
   |---|---|
   | s.14 golden | 18 |
   | Place of supply golden | 11 |
+  | Engine golden matrix (s.14 six cases, proviso, s.10(1)(b)/(c), SEZ, r46(n)/(p)) | 20 |
   | Rule 46 + scope | 23 |
   | Arithmetic | 12 |
   | Rates and transitions | 12 |
+  | Rate-table integrity (status, windows, checksums, evidence refs) | 15 |
   | GSTIN | 6 |
   | Schema and abstention | 10 |
+  | Evaluation harness (metrics, bootstrap, sanitizer, rules parser) | 26 |
+  | Generator invariants | 9 |
   | Property + regression + rules parser | 7 |
   | Independence | 5 |
+
+- **Golden legal cases:** 49 in the dedicated golden files (18 + 11 + 20), plus 23 Rule 46 legal cases, for 72 in total.
 
 ## 3. Dataset statistics
 Full tables are in `docs/DATASET.md`.
@@ -81,7 +87,7 @@ See `01_STAGE0_RESULTS.md`.
 | Kill: A0 rules-only ≥ 0.85 on noise-heavy | 0.607 | **Not triggered** |
 | GO band: H < 0.65, or JSON validity < 0.95, or abstention F1 < 0.70 | H = 0.258 (2B proxy) | **GO band** |
 | Errors are the fixable kind (≥ 60% extraction or abstention) | 100% extraction | **Pass** |
-| Engine: 150 tests + 60/60 golden | 104 tests; about 52 golden-style cases | **Fail (short)** |
+| Engine: 150 tests + 60/60 golden | 174 tests, all passing; 72 golden legal cases (49 in golden files + 23 Rule 46) | **Pass** |
 | Rate rows PRIMARY-VERBATIM | IGST/SGST verbatim; CGST inferred | **Partial** |
 | Generator/verifier arithmetic agreement 100% | 1.0 | **Pass** |
 | You accept scope (02) and architecture (03) | not yet given | **Open** |
@@ -91,7 +97,7 @@ See `01_STAGE0_RESULTS.md`.
 - The headroom test lands clearly in the GO band.
 - No credits should be spent until all four of these are done:
   - (a) you approve scope and architecture
-  - (b) the test and golden counts reach the bar
+  - ~~(b) the test and golden counts reach the bar~~ done (174 tests / 72 golden)
   - (c) the CGST rows are upgraded to the CBIC gazette text
   - (d) an AutoScientist quote is seen and is under 300 credits
 

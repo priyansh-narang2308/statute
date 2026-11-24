@@ -1,20 +1,30 @@
 {
- "commit": "47a3ce9e386965424af4c2d55ac05ec7a0211874",
+ "commit": "2d37e4418f0a5da93dec5255a6788c125b4da9ff",
  "code_tree_dirty_vs_commit": false,
- "executed_at": "2026-11-24T02:25:53",
+ "executed_at": "2026-11-24T12:58:40",
  "runner": "pytest 7.4.4",
  "python": "3.13.9",
  "command": "PYTHONPATH=src python -m pytest -v -p no:cacheprovider --junitxml=results/engine_tests_junit.xml",
  "summary": {
-  "tests": 104,
+  "tests": 174,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
-  "time": 4.468
+  "time": 1.791
  },
  "by_file": {
   "tests.test_arithmetic": {
    "passed": 12,
+   "failed": 0,
+   "skipped": 0
+  },
+  "tests.test_generator_invariants": {
+   "passed": 9,
+   "failed": 0,
+   "skipped": 0
+  },
+  "tests.test_golden_engine": {
+   "passed": 20,
    "failed": 0,
    "skipped": 0
   },
@@ -33,6 +43,11 @@
    "failed": 0,
    "skipped": 0
   },
+  "tests.test_harness": {
+   "passed": 26,
+   "failed": 0,
+   "skipped": 0
+  },
   "tests.test_independence": {
    "passed": 5,
    "failed": 0,
@@ -40,6 +55,11 @@
   },
   "tests.test_property_regression": {
    "passed": 7,
+   "failed": 0,
+   "skipped": 0
+  },
+  "tests.test_rate_table_integrity": {
+   "passed": 15,
    "failed": 0,
    "skipped": 0
   },
@@ -63,157 +83,302 @@
   {
    "id": "tests.test_arithmetic::test_line_arithmetic_error",
    "status": "passed",
-   "time_s": 0.003
+   "time_s": 0.001
   },
   {
    "id": "tests.test_arithmetic::test_discount_is_respected",
    "status": "passed",
-   "time_s": 0.003
+   "time_s": 0.0
   },
   {
    "id": "tests.test_arithmetic::test_tax_amount_error",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_arithmetic::test_grand_total_tolerance_boundary[0.9-False]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_arithmetic::test_grand_total_tolerance_boundary[1.0-False]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_arithmetic::test_grand_total_tolerance_boundary[1.5-True]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_arithmetic::test_grand_total_tolerance_boundary[-2.0-True]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_arithmetic::test_column_total_error",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_arithmetic::test_cgst_sgst_unequal",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_arithmetic::test_round_off_excessive_is_warn_only",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_arithmetic::test_amount_in_words_inconsistent_is_info",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_arithmetic::test_other_charges_need_review_not_error",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_generator_invariants::test_all_gstins_fictional_and_values_survive_noise[dev]",
+   "status": "passed",
+   "time_s": 0.08
+  },
+  {
+   "id": "tests.test_generator_invariants::test_all_gstins_fictional_and_values_survive_noise[hidden_test]",
+   "status": "passed",
+   "time_s": 0.07
+  },
+  {
+   "id": "tests.test_generator_invariants::test_checksum_valid_unless_checksum_defect_injected",
+   "status": "passed",
+   "time_s": 0.014
+  },
+  {
+   "id": "tests.test_generator_invariants::test_reserved_templates_only_in_hidden",
+   "status": "passed",
+   "time_s": 0.025
+  },
+  {
+   "id": "tests.test_generator_invariants::test_reserved_firm_names_only_in_hidden",
+   "status": "passed",
+   "time_s": 0.013
+  },
+  {
+   "id": "tests.test_generator_invariants::test_meta_labels_use_engine_vocabulary[dev]",
+   "status": "passed",
+   "time_s": 0.014
+  },
+  {
+   "id": "tests.test_generator_invariants::test_meta_labels_use_engine_vocabulary[hidden_test]",
+   "status": "passed",
+   "time_s": 0.013
+  },
+  {
+   "id": "tests.test_generator_invariants::test_clean_sidecars_schema_valid",
+   "status": "passed",
+   "time_s": 0.084
+  },
+  {
+   "id": "tests.test_generator_invariants::test_generator_never_writes_real_looking_bank_details",
+   "status": "passed",
+   "time_s": 0.013
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s14_engine_correct_rate_passes[CGST s.14(a)(i): s]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s14_engine_correct_rate_passes[CGST s.14(a)(ii): ]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s14_engine_correct_rate_passes[CGST s.14(a)(iii):]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s14_engine_correct_rate_passes[CGST s.14(b)(i): s]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s14_engine_correct_rate_passes[CGST s.14(b)(ii): ]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s14_engine_correct_rate_passes[CGST s.14(b)(iii):]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s14_engine_wrong_side_rate_flagged[CGST s.14(a)(i): s]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s14_engine_wrong_side_rate_flagged[CGST s.14(a)(ii): ]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s14_engine_wrong_side_rate_flagged[CGST s.14(a)(iii):]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s14_engine_wrong_side_rate_flagged[CGST s.14(b)(i): s]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s14_engine_wrong_side_rate_flagged[CGST s.14(b)(ii): ]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s14_engine_wrong_side_rate_flagged[CGST s.14(b)(iii):]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s14_proviso_late_bank_credit_engine",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s14_explanation_earlier_of_book_and_bank_engine",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_pre_regime_time_of_supply_unverified",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s10_1_b_same_state_ship_to_named_third_party",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s10_1_c_no_movement_basis",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_s7_5_sez_is_out_of_scope_even_intra_state",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_r46_n_pos_not_required_intra_state",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_golden_engine::test_golden_r46_p_rcm_no_is_compliant",
+   "status": "passed",
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_pos::test_s8_intra_state_cgst_sgst_passes",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_pos::test_s7_inter_state_igst_passes",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_pos::test_s10_1_b_bill_to_ship_to_pos_is_bill_to_state",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_pos::test_s10_1_b_igst_charged_on_bill_to_ship_to_is_wrong",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_pos::test_s10_1_b_bill_to_other_state_ship_to_supplier_state_is_inter",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_pos::test_declared_pos_mismatch_is_error",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_pos::test_wrong_tax_type_intra_with_igst",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_pos::test_dispatch_from_other_state_needs_review",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_pos::test_ut_without_legislature_needs_review",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_pos::test_delivery_assumption_is_reported",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_pos::test_supplier_state_unknown_needs_review",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_s14::test_s14_six_cases[s14(a)(i)   supplied before; invoice+payment after -> new-S0-I0-P0-1-CGST_s14_a_i]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_s14::test_s14_six_cases[s14(a)(ii)  supplied before; invoice before, payment after -> old-S1-I1-P1-0-CGST_s14_a_ii]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_s14::test_s14_six_cases[s14(a)(iii) supplied before; payment before, invoice after -> old-S2-I2-P2-0-CGST_s14_a_iii]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_s14::test_s14_six_cases[s14(b)(i)   supplied after; invoice before, payment after -> new-S3-I3-P3-1-CGST_s14_b_i]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_s14::test_s14_six_cases[s14(b)(ii)  supplied after; invoice+payment before -> old-S4-I4-P4-0-CGST_s14_b_ii]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_s14::test_s14_six_cases[s14(b)(iii) supplied after; payment before, invoice after -> new-S5-I5-P5-1-CGST_s14_b_iii]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_s14::test_s14_six_cases[s12 all before -> old-S6-I6-P6-0-CGST_s12]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_s14::test_s14_six_cases[s12 all after -> new-S7-I7-P7-1-CGST_s12]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_golden_s14::test_missing_supply_date_that_decides_outcome_abstains",
@@ -263,7 +428,7 @@
   {
    "id": "tests.test_golden_s14::test_proviso_holiday_shifts_fourth_working_day",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_gstin::test_make_produces_valid_checksum_and_fictional_marker",
@@ -283,77 +448,282 @@
   {
    "id": "tests.test_gstin::test_engine_flags_checksum_and_structure",
    "status": "passed",
-   "time_s": 0.002
+   "time_s": 0.0
   },
   {
    "id": "tests.test_gstin::test_non_fictional_gstin_needs_review_in_fictional_mode",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_gstin::test_gstin_state_mismatch_warn",
    "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_field_eq_fuzzy_names_and_money_tolerance",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_extraction_scores_perfect_and_empty",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_aggregate_fp_fn_and_exact",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_paired_bootstrap_identical_is_zero",
+   "status": "passed",
+   "time_s": 0.01
+  },
+  {
+   "id": "tests.test_harness::test_paired_bootstrap_detects_improvement",
+   "status": "passed",
+   "time_s": 0.012
+  },
+  {
+   "id": "tests.test_harness::test_parse_json_variants",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_sanitize_coerces_types_and_drops_bad_enums",
+   "status": "passed",
    "time_s": 0.001
+  },
+  {
+   "id": "tests.test_harness::test_sanitize_survives_garbage",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_llm_refuses_uncached_models",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_prompts_have_no_dev_or_hidden_example",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[A-E]",
+   "status": "passed",
+   "time_s": 0.166
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[A-T]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[A-H]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[A-S]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[B-E]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[B-T]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[B-H]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[B-S]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[C-E]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[C-T]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[C-H]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[C-S]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[D-E]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[D-T]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[D-H]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[D-S]",
+   "status": "passed",
+   "time_s": 0.0
   },
   {
    "id": "tests.test_independence::test_verifier_does_not_import_generator",
    "status": "passed",
-   "time_s": 0.002
+   "time_s": 0.001
   },
   {
    "id": "tests.test_independence::test_generator_does_not_import_engine_or_verifier",
    "status": "passed",
-   "time_s": 0.028
+   "time_s": 0.007
   },
   {
    "id": "tests.test_independence::test_verifier_never_reads_meta",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_independence::test_hidden_split_is_gitignored",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_independence::test_llm_client_restricted_to_cached_models",
    "status": "passed",
-   "time_s": 0.002
+   "time_s": 0.0
   },
   {
    "id": "tests.test_property_regression::test_property_random_clean_invoices_pass",
    "status": "passed",
-   "time_s": 0.097
+   "time_s": 0.032
   },
   {
    "id": "tests.test_property_regression::test_property_any_taxable_perturbation_over_tolerance_is_caught",
    "status": "passed",
-   "time_s": 0.069
+   "time_s": 0.023
   },
   {
    "id": "tests.test_property_regression::test_property_engine_is_deterministic",
    "status": "passed",
-   "time_s": 0.031
+   "time_s": 0.01
   },
   {
    "id": "tests.test_property_regression::test_property_inter_intra_follow_states",
    "status": "passed",
-   "time_s": 0.031
+   "time_s": 0.011
   },
   {
    "id": "tests.test_property_regression::test_regression_generator_verifier_agreement_and_determinism",
    "status": "passed",
-   "time_s": 0.962
+   "time_s": 0.233
   },
   {
    "id": "tests.test_property_regression::test_regression_generated_gstins_are_fictional",
    "status": "passed",
-   "time_s": 0.043
+   "time_s": 0.021
   },
   {
    "id": "tests.test_property_regression::test_rules_parser_roundtrip_on_clean_template",
    "status": "passed",
-   "time_s": 0.014
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_status_values_known",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_live_row_complete_and_consistent[R2523-a]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_live_row_complete_and_consistent[R3208-a]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_live_row_complete_and_consistent[R3917-a]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_live_row_complete_and_consistent[R7318-a]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_live_row_complete_and_consistent[R8481-a]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_live_row_complete_and_consistent[R8544-a]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_live_row_complete_and_consistent[R4012-a]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_live_row_complete_and_consistent[R4012-b]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_live_row_complete_and_consistent[R4012-c]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_no_overlapping_windows_per_hsn_and_guard",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_guarded_rows_partition_after_change",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_source_files_match_sha256sums",
+   "status": "passed",
+   "time_s": 0.004
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_refs_point_at_existing_lines",
+   "status": "passed",
+   "time_s": 0.006
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_schema_files_in_sync_with_models",
+   "status": "passed",
+   "time_s": 0.004
   },
   {
    "id": "tests.test_rates::test_unverified_rows_not_loaded",
@@ -373,42 +743,42 @@
   {
    "id": "tests.test_rates::test_invoice_date_alone_after_change_abstains",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rates::test_engine_rate_mismatch_after_change",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rates::test_engine_new_rate_accepted_after_change",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rates::test_non_tractor_retread_keeps_18_after_change",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rates::test_engine_old_rate_case_b_ii",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rates::test_engine_rate_transition_missing_supply_date",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rates::test_unknown_hsn_needs_review",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rates::test_guard_fact_missing_when_description_absent",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rates::test_rate_table_version_is_content_hash",
@@ -418,167 +788,167 @@
   {
    "id": "tests.test_rule46::test_clean_invoice_passes_and_reports_unassessed",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_missing_invoice_number",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_invalid_invoice_number[INV 001]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_invalid_invoice_number[AAAAAAAAAAAAAAAAA]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.027
   },
   {
    "id": "tests.test_rule46::test_invalid_invoice_number[INV#12]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_invalid_invoice_number[INV_12]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_valid_invoice_number[INV/001/26]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_valid_invoice_number[AAAAAAAAAAAAAAAA]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_valid_invoice_number[KV-895]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_valid_invoice_number[1]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_missing_rcm_flag_is_error_r46p",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_missing_hsn_has_line_index",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_interstate_missing_pos",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_intrastate_missing_pos_is_not_flagged",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_missing_date",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_every_finding_has_rule_ref",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_out_of_scope_suppresses_findings[kw0-REVERSE_CHARGE_YES]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_out_of_scope_suppresses_findings[kw1-SEZ]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_out_of_scope_suppresses_findings[kw2-EXPORT]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_out_of_scope_suppresses_findings[kw3-E_INVOICE_IRN]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_out_of_scope_suppresses_findings[kw4-SERVICES_PRESENT]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_out_of_scope_suppresses_findings[kw5-DOC_TYPE_BILL_OF_SUPPLY]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_out_of_scope_suppresses_findings[kw6-DOC_TYPE_CREDIT_NOTE]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_schema_and_ambiguity::test_valid_extraction_has_no_schema_errors",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_schema_and_ambiguity::test_invalid_structures_rejected[<lambda>0]",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_schema_and_ambiguity::test_invalid_structures_rejected[<lambda>1]",
    "status": "passed",
-   "time_s": 0.002
+   "time_s": 0.0
   },
   {
    "id": "tests.test_schema_and_ambiguity::test_invalid_structures_rejected[<lambda>2]",
    "status": "passed",
-   "time_s": 0.002
+   "time_s": 0.0
   },
   {
    "id": "tests.test_schema_and_ambiguity::test_invalid_structures_rejected[<lambda>3]",
    "status": "passed",
-   "time_s": 0.002
+   "time_s": 0.0
   },
   {
    "id": "tests.test_schema_and_ambiguity::test_invalid_structures_rejected[<lambda>4]",
    "status": "passed",
-   "time_s": 0.002
+   "time_s": 0.0
   },
   {
    "id": "tests.test_schema_and_ambiguity::test_invalid_structures_rejected[<lambda>5]",
    "status": "passed",
-   "time_s": 0.002
+   "time_s": 0.0
   },
   {
    "id": "tests.test_schema_and_ambiguity::test_invalid_structures_rejected[<lambda>6]",
    "status": "passed",
-   "time_s": 0.002
+   "time_s": 0.0
   },
   {
    "id": "tests.test_schema_and_ambiguity::test_ambiguous_ship_to_without_state_abstains",
    "status": "passed",
-   "time_s": 0.001
+   "time_s": 0.0
   },
   {
    "id": "tests.test_schema_and_ambiguity::test_bank_proviso_unresolved_abstains",
    "status": "passed",
-   "time_s": 0.003
+   "time_s": 0.001
   }
  ],
  "raw_stdout_file": "results/engine_tests_stdout.txt"
