@@ -139,7 +139,7 @@ def _example():
     return "EXAMPLE INVOICE:\n" + t.read_text() + "\nEXAMPLE OUTPUT:\n" + json.dumps(json.loads(c.read_text()))
 
 
-A3V2_SYSTEM = (
+_A3V2_RULES = (
     "You copy fields from an Indian GST invoice into JSON. Copy exactly what is printed. Never compute, correct, "
     "or invent. If something is not printed, use null (or [] for lists).\n"
     "Field rules:\n"
@@ -157,9 +157,19 @@ A3V2_SYSTEM = (
     "- other_charges = [] unless lines starting 'Add:' are printed.\n"
     "- totals: copy the printed totals; amount_in_words_value = the number written in words (Two Thousand Five Hundred "
     "Forty Eight -> 2548).\n"
-    "- missing_facts: list INVOICE_NUMBER / REVERSE_CHARGE_FLAG / HSN / PLACE_OF_SUPPLY only if not printed; ambiguities = [].\n"
-    "Return ONLY the JSON object, with exactly the keys of the example output.\n\n" + _example())
+    "- missing_facts: list INVOICE_NUMBER / REVERSE_CHARGE_FLAG / HSN / PLACE_OF_SUPPLY only if not printed; ambiguities = [].\n")
+
+A3V2_SYSTEM = _A3V2_RULES + "Return ONLY the JSON object, with exactly the keys of the example output.\n\n" + _example()
+
+# Fine-tuning prompt (SFT / arm A4): the A3v2 field rules without the in-prompt example (~2k tokens
+# shorter). The output structure is learned from the training targets. A4 must be evaluated with
+# exactly this prompt.
+SFT_SYSTEM = _A3V2_RULES + "Return ONLY the extraction.v2 JSON object."
 
 
 def prompt_hash_v2() -> str:
     return hashlib.sha256(A3V2_SYSTEM.encode()).hexdigest()[:12]
+
+
+def prompt_hash_sft() -> str:
+    return hashlib.sha256(SFT_SYSTEM.encode()).hexdigest()[:12]

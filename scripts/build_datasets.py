@@ -20,6 +20,7 @@ from verify.verify import verify_split  # noqa: E402
 from evaluation.agree import check_split  # noqa: E402
 
 SPLITS = [("train_dev", 1000, 101, ROOT / "data" / "train_dev"),
+          ("train", 4000, 505, ROOT / "data" / "train"),  # fine-tuning split (only split ever exported for upload)
           ("dev", 600, 202, ROOT / "data" / "dev"),
           ("prompt_dev", 100, 303, ROOT / "data" / "prompt_dev"),
           ("hidden_test", 600, 909, ROOT / "data" / "hidden" / "hidden_test")]

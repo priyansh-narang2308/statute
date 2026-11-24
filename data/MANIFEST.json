@@ -81,6 +81,87 @@
    "generator_version": "gen-0.2.0",
    "digest_sha256": "1ffc262f313940f50255c5cef2cb5d153bab14002f8ce3cd167fff0a59459937"
   },
+  "train": {
+   "n": 4000,
+   "verify": {
+    "verified": 4000,
+    "schema_invalid": 0
+   },
+   "agreement": {
+    "n": 4000,
+    "arith_agree": 4000,
+    "full_agree": 4000,
+    "arith_agreement_rate": 1.0,
+    "full_agreement_rate": 1.0
+   },
+   "quarantined": 0,
+   "scenario": {
+    "clean": 1238,
+    "ambiguous_pos": 186,
+    "defect1": 996,
+    "review": 568,
+    "straddle": 270,
+    "defect2": 419,
+    "oos": 323
+   },
+   "verdict": {
+    "PASS_CHECKED_SUBSET": 1608,
+    "ISSUES_FOUND": 1501,
+    "NEEDS_REVIEW": 568,
+    "OUT_OF_SCOPE": 323
+   },
+   "finding_codes": {
+    "LINE_ARITHMETIC_ERROR": 133,
+    "RATE_MISMATCH_FOR_HSN_AND_DATE": 367,
+    "R46_MISSING_HSN": 148,
+    "R46_MISSING_INVOICE_NUMBER": 146,
+    "TOTAL_ARITHMETIC_ERROR": 164,
+    "R46_INVOICE_NO_INVALID": 168,
+    "WRONG_TAX_TYPE": 259,
+    "GSTIN_STRUCTURE_INVALID": 181,
+    "AMOUNT_IN_WORDS_INCONSISTENT": 168,
+    "POS_DECLARED_MISMATCH": 80,
+    "R46_MISSING_POS_INTERSTATE": 85,
+    "R46_MISSING_RCM_FLAG": 176,
+    "GSTIN_CHECKSUM_INVALID": 146,
+    "TAX_AMOUNT_ERROR": 124,
+    "CGST_SGST_UNEQUAL": 68
+   },
+   "needs_review": {
+    "DISPATCH_STATE_DIFFERS_FROM_REGISTRATION": 92,
+    "TAXABLE_VALUE_COMPONENTS_UNSUPPORTED": 85,
+    "BANK_CREDIT_PROVISO_UNRESOLVED": 86,
+    "UTGST_RATES_NOT_VERIFIED": 75,
+    "RATE_TRANSITION_FACTS_MISSING": 84,
+    "RATE_VERSION_UNVERIFIED": 84,
+    "HSN_NOT_IN_VERIFIED_TABLE": 62
+   },
+   "out_of_scope": {
+    "SEZ": 58,
+    "EXPORT": 46,
+    "DOC_TYPE_CREDIT_NOTE": 46,
+    "SERVICES_PRESENT": 40,
+    "E_INVOICE_IRN": 41,
+    "DOC_TYPE_BILL_OF_SUPPLY": 51,
+    "REVERSE_CHARGE_YES": 41
+   },
+   "label_set": {
+    "H": 991,
+    "S": 1009,
+    "E": 1012,
+    "T": 988
+   },
+   "line_format": {
+    "D": 1030,
+    "B": 1021,
+    "C": 1002,
+    "A": 947
+   },
+   "heavy_noise": 1228,
+   "seed": 505,
+   "generator_version": "gen-0.2.0",
+   "digest_sha256": "a97bf5778549525494f96f9ecdde505aa514637345ca8f43557a71c613ed206f"
+  },
   "dev": {
    "n": 600,
    "verify": {
@@ -324,6 +405,11 @@
   }
  },
  "leakage": {
+  "train_dev|train": {
+   "identical_text": 0,
+   "same_supplier_gstin_and_invoice_no": 0,
+   "shared_gstin": 0
+  },
   "train_dev|dev": {
    "identical_text": 0,
    "same_supplier_gstin_and_invoice_no": 0,
@@ -335,6 +421,21 @@
    "shared_gstin": 0
   },
   "train_dev|hidden_test": {
+   "identical_text": 0,
+   "same_supplier_gstin_and_invoice_no": 0,
+   "shared_gstin": 0
+  },
+  "train|dev": {
+   "identical_text": 0,
+   "same_supplier_gstin_and_invoice_no": 0,
+   "shared_gstin": 0
+  },
+  "train|prompt_dev": {
+   "identical_text": 0,
+   "same_supplier_gstin_and_invoice_no": 0,
+   "shared_gstin": 0
+  },
+  "train|hidden_test": {
    "identical_text": 0,
    "same_supplier_gstin_and_invoice_no": 0,
    "shared_gstin": 0

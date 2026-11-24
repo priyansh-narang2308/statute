@@ -79,6 +79,7 @@ See `01_STAGE0_RESULTS.md`.
 8. **Stage 0 used a 120-item subset,** not the full dev set, and 2B-class models only.
 9. **A3v2 on qwen3.5:2b not run** (user decision).
 10. **No end-user application exists.** Do not say "runs locally".
+11. **Generator state-pair bug:** only 27-29 was actually withheld from non-hidden splits; 08-24 and 32-33 leak into train_dev, dev and prompt_dev (27 items). The fine-tuning export filters all three pairs, so they stay unseen in training. See `docs/DATASET.md`.
 
 ## 6. Gate: pass / fail
 | Pre-registered criterion (phase2_5/06 §5, 11) | Result | Status |
@@ -109,9 +110,9 @@ See `01_STAGE0_RESULTS.md`.
 ## 7. Exact resource needs for the next stage
 | Item | Need | Source | Cost |
 |---|---|---|---|
-| More training rows | 3,000–6,000 (AutoScientist minimum 1,000). Locally generated with new seeds. Train layouts stay disjoint from the reserved hidden templates. | `build_datasets.py` | 0 |
-| SFT file | `data/sft/train_dev_extraction.jsonl`, 1,000 rows, already prepared locally (7.7 MB). Not uploaded. | `export_sft.py` | 0 |
-| Token volume (estimate) | About 2.0k prompt + 0.7k completion tokens per row (measured on A3v2 runs; mean prompt 1,987, completion 676). That is about 8–16M tokens per epoch for 3–6k rows. The prompt can be shortened for training by dropping the in-prompt example. | measured | — |
+| More training rows | **Done 24 Nov 2026.** New `train` split: 4,000 invoices, seed 505. Verifier agreement 1.0, 0 quarantined, 0 leakage against every split, 0 hidden-only layouts. | `build_datasets.py` | 0 |
+| SFT file | **Done.** `data/sft/train_extraction.jsonl`: 3,939 rows (61 held-out state-pair rows removed), 17.7 MB, sha256 `f59f1981d07d…`, prompt `SFT@8e8d734a16eb`. Not uploaded. | `export_sft.py` | 0 |
+| Token volume (estimate) | With the short SFT prompt: about 1.0k prompt + 0.7k target tokens per row, so **≈ 6.7M tokens per epoch** (3.9M prompt + 2.7M target). Tokens per character were measured with gemma4's tokenizer on the Stage 0 runs; Qwen's tokenizer will differ somewhat. | measured | — |
 | Training | Qwen3.5-4B, LoRA SFT, extraction target only (no verdicts) | Adaption AutoScientist | **UNKNOWN**. No price published; quote required. |
 | Local eval of the fine-tuned model | Download the adapter or merged weights. About 8 GB bf16 or about 3 GB quantised (estimate). Disk free now: 22 GB. | needs your approval (download) | 0 cash |
 | 4B base reference (optional) | `qwen3.5:4b` local pull; size unknown until shown | needs your approval (download) | 0 cash |
@@ -130,8 +131,8 @@ No quotes could be obtained. Getting one needs either an Adaption API key (creat
 | P6 | Invent probe for surface variety (≤ 100 rows) | UNKNOWN (quote first) | Optional |
 
 ## 9. Fine-tuning plan (prepared, not launched)
-1. Regenerate train_dev at 4,000 rows (new seed), rerun verify, agreement and leakage checks, and export SFT. Free.
-2. Shorten the SFT system prompt by removing the in-prompt example. Keep the field rules. The target output is extraction.v2 only.
+1. ~~Generate 4,000 training rows (new seed), rerun verify, agreement and leakage checks, and export SFT.~~ Done, free.
+2. ~~Shorten the SFT system prompt by removing the in-prompt example.~~ Done: `SFT_SYSTEM` in `src/evaluation/prompts.py`, hash `8e8d734a16eb`. A4 must be evaluated with this exact prompt.
 3. Run P2, then P4 with your approval, using the pre-flight checklist in phase2_5/09 §3.
 4. Download the adapter (needs approval). Evaluate A4 against A3v2 and A0 on **hidden_test**, once, with frozen prompts.
 5. Report H1 (07 §4) and the proposed A0 comparison. If A4 does not beat A0, publish the negative result as it is.

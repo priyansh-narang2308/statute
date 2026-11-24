@@ -25,6 +25,7 @@ exact command. Raw stdout is in `results/engine_tests_stdout.txt` and the JUnit 
 | Split | Seed |
 |---|---|
 | train_dev | 101 |
+| train | 505 |
 | dev | 202 |
 | prompt_dev | 303 |
 | hidden_test | 909 |

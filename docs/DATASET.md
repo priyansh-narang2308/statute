@@ -26,7 +26,8 @@ taxpayers, no scraped data, no paid data.**
 ## Splits
 | Split | n | Seed | Use | Agreement (arith / full) | Quarantined | Heavy-noise items |
 |---|---|---|---|---|---|---|
-| train_dev | 1000 | 101 | training candidates (not uploaded) | 1.0 / 1.0 | 0 | 303 |
+| train_dev | 1000 | 101 | earlier training candidates (superseded by `train`; not uploaded) | 1.0 / 1.0 | 0 | 303 |
+| train | 4000 | 505 | **fine-tuning split**: the only split exported for upload (not uploaded yet) | 1.0 / 1.0 | 0 | 1228 |
 | dev | 600 | 202 | frozen evaluation | 1.0 / 1.0 | 0 | 191 |
 | prompt_dev | 100 | 303 | prompt tuning only | 1.0 / 1.0 | 0 | 27 |
 | hidden_test | 600 | 909 | final test only; gitignored, never uploaded | 1.0 / 1.0 | 0 | 169 |
@@ -52,6 +53,13 @@ taxpayers, no scraped data, no paid data.**
 - **Hidden-only items:**
   - reserved inter-State pairs (27-29, 24-08, 33-32)
   - reserved firm-name suffixes
+- **Known generator bug (state pairs).** The generator compares *sorted* pairs with its reserved
+  set, but two entries are written unsorted ("24","08") and ("33","32"). So only 27-29 is actually
+  kept out of non-hidden splits; 08-24 and 32-33 appear in train_dev (18), train (61), dev (7) and
+  prompt_dev (2). The generator is left byte-stable, because fixing it would regenerate every split.
+  `scripts/export_sft.py` filters all three pairs out of the fine-tuning file instead, so the hidden
+  test's state-pair slice is unseen **in training**. It is not unseen in dev / prompt_dev.
+  Reserved label sets, line formats and firm names are unaffected (0 outside hidden).
 - **Noise ops:**
   - OCR confusables (labels and names only; never digits inside values)
   - column merge
@@ -62,88 +70,92 @@ taxpayers, no scraped data, no paid data.**
   - "Heavy" means 3 or more ops (about 30% of items).
 
 ## Leakage checks (between every pair of splits)
+- train_dev|train: identical normalised text = 0, same (supplier GSTIN, invoice no) = 0, shared GSTIN = 0
 - train_dev|dev: identical normalised text = 0, same (supplier GSTIN, invoice no) = 0, shared GSTIN = 0
 - train_dev|prompt_dev: identical normalised text = 0, same (supplier GSTIN, invoice no) = 0, shared GSTIN = 0
 - train_dev|hidden_test: identical normalised text = 0, same (supplier GSTIN, invoice no) = 0, shared GSTIN = 0
+- train|dev: identical normalised text = 0, same (supplier GSTIN, invoice no) = 0, shared GSTIN = 0
+- train|prompt_dev: identical normalised text = 0, same (supplier GSTIN, invoice no) = 0, shared GSTIN = 0
+- train|hidden_test: identical normalised text = 0, same (supplier GSTIN, invoice no) = 0, shared GSTIN = 0
 - dev|prompt_dev: identical normalised text = 0, same (supplier GSTIN, invoice no) = 0, shared GSTIN = 0
 - dev|hidden_test: identical normalised text = 0, same (supplier GSTIN, invoice no) = 0, shared GSTIN = 0
 - prompt_dev|hidden_test: identical normalised text = 0, same (supplier GSTIN, invoice no) = 0, shared GSTIN = 0
 
 ## Statistics
 ### Intended verdict
-| | train_dev | dev | prompt_dev | hidden_test |
-|---|---|---|---|---|
-| ISSUES_FOUND | 356 | 247 | 38 | 207 |
-| NEEDS_REVIEW | 163 | 77 | 20 | 101 |
-| OUT_OF_SCOPE | 87 | 38 | 5 | 40 |
-| PASS_CHECKED_SUBSET | 394 | 238 | 37 | 252 |
+| | train_dev | train | dev | prompt_dev | hidden_test |
+|---|---|---|---|---|---|
+| ISSUES_FOUND | 356 | 1501 | 247 | 38 | 207 |
+| NEEDS_REVIEW | 163 | 568 | 77 | 20 | 101 |
+| OUT_OF_SCOPE | 87 | 323 | 38 | 5 | 40 |
+| PASS_CHECKED_SUBSET | 394 | 1608 | 238 | 37 | 252 |
 
 ### Scenario
-| | train_dev | dev | prompt_dev | hidden_test |
-|---|---|---|---|---|
-| ambiguous_pos | 62 | 21 | 2 | 29 |
-| clean | 280 | 184 | 29 | 187 |
-| defect1 | 241 | 175 | 24 | 129 |
-| defect2 | 105 | 62 | 10 | 72 |
-| oos | 87 | 38 | 5 | 40 |
-| review | 163 | 77 | 20 | 101 |
-| straddle | 62 | 43 | 10 | 42 |
+| | train_dev | train | dev | prompt_dev | hidden_test |
+|---|---|---|---|---|---|
+| ambiguous_pos | 62 | 186 | 21 | 2 | 29 |
+| clean | 280 | 1238 | 184 | 29 | 187 |
+| defect1 | 241 | 996 | 175 | 24 | 129 |
+| defect2 | 105 | 419 | 62 | 10 | 72 |
+| oos | 87 | 323 | 38 | 5 | 40 |
+| review | 163 | 568 | 77 | 20 | 101 |
+| straddle | 62 | 270 | 43 | 10 | 42 |
 
 ### Injected finding codes (count of occurrences)
-| | train_dev | dev | prompt_dev | hidden_test |
-|---|---|---|---|---|
-| AMOUNT_IN_WORDS_INCONSISTENT | 43 | 28 | 3 | 32 |
-| CGST_SGST_UNEQUAL | 20 | 4 | 1 | 11 |
-| GSTIN_CHECKSUM_INVALID | 35 | 19 | 6 | 19 |
-| GSTIN_STRUCTURE_INVALID | 34 | 26 | 4 | 28 |
-| LINE_ARITHMETIC_ERROR | 32 | 27 | 5 | 25 |
-| POS_DECLARED_MISMATCH | 21 | 7 | 1 | 9 |
-| R46_INVOICE_NO_INVALID | 29 | 18 | 3 | 20 |
-| R46_MISSING_HSN | 44 | 34 | 2 | 20 |
-| R46_MISSING_INVOICE_NUMBER | 40 | 23 | 3 | 25 |
-| R46_MISSING_POS_INTERSTATE | 18 | 11 | 2 | 10 |
-| R46_MISSING_RCM_FLAG | 40 | 26 | 2 | 23 |
-| RATE_MISMATCH_FOR_HSN_AND_DATE | 82 | 46 | 9 | 52 |
-| TAX_AMOUNT_ERROR | 34 | 29 | 3 | 23 |
-| TOTAL_ARITHMETIC_ERROR | 47 | 27 | 5 | 25 |
-| WRONG_TAX_TYPE | 57 | 68 | 10 | 38 |
+| | train_dev | train | dev | prompt_dev | hidden_test |
+|---|---|---|---|---|---|
+| AMOUNT_IN_WORDS_INCONSISTENT | 43 | 168 | 28 | 3 | 32 |
+| CGST_SGST_UNEQUAL | 20 | 68 | 4 | 1 | 11 |
+| GSTIN_CHECKSUM_INVALID | 35 | 146 | 19 | 6 | 19 |
+| GSTIN_STRUCTURE_INVALID | 34 | 181 | 26 | 4 | 28 |
+| LINE_ARITHMETIC_ERROR | 32 | 133 | 27 | 5 | 25 |
+| POS_DECLARED_MISMATCH | 21 | 80 | 7 | 1 | 9 |
+| R46_INVOICE_NO_INVALID | 29 | 168 | 18 | 3 | 20 |
+| R46_MISSING_HSN | 44 | 148 | 34 | 2 | 20 |
+| R46_MISSING_INVOICE_NUMBER | 40 | 146 | 23 | 3 | 25 |
+| R46_MISSING_POS_INTERSTATE | 18 | 85 | 11 | 2 | 10 |
+| R46_MISSING_RCM_FLAG | 40 | 176 | 26 | 2 | 23 |
+| RATE_MISMATCH_FOR_HSN_AND_DATE | 82 | 367 | 46 | 9 | 52 |
+| TAX_AMOUNT_ERROR | 34 | 124 | 29 | 3 | 23 |
+| TOTAL_ARITHMETIC_ERROR | 47 | 164 | 27 | 5 | 25 |
+| WRONG_TAX_TYPE | 57 | 259 | 68 | 10 | 38 |
 
 ### Needs-review reasons
-| | train_dev | dev | prompt_dev | hidden_test |
-|---|---|---|---|---|
-| BANK_CREDIT_PROVISO_UNRESOLVED | 26 | 11 | 1 | 13 |
-| DISPATCH_STATE_DIFFERS_FROM_REGISTRATION | 20 | 7 | 4 | 11 |
-| HSN_NOT_IN_VERIFIED_TABLE | 15 | 10 | 8 | 12 |
-| RATE_TRANSITION_FACTS_MISSING | 29 | 11 | 0 | 19 |
-| RATE_VERSION_UNVERIFIED | 21 | 13 | 2 | 17 |
-| TAXABLE_VALUE_COMPONENTS_UNSUPPORTED | 28 | 9 | 4 | 19 |
-| UTGST_RATES_NOT_VERIFIED | 24 | 16 | 1 | 10 |
+| | train_dev | train | dev | prompt_dev | hidden_test |
+|---|---|---|---|---|---|
+| BANK_CREDIT_PROVISO_UNRESOLVED | 26 | 86 | 11 | 1 | 13 |
+| DISPATCH_STATE_DIFFERS_FROM_REGISTRATION | 20 | 92 | 7 | 4 | 11 |
+| HSN_NOT_IN_VERIFIED_TABLE | 15 | 62 | 10 | 8 | 12 |
+| RATE_TRANSITION_FACTS_MISSING | 29 | 84 | 11 | 0 | 19 |
+| RATE_VERSION_UNVERIFIED | 21 | 84 | 13 | 2 | 17 |
+| TAXABLE_VALUE_COMPONENTS_UNSUPPORTED | 28 | 85 | 9 | 4 | 19 |
+| UTGST_RATES_NOT_VERIFIED | 24 | 75 | 16 | 1 | 10 |
 
 ### Out-of-scope reasons
-| | train_dev | dev | prompt_dev | hidden_test |
-|---|---|---|---|---|
-| DOC_TYPE_BILL_OF_SUPPLY | 15 | 1 | 1 | 5 |
-| DOC_TYPE_CREDIT_NOTE | 16 | 5 | 0 | 4 |
-| EXPORT | 9 | 10 | 0 | 3 |
-| E_INVOICE_IRN | 13 | 6 | 1 | 12 |
-| REVERSE_CHARGE_YES | 21 | 3 | 2 | 4 |
-| SERVICES_PRESENT | 8 | 8 | 0 | 5 |
-| SEZ | 5 | 5 | 1 | 7 |
+| | train_dev | train | dev | prompt_dev | hidden_test |
+|---|---|---|---|---|---|
+| DOC_TYPE_BILL_OF_SUPPLY | 15 | 51 | 1 | 1 | 5 |
+| DOC_TYPE_CREDIT_NOTE | 16 | 46 | 5 | 0 | 4 |
+| EXPORT | 9 | 46 | 10 | 0 | 3 |
+| E_INVOICE_IRN | 13 | 41 | 6 | 1 | 12 |
+| REVERSE_CHARGE_YES | 21 | 41 | 3 | 2 | 4 |
+| SERVICES_PRESENT | 8 | 40 | 8 | 0 | 5 |
+| SEZ | 5 | 58 | 5 | 1 | 7 |
 
 ### Label set
-| | train_dev | dev | prompt_dev | hidden_test |
-|---|---|---|---|---|
-| E | 242 | 159 | 26 | 61 |
-| H | 251 | 140 | 27 | 63 |
-| R | 0 | 0 | 0 | 357 |
-| S | 253 | 154 | 21 | 56 |
-| T | 254 | 147 | 26 | 63 |
+| | train_dev | train | dev | prompt_dev | hidden_test |
+|---|---|---|---|---|---|
+| E | 242 | 1012 | 159 | 26 | 61 |
+| H | 251 | 991 | 140 | 27 | 63 |
+| R | 0 | 0 | 0 | 0 | 357 |
+| S | 253 | 1009 | 154 | 21 | 56 |
+| T | 254 | 988 | 147 | 26 | 63 |
 
 ### Line format
-| | train_dev | dev | prompt_dev | hidden_test |
-|---|---|---|---|---|
-| A | 244 | 146 | 18 | 47 |
-| B | 256 | 128 | 25 | 65 |
-| C | 255 | 166 | 29 | 52 |
-| D | 245 | 160 | 28 | 56 |
-| R | 0 | 0 | 0 | 380 |
+| | train_dev | train | dev | prompt_dev | hidden_test |
+|---|---|---|---|---|---|
+| A | 244 | 947 | 146 | 18 | 47 |
+| B | 256 | 1021 | 128 | 25 | 65 |
+| C | 255 | 1002 | 166 | 29 | 52 |
+| D | 245 | 1030 | 160 | 28 | 56 |
+| R | 0 | 0 | 0 | 0 | 380 |
