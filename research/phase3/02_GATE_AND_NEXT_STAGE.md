@@ -22,7 +22,7 @@ Latest displayed balance: 2,550 credits. Nothing in this file is approved. Every
 - **Commits:** local git, `47a3ce9` (code) and `4243518` (test record). Nothing pushed.
 
 ## 2. Tests executed
-- 197 collected, **197 passed**, 0 failed. Executed with pytest 7.4.4 against commit `c48d206` (earlier runs: 104 at `47a3ce9`, 174 at `2d37e44`).
+- 206 collected, **206 passed**, 0 failed. Executed with pytest 7.4.4 against commit `449b793` (earlier runs: 104 at `47a3ce9`, 174 at `2d37e44`, 197 at `c48d206`).
 - Evidence: `results/engine_test_results.json`, with `results/engine_tests_stdout.txt`.
 - **By area:**
 
@@ -39,6 +39,7 @@ Latest displayed balance: 2,550 credits. Nothing in this file is approved. Every
   | Schema and abstention | 10 |
   | Evaluation harness (metrics, bootstrap, sanitizer, rules parser) | 26 |
   | Generator invariants | 9 |
+  | SFT export safeguards (split refusal, held-out pairs, frozen prompt hashes) | 9 |
   | Property + regression + rules parser | 7 |
   | Independence | 5 |
 
@@ -88,7 +89,7 @@ See `01_STAGE0_RESULTS.md`.
 | Kill: A0 rules-only ≥ 0.85 on noise-heavy | 0.607 | **Not triggered** |
 | GO band: H < 0.65, or JSON validity < 0.95, or abstention F1 < 0.70 | H = 0.258 (2B proxy) | **GO band** |
 | Errors are the fixable kind (≥ 60% extraction or abstention) | 100% extraction | **Pass** |
-| Engine: 150 tests + 60/60 golden | 197 tests, all passing; 72 golden legal cases (49 in golden files + 23 Rule 46) | **Pass** |
+| Engine: 150 tests + 60/60 golden | 206 tests, all passing; 72 golden legal cases (49 in golden files + 23 Rule 46) | **Pass** |
 | Rate rows PRIMARY-VERBATIM | CGST (CBIC) and SGST (Maharashtra Gazette) official and verbatim; IGST verbatim from a third-party-hosted copy, consistent with CGST + SGST | **Pass** (IGST copy caveat) |
 | Generator/verifier arithmetic agreement 100% | 1.0 | **Pass** |
 | You accept scope (02) and architecture (03) | not yet given | **Open** |
@@ -98,7 +99,7 @@ See `01_STAGE0_RESULTS.md`.
 - The headroom test lands clearly in the GO band.
 - No credits should be spent until all four of these are done:
   - (a) you approve scope and architecture
-  - ~~(b) the test and golden counts reach the bar~~ done (197 tests / 72 golden)
+  - ~~(b) the test and golden counts reach the bar~~ done (206 tests / 72 golden)
   - ~~(c) the CGST rows are upgraded to the CBIC gazette text~~ done 24 Nov 2026
   - (d) an AutoScientist quote is seen and is under 300 credits
 
