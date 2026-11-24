@@ -1,16 +1,16 @@
 {
- "commit": "2d37e4418f0a5da93dec5255a6788c125b4da9ff",
+ "commit": "c48d2067daa2b29a1df12d2836b6fb06c86bff18",
  "code_tree_dirty_vs_commit": false,
- "executed_at": "2026-11-24T12:58:40",
+ "executed_at": "2026-11-24T13:02:52",
  "runner": "pytest 7.4.4",
  "python": "3.13.9",
  "command": "PYTHONPATH=src python -m pytest -v -p no:cacheprovider --junitxml=results/engine_tests_junit.xml",
  "summary": {
-  "tests": 174,
+  "tests": 197,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
-  "time": 1.791
+  "time": 1.781
  },
  "by_file": {
   "tests.test_arithmetic": {
@@ -59,7 +59,7 @@
    "skipped": 0
   },
   "tests.test_rate_table_integrity": {
-   "passed": 15,
+   "passed": 38,
    "failed": 0,
    "skipped": 0
   },
@@ -143,12 +143,12 @@
   {
    "id": "tests.test_generator_invariants::test_all_gstins_fictional_and_values_survive_noise[dev]",
    "status": "passed",
-   "time_s": 0.08
+   "time_s": 0.076
   },
   {
    "id": "tests.test_generator_invariants::test_all_gstins_fictional_and_values_survive_noise[hidden_test]",
    "status": "passed",
-   "time_s": 0.07
+   "time_s": 0.075
   },
   {
    "id": "tests.test_generator_invariants::test_checksum_valid_unless_checksum_defect_injected",
@@ -168,7 +168,7 @@
   {
    "id": "tests.test_generator_invariants::test_meta_labels_use_engine_vocabulary[dev]",
    "status": "passed",
-   "time_s": 0.014
+   "time_s": 0.013
   },
   {
    "id": "tests.test_generator_invariants::test_meta_labels_use_engine_vocabulary[hidden_test]",
@@ -183,7 +183,7 @@
   {
    "id": "tests.test_generator_invariants::test_generator_never_writes_real_looking_bank_details",
    "status": "passed",
-   "time_s": 0.013
+   "time_s": 0.016
   },
   {
    "id": "tests.test_golden_engine::test_golden_s14_engine_correct_rate_passes[CGST s.14(a)(i): s]",
@@ -513,7 +513,7 @@
   {
    "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[A-E]",
    "status": "passed",
-   "time_s": 0.166
+   "time_s": 0.16
   },
   {
    "id": "tests.test_harness::test_rules_parser_field_accuracy_per_template[A-T]",
@@ -618,12 +618,12 @@
   {
    "id": "tests.test_property_regression::test_property_random_clean_invoices_pass",
    "status": "passed",
-   "time_s": 0.032
+   "time_s": 0.031
   },
   {
    "id": "tests.test_property_regression::test_property_any_taxable_perturbation_over_tolerance_is_caught",
    "status": "passed",
-   "time_s": 0.023
+   "time_s": 0.022
   },
   {
    "id": "tests.test_property_regression::test_property_engine_is_deterministic",
@@ -638,12 +638,12 @@
   {
    "id": "tests.test_property_regression::test_regression_generator_verifier_agreement_and_determinism",
    "status": "passed",
-   "time_s": 0.233
+   "time_s": 0.222
   },
   {
    "id": "tests.test_property_regression::test_regression_generated_gstins_are_fictional",
    "status": "passed",
-   "time_s": 0.021
+   "time_s": 0.06
   },
   {
    "id": "tests.test_property_regression::test_rules_parser_roundtrip_on_clean_template",
@@ -718,12 +718,127 @@
   {
    "id": "tests.test_rate_table_integrity::test_evidence_line_refs_point_at_existing_lines",
    "status": "passed",
-   "time_s": 0.006
+   "time_s": 0.007
   },
   {
    "id": "tests.test_rate_table_integrity::test_schema_files_in_sync_with_models",
    "status": "passed",
    "time_s": 0.004
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_no_live_row_relies_on_inferred_text",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_every_9_2025_row_cites_all_three_notifications",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R2523-a-ctr.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R2523-a-mgst.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R2523-a-itr.txt]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R3208-a-ctr.txt]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R3208-a-mgst.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R3208-a-itr.txt]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R3917-a-ctr.txt]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R3917-a-mgst.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R3917-a-itr.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R7318-a-ctr.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R7318-a-mgst.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R7318-a-itr.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R8481-a-ctr.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R8481-a-mgst.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R8481-a-itr.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R8544-a-ctr.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R8544-a-mgst.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R8544-a-itr.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R4012-a-ctr.txt]",
+   "status": "passed",
+   "time_s": 0.0
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R4012-a-mgst.txt]",
+   "status": "passed",
+   "time_s": 0.001
+  },
+  {
+   "id": "tests.test_rate_table_integrity::test_evidence_line_is_the_cited_schedule_entry[R4012-a-itr.txt]",
+   "status": "passed",
+   "time_s": 0.001
   },
   {
    "id": "tests.test_rates::test_unverified_rows_not_loaded",
@@ -803,7 +918,7 @@
   {
    "id": "tests.test_rule46::test_invalid_invoice_number[AAAAAAAAAAAAAAAAA]",
    "status": "passed",
-   "time_s": 0.027
+   "time_s": 0.0
   },
   {
    "id": "tests.test_rule46::test_invalid_invoice_number[INV#12]",
