@@ -1,0 +1,137 @@
+# Phase 3 · 02: Gate report, remaining bugs, next-stage resources, proposed Adaption operations
+
+Date: 24 Nov 2026.
+
+**Spend so far:**
+- Adaption credits used: **0**
+- Datasets uploaded: **0**
+- Models downloaded: **0**
+- Cash: **0**
+
+Latest displayed balance: 2,550 credits. Nothing in this file is approved. Every operation needs your explicit "yes".
+
+## 1. Code created
+- **Engine:** `src/gst_audit/` (engine 0.2.0). Typed models, generated JSON Schemas, versioned LIVE-only rate table, s.14 and s.10 logic, Rule 46, GSTIN checks, strict abstention.
+- **Data pipeline:** `src/gen/` (generator), `src/verify/` (independent verifier), `src/evaluation/` (agreement, rules parser, prompts, Ollama client, metrics, runner).
+- **Scripts:** `scripts/`:
+  - `build_datasets.py`
+  - `run_stage0*.sh`
+  - `summarize_stage0.py`
+  - `diagnose_stage0.py`
+  - `export_sft.py`
+- **Commits:** local git, `47a3ce9` (code) and `4243518` (test record). Nothing pushed.
+
+## 2. Tests executed
+- 104 collected, **104 passed**, 0 failed. Executed with pytest 7.4.4 against commit `47a3ce9`.
+- Evidence: `results/engine_test_results.json`, with `results/engine_tests_stdout.txt`.
+- **By area:**
+
+  | Area | Tests |
+  |---|---|
+  | s.14 golden | 18 |
+  | Place of supply golden | 11 |
+  | Rule 46 + scope | 23 |
+  | Arithmetic | 12 |
+  | Rates and transitions | 12 |
+  | GSTIN | 6 |
+  | Schema and abstention | 10 |
+  | Property + regression + rules parser | 7 |
+  | Independence | 5 |
+
+## 3. Dataset statistics
+Full tables are in `docs/DATASET.md`.
+
+| Split | n | Notes |
+|---|---|---|
+| train_dev | 1,000 | |
+| dev | 600 | |
+| prompt_dev | 100 | |
+| hidden_test | 600 | Gitignored, local only. About 60% use reserved templates. |
+
+- Generator/verifier agreement: **1.0** arithmetic and **1.0** full, on every split. 0 items quarantined.
+- Cross-split leakage: **0** on all checks.
+- Common-mode caveat: the generator and verifier share one rate table.
+
+## 4. Headroom results
+See `01_STAGE0_RESULTS.md`.
+
+| Arm | M4 exact |
+|---|---|
+| Best model arm (A3v2 gemma4:e2b) | 0.258 |
+| Regex rules (A0), same 120 invoices | 0.783 |
+| Regex rules (A0), full dev | 0.808 |
+| Regex rules (A0), noise-heavy full dev | 0.607 |
+
+## 5. Remaining bugs and limitations
+1. **A0 false positives (19–23%)** on clean invoices: rules-parser misses under heavy noise. This is a baseline weakness, not an engine bug.
+2. **The engine trusts a printed supplier `state_code`** when it disagrees with the GSTIN, and returns `SUPPLIER_LOCATION_UNDETERMINED`. This is correct behaviour, but it amplifies extraction errors.
+3. **No holiday calendar,** so borderline bank credits under the s.14 proviso abstain.
+4. **CGST 9/2025 rows are inferred** from the SGST and IGST mirrors, not read from the CGST gazette.
+5. **Not verified:** the UTGST rate notification, 10/2025 exemptions, and the pre-22-Sep-2025 regime. All three abstain.
+6. **The 'Q' fictional-PAN marker** is believed safe, not verified.
+7. **No human-typed invoices** exist, and the out-of-template performance of A0 and the models is unmeasured.
+8. **Stage 0 used a 120-item subset,** not the full dev set, and 2B-class models only.
+9. **A3v2 on qwen3.5:2b not run** (user decision).
+10. **No end-user application exists.** Do not say "runs locally".
+
+## 6. Gate: pass / fail
+| Pre-registered criterion (phase2_5/06 §5, 11) | Result | Status |
+|---|---|---|
+| NO-GO band: best untuned + engine ≥ 0.90, noisy ≥ 0.85, abstention F1 ≥ 0.85 | 0.258 / 0.143 / 0.48 | **Not triggered** |
+| Kill: A0 rules-only ≥ 0.85 on noise-heavy | 0.607 | **Not triggered** |
+| GO band: H < 0.65, or JSON validity < 0.95, or abstention F1 < 0.70 | H = 0.258 (2B proxy) | **GO band** |
+| Errors are the fixable kind (≥ 60% extraction or abstention) | 100% extraction | **Pass** |
+| Engine: 150 tests + 60/60 golden | 104 tests; about 52 golden-style cases | **Fail (short)** |
+| Rate rows PRIMARY-VERBATIM | IGST/SGST verbatim; CGST inferred | **Partial** |
+| Generator/verifier arithmetic agreement 100% | 1.0 | **Pass** |
+| You accept scope (02) and architecture (03) | not yet given | **Open** |
+| P2 + P4 pre-flight shown and approved | not yet | **Open** |
+
+**Verdict: HEADROOM GO, but SPEND BLOCKED.**
+- The headroom test lands clearly in the GO band.
+- No credits should be spent until all four of these are done:
+  - (a) you approve scope and architecture
+  - (b) the test and golden counts reach the bar
+  - (c) the CGST rows are upgraded to the CBIC gazette text
+  - (d) an AutoScientist quote is seen and is under 300 credits
+
+**Proposed addition** to the success criteria. This is labelled as an addition, because the pre-registered H1 remains as written:
+- The fine-tuned hybrid (A4) must also beat **A0** on M4 on the hidden test.
+- It must also beat A0 on the noise-heavy and reserved-template slices.
+- Otherwise the honest conclusion is "a regex script is enough", whatever A4 − A3 turns out to be.
+
+## 7. Exact resource needs for the next stage
+| Item | Need | Source | Cost |
+|---|---|---|---|
+| More training rows | 3,000–6,000 (AutoScientist minimum 1,000). Locally generated with new seeds. Train layouts stay disjoint from the reserved hidden templates. | `build_datasets.py` | 0 |
+| SFT file | `data/sft/train_dev_extraction.jsonl`, 1,000 rows, already prepared locally (7.7 MB). Not uploaded. | `export_sft.py` | 0 |
+| Token volume (estimate) | About 2.0k prompt + 0.7k completion tokens per row (measured on A3v2 runs; mean prompt 1,987, completion 676). That is about 8–16M tokens per epoch for 3–6k rows. The prompt can be shortened for training by dropping the in-prompt example. | measured | — |
+| Training | Qwen3.5-4B, LoRA SFT, extraction target only (no verdicts) | Adaption AutoScientist | **UNKNOWN**. No price published; quote required. |
+| Local eval of the fine-tuned model | Download the adapter or merged weights. About 8 GB bf16 or about 3 GB quantised (estimate). Disk free now: 22 GB. | needs your approval (download) | 0 cash |
+| 4B base reference (optional) | `qwen3.5:4b` local pull; size unknown until shown | needs your approval (download) | 0 cash |
+| Human-typed sanity set | About 30 invoices typed by people (not generated). I cannot produce these myself. | you or friends | 0 |
+| Local compute | About 19 s per invoice for gemma-class extraction, so about 3 h for 600 hidden-test items per arm | this Mac | 0 |
+
+## 8. Proposed Adaption operations (none run; quotes not obtained)
+No quotes could be obtained. Getting one needs either an Adaption API key (creating one is not authorised) or opening the AutoScientist quote screen in the UI, which you can do yourself without spending. Credit figures below come from Phase 2.5 and are estimates.
+
+| ID | Operation | Est. credits | Precondition |
+|---|---|---|---|
+| P1 | Hosted large-model reference: A3v2 prompt with a big model, 120-item subset | ≈0.1–0.3 (estimate from published token price) | Your yes |
+| P2 | Upload the **train_dev SFT file only**. Never dev or hidden. | UNKNOWN (likely free; preprocessing shows a quote) | Your yes + pre-flight |
+| P3 | Dataset quality evaluation | UNKNOWN (quote first) | Optional |
+| P4 | AutoScientist SFT, Qwen3.5-4B LoRA | **UNKNOWN**. Stop if > 300. | Gate items (a)–(d) |
+| P6 | Invent probe for surface variety (≤ 100 rows) | UNKNOWN (quote first) | Optional |
+
+## 9. Fine-tuning plan (prepared, not launched)
+1. Regenerate train_dev at 4,000 rows (new seed), rerun verify, agreement and leakage checks, and export SFT. Free.
+2. Shorten the SFT system prompt by removing the in-prompt example. Keep the field rules. The target output is extraction.v2 only.
+3. Run P2, then P4 with your approval, using the pre-flight checklist in phase2_5/09 §3.
+4. Download the adapter (needs approval). Evaluate A4 against A3v2 and A0 on **hidden_test**, once, with frozen prompts.
+5. Report H1 (07 §4) and the proposed A0 comparison. If A4 does not beat A0, publish the negative result as it is.
+
+## 10. LinkedIn
+- **Real milestone reached:** a tested engine and a measured headroom result.
+- A draft can be prepared from these numbers only.
+- **Not published, and it must not claim the project runs locally** (no application yet).
+- Any post waits for your go-ahead.

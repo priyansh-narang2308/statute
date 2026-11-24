@@ -1,481 +1,154 @@
 {
- "A0_rules_subset": {
-  "verdict_confusion(gold->pred)": {
-   "ISSUES_FOUND->ISSUES_FOUND": 49,
-   "ISSUES_FOUND->PASS_CHECKED_SUBSET": 1,
-   "NEEDS_REVIEW->ISSUES_FOUND": 4,
-   "NEEDS_REVIEW->NEEDS_REVIEW": 11,
-   "OUT_OF_SCOPE->OUT_OF_SCOPE": 8,
-   "PASS_CHECKED_SUBSET->ISSUES_FOUND": 11,
-   "PASS_CHECKED_SUBSET->PASS_CHECKED_SUBSET": 36
-  },
-  "top_field_misses": [
-   [
-    "lines.#.description",
-    27
-   ],
-   [
-    "lines.#.taxable_value",
-    26
-   ],
-   [
-    "lines.#.qty",
-    26
-   ],
-   [
-    "lines.#.unit",
-    25
-   ],
-   [
-    "lines.#.hsn",
-    22
-   ],
-   [
-    "lines.#.unit_price",
-    20
-   ],
-   [
-    "lines.#.cgst_amount",
-    17
-   ],
-   [
-    "lines.#.sgst_amount",
-    17
-   ],
-   [
-    "lines.len",
-    12
-   ],
-   [
-    "lines.#.cgst_rate",
-    10
-   ],
-   [
-    "lines.#.sgst_rate",
-    10
-   ],
-   [
-    "supplier.name",
-    9
-   ],
-   [
-    "supplier.address",
-    9
-   ],
-   [
-    "lines.#.discount",
-    7
-   ],
-   [
-    "totals.taxable_total",
-    7
-   ]
-  ],
-  "spurious_codes": [
-   [
-    "TOTAL_ARITHMETIC_ERROR",
-    11
-   ],
-   [
-    "R46_MISSING_QTY_UNIT",
-    7
-   ],
-   [
-    "LINE_ARITHMETIC_ERROR",
-    5
-   ],
-   [
-    "R46_MISSING_RCM_FLAG",
-    3
-   ],
-   [
-    "AMOUNT_IN_WORDS_INCONSISTENT",
-    2
-   ],
-   [
-    "R46_MISSING_HSN",
-    2
-   ],
-   [
-    "R46_MISSING_TAXABLE_VALUE",
-    2
-   ],
-   [
-    "R46_MISSING_LINES",
-    2
-   ],
-   [
-    "R46_MISSING_TOTAL_VALUE",
-    1
-   ],
-   [
-    "R46_MISSING_SUPPLIER_DETAILS",
-    1
-   ]
-  ],
-  "raw_schema_errors": []
- },
- "A3_gemma4_e2b": {
+ "A3v2_gemma4_e2b": {
   "verdict_confusion(gold->pred)": {
    "ISSUES_FOUND->INVALID": 1,
-   "ISSUES_FOUND->ISSUES_FOUND": 25,
-   "ISSUES_FOUND->NEEDS_REVIEW": 2,
-   "ISSUES_FOUND->NO_JSON": 2,
-   "ISSUES_FOUND->OUT_OF_SCOPE": 20,
-   "NEEDS_REVIEW->INVALID": 2,
-   "NEEDS_REVIEW->ISSUES_FOUND": 5,
-   "NEEDS_REVIEW->NEEDS_REVIEW": 2,
-   "NEEDS_REVIEW->OUT_OF_SCOPE": 6,
-   "OUT_OF_SCOPE->INVALID": 1,
-   "OUT_OF_SCOPE->ISSUES_FOUND": 1,
-   "OUT_OF_SCOPE->OUT_OF_SCOPE": 6,
-   "PASS_CHECKED_SUBSET->ISSUES_FOUND": 22,
-   "PASS_CHECKED_SUBSET->NEEDS_REVIEW": 2,
-   "PASS_CHECKED_SUBSET->NO_JSON": 2,
-   "PASS_CHECKED_SUBSET->OUT_OF_SCOPE": 17,
-   "PASS_CHECKED_SUBSET->PASS_CHECKED_SUBSET": 4
+   "ISSUES_FOUND->ISSUES_FOUND": 46,
+   "ISSUES_FOUND->NEEDS_REVIEW": 3,
+   "NEEDS_REVIEW->ISSUES_FOUND": 9,
+   "NEEDS_REVIEW->NEEDS_REVIEW": 6,
+   "OUT_OF_SCOPE->ISSUES_FOUND": 4,
+   "OUT_OF_SCOPE->OUT_OF_SCOPE": 4,
+   "PASS_CHECKED_SUBSET->ISSUES_FOUND": 32,
+   "PASS_CHECKED_SUBSET->NEEDS_REVIEW": 5,
+   "PASS_CHECKED_SUBSET->PASS_CHECKED_SUBSET": 10
   },
   "top_field_misses": [
    [
-    "totals.amount_in_words_value",
-    112
-   ],
-   [
-    "movement.dispatch_state_code",
-    110
-   ],
-   [
-    "lines.#.utgst_rate",
-    97
-   ],
-   [
-    "lines.#.utgst_amount",
-    97
-   ],
-   [
-    "other_charges.len",
-    79
-   ],
-   [
     "lines.#.hsn",
-    68
+    57
    ],
    [
     "supplier.state_code",
-    50
-   ],
-   [
-    "totals.utgst_total",
-    48
-   ],
-   [
-    "scope_flags",
-    46
-   ],
-   [
-    "lines.#.description",
-    44
-   ],
-   [
-    "lines.#.taxable_value",
-    41
-   ],
-   [
-    "lines.#.qty",
-    38
-   ],
-   [
-    "lines.#.unit",
-    38
-   ],
-   [
-    "invoice.reverse_charge",
-    35
-   ],
-   [
-    "totals.taxable_total",
-    30
-   ]
-  ],
-  "spurious_codes": [
-   [
-    "TOTAL_ARITHMETIC_ERROR",
-    44
-   ],
-   [
-    "GSTIN_STATE_MISMATCH",
-    27
-   ],
-   [
-    "R46_MISSING_HSN",
-    19
-   ],
-   [
-    "R46_MISSING_RCM_FLAG",
-    17
-   ],
-   [
-    "TAX_AMOUNT_ERROR",
-    14
-   ],
-   [
-    "LINE_ARITHMETIC_ERROR",
-    12
-   ],
-   [
-    "R46_MISSING_QTY_UNIT",
-    9
-   ],
-   [
-    "WRONG_TAX_TYPE",
-    1
-   ]
-  ],
-  "raw_schema_errors": [
-   [
-    "invoice/reverse_charge: 'false' is not valid under any of the given sc",
-    70
-   ],
-   [
-    "lines/0/cgst_rate: '9' is not valid under any of the given schemas",
-    50
-   ],
-   [
-    "lines/0/utgst_rate: '18' is not valid under any of the given schemas",
-    35
-   ],
-   [
-    "scope_flags/0: '' is not one of ['SERVICES_PRESENT', 'EXPORT', 'IMPORT",
-    32
-   ],
-   [
-    "scope_flags/0: 'EX_INVOICE_IRN' is not one of ['SERVICES_PRESENT', 'EX",
-    26
-   ],
-   [
-    "lines/0/sgst_rate: '9' is not valid under any of the given schemas",
-    22
-   ],
-   [
-    "lines/0/igst_rate: '18' is not valid under any of the given schemas",
-    16
-   ],
-   [
-    "lines/0/cgst_rate: '2.5' is not valid under any of the given schemas",
-    3
-   ]
-  ]
- },
- "A3_qwen3_5_2b": {
-  "verdict_confusion(gold->pred)": {
-   "ISSUES_FOUND->INVALID": 16,
-   "ISSUES_FOUND->ISSUES_FOUND": 31,
-   "ISSUES_FOUND->NEEDS_REVIEW": 2,
-   "ISSUES_FOUND->OUT_OF_SCOPE": 1,
-   "NEEDS_REVIEW->INVALID": 2,
-   "NEEDS_REVIEW->ISSUES_FOUND": 10,
-   "NEEDS_REVIEW->NEEDS_REVIEW": 2,
-   "NEEDS_REVIEW->OUT_OF_SCOPE": 1,
-   "OUT_OF_SCOPE->INVALID": 4,
-   "OUT_OF_SCOPE->ISSUES_FOUND": 3,
-   "OUT_OF_SCOPE->OUT_OF_SCOPE": 1,
-   "PASS_CHECKED_SUBSET->INVALID": 14,
-   "PASS_CHECKED_SUBSET->ISSUES_FOUND": 29,
-   "PASS_CHECKED_SUBSET->NEEDS_REVIEW": 2,
-   "PASS_CHECKED_SUBSET->PASS_CHECKED_SUBSET": 2
-  },
-  "top_field_misses": [
-   [
-    "lines.#.description",
-    69
-   ],
-   [
-    "lines.#.cgst_amount",
     55
    ],
    [
-    "lines.#.cgst_rate",
-    50
-   ],
-   [
-    "lines.#.unit",
-    47
-   ],
-   [
-    "lines.#.hsn",
-    42
-   ],
-   [
-    "lines.#.sgst_amount",
-    40
-   ],
-   [
-    "lines.#.qty",
+    "lines.#.discount",
     37
    ],
    [
-    "totals.cgst_total",
-    36
-   ],
-   [
     "lines.#.taxable_value",
-    35
-   ],
-   [
-    "lines.#.sgst_rate",
-    35
-   ],
-   [
-    "other_charges.len",
-    34
-   ],
-   [
-    "lines.#.utgst_rate",
     31
    ],
    [
-    "lines.#.utgst_amount",
-    31
+    "lines.#.description",
+    30
    ],
    [
-    "totals.taxable_total",
+    "lines.#.qty",
+    27
+   ],
+   [
+    "invoice.reverse_charge",
     24
    ],
    [
-    "totals.sgst_total",
+    "lines.#.unit",
     23
+   ],
+   [
+    "invoice.declared_place_of_supply_state_code",
+    22
+   ],
+   [
+    "lines.len",
+    17
+   ],
+   [
+    "totals.taxable_total",
+    15
+   ],
+   [
+    "lines.#.unit_price",
+    12
+   ],
+   [
+    "lines.#.cgst_amount",
+    10
+   ],
+   [
+    "invoice.payment_book_date",
+    9
+   ],
+   [
+    "invoice.payment_bank_credit_date",
+    8
    ]
   ],
   "spurious_codes": [
    [
-    "TOTAL_ARITHMETIC_ERROR",
+    "GSTIN_STATE_MISMATCH",
     50
    ],
    [
+    "R46_MISSING_HSN",
+    48
+   ],
+   [
     "LINE_ARITHMETIC_ERROR",
-    26
+    35
+   ],
+   [
+    "TOTAL_ARITHMETIC_ERROR",
+    35
+   ],
+   [
+    "R46_MISSING_QTY_UNIT",
+    28
+   ],
+   [
+    "R46_MISSING_RCM_FLAG",
+    24
    ],
    [
     "TAX_AMOUNT_ERROR",
     21
    ],
    [
-    "GSTIN_STATE_MISMATCH",
-    18
+    "R46_MISSING_DESCRIPTION",
+    13
    ],
    [
-    "R46_MISSING_HSN",
-    17
+    "R46_MISSING_TAXABLE_VALUE",
+    11
    ],
    [
-    "R46_MISSING_QTY_UNIT",
-    17
-   ],
-   [
-    "WRONG_TAX_TYPE",
+    "R46_MISSING_TAX_AMOUNT",
     9
-   ],
-   [
-    "RATE_MISMATCH_FOR_HSN_AND_DATE",
-    4
-   ],
-   [
-    "R46_MISSING_RCM_FLAG",
-    4
-   ],
-   [
-    "AMOUNT_IN_WORDS_INCONSISTENT",
-    3
    ]
   ],
   "raw_schema_errors": [
    [
-    "supplier/state_code: 'UP' is not valid under any of the given schemas",
-    12
+    "missing_facts/0: 'hsn' is not one of ['SUPPLIER_GSTIN', 'RECIPIENT_GST",
+    15
    ],
    [
-    "supplier/state_code: 'WB' is not valid under any of the given schemas",
-    10
-   ],
-   [
-    "recipient/state_code: 'WB' is not valid under any of the given schemas",
-    8
-   ],
-   [
-    "lines/0/hsn: 7318 is not valid under any of the given schemas",
+    "totals: Additional properties are not allowed ('igst_amount' was unexp",
     7
    ],
    [
-    "lines/0/hsn: 3917 is not valid under any of the given schemas",
-    7
+    "other_charges/0: Additional properties are not allowed ('description' ",
+    2
    ],
    [
-    "lines/0/hsn: 2523 is not valid under any of the given schemas",
-    7
+    "invoice/issue_date: '19 April 2026' is not valid under any of the give",
+    2
    ],
    [
-    "recipient/state_code: 'UP' is not valid under any of the given schemas",
-    6
+    "invoice/issue_date: '19-Dec-2025' is not valid under any of the given ",
+    1
    ],
    [
-    "recipient/state_code: 'KL' is not valid under any of the given schemas",
-    5
+    "invoice/issue_date: '14 January 2026' is not valid under any of the gi",
+    1
+   ],
+   [
+    "invoice/issue_date: '16.05.26' is not valid under any of the given sch",
+    1
+   ],
+   [
+    "invoice/supply_date: '16.05.26' is not valid under any of the given sc",
+    1
    ]
   ]
- },
- "A2_gemma4_e2b": {
-  "verdict_confusion(gold->pred)": {
-   "ISSUES_FOUND->ISSUES_FOUND": 41,
-   "ISSUES_FOUND->PASS_CHECKED_SUBSET": 9,
-   "NEEDS_REVIEW->ISSUES_FOUND": 12,
-   "NEEDS_REVIEW->PASS_CHECKED_SUBSET": 3,
-   "OUT_OF_SCOPE->ISSUES_FOUND": 8,
-   "PASS_CHECKED_SUBSET->ISSUES_FOUND": 39,
-   "PASS_CHECKED_SUBSET->PASS_CHECKED_SUBSET": 8
-  },
-  "top_field_misses": [],
-  "spurious_codes": [
-   [
-    "LINE_ARITHMETIC_ERROR",
-    49
-   ],
-   [
-    "TOTAL_ARITHMETIC_ERROR",
-    36
-   ],
-   [
-    "AMOUNT_IN_WORDS_INCONSISTENT",
-    33
-   ],
-   [
-    "R46_MISSING_TAX_AMOUNT",
-    29
-   ],
-   [
-    "R46_MISSING_TAXABLE_VALUE",
-    28
-   ],
-   [
-    "R46_MISSING_TOTAL_VALUE",
-    27
-   ],
-   [
-    "R46_MISSING_RATE",
-    26
-   ],
-   [
-    "R46_MISSING_QTY_UNIT",
-    26
-   ],
-   [
-    "R46_MISSING_HSN",
-    24
-   ],
-   [
-    "CGST_SGST_UNEQUAL",
-    23
-   ]
-  ],
-  "raw_schema_errors": []
  }
 }
