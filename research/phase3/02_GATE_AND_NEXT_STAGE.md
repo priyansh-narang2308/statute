@@ -3,12 +3,12 @@
 Date: 24 Nov 2026.
 
 **Spend so far:**
-- Adaption credits used: **0**
-- Datasets uploaded: **0**
+- Adaption credits used: **40** (24 Nov 2026, user-approved: data adaption on the training upload, Prompt Deduplication recipe only; House Special and expansion turned off)
+- Datasets uploaded: **1**: `train_extraction_pc.jsonl` (train split only, 3,939 rows, sha256 `45b8f904…`), Adaption dataset `b5d766bd-7365-40a4-9ba3-c3a2c37a3faf`, app quality score 9/10
 - Models downloaded: **0**
 - Cash: **0**
 
-Latest displayed balance: 2,550 credits. Nothing in this file is approved. Every operation needs your explicit "yes".
+Displayed balance before the first spend: 2,550 credits; expected after: 2,510. Nothing in this file is approved. Every operation needs your explicit "yes".
 
 ## 1. Code created
 - **Engine:** `src/gst_audit/` (engine 0.2.0). Typed models, generated JSON Schemas, versioned LIVE-only rate table, s.14 and s.10 logic, Rule 46, GSTIN checks, strict abstention.
