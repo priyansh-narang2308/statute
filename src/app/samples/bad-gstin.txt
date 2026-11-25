@@ -1,0 +1,26 @@
+Banas Steel Stores  |  GST: 09UKEQW1931X2ZD
+B-9, Sector 5, Noida, Uttar Pradesh
+--------------------------------------------------
+INVOICE
+Inv#: GH/105/25
+Date: 2026-03-01
+RCM applicable: No
+
+To: Chambal Hardware Mart
+  Shop 7, Laxmi Road, Lucknow, Uttar Pradesh
+  GST: 09RPHQR2164A1ZI
+  State: Uttar Pradesh (09)
+
+1  PVC Pipe 2 inch 6 m                     3917       200 NOS        515.00   1,03,000.00
+       CGST 9% 9,270.00  SGST 9% 9,270.00
+2  OPC 53 Grade Cement (50 kg bag)         2523        25 BAG        381.00      9,525.00
+       CGST 9% 857.25  SGST 9% 857.25
+3  Retreaded Tractor Tyre 13.6-28          4012         1 NOS     13,968.00     13,968.00
+       CGST 9% 1,257.12  SGST 9% 1,257.12
+
+Value: 1,26,493.00
+CGST: 11,384.37   SGST: 11,384.37
+Round off: 0.26
+TOTAL: Rs. 1,49,262.00
+Rs. (words): Rupees One Lakh Forty Nine Thousand Two Hundred Sixty Two Only
+For Banas Steel Stores    Authorised Signatory

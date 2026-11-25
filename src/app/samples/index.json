@@ -1,0 +1,72 @@
+[
+ {
+  "id": "clean",
+  "title": "Clean invoice",
+  "description": "Everything checks out",
+  "source": "data/train inv_tr5050000003 (synthetic, fictional parties)",
+  "expected_verdict": "PASS_CHECKED_SUBSET"
+ },
+ {
+  "id": "wrong-rate",
+  "title": "Wrong GST rate",
+  "description": "Copper wire billed at 5% IGST instead of 18%",
+  "source": "data/train inv_tr5050000008 (synthetic, fictional parties)",
+  "expected_verdict": "ISSUES_FOUND"
+ },
+ {
+  "id": "wrong-tax-type",
+  "title": "Wrong tax type",
+  "description": "IGST charged where CGST + SGST applies",
+  "source": "data/train inv_tr5050000088 (synthetic, fictional parties)",
+  "expected_verdict": "ISSUES_FOUND"
+ },
+ {
+  "id": "cgst-sgst-unequal",
+  "title": "CGST ≠ SGST",
+  "description": "Unequal CGST and SGST rates on a line",
+  "source": "data/train inv_tr5050000098 (synthetic, fictional parties)",
+  "expected_verdict": "ISSUES_FOUND"
+ },
+ {
+  "id": "line-arithmetic",
+  "title": "Arithmetic error",
+  "description": "Qty × price does not equal taxable value",
+  "source": "data/train inv_tr5050000002 (synthetic, fictional parties)",
+  "expected_verdict": "ISSUES_FOUND"
+ },
+ {
+  "id": "missing-hsn",
+  "title": "Missing HSN",
+  "description": "A line has no HSN code (Rule 46(g))",
+  "source": "data/train inv_tr5050000032 (synthetic, fictional parties)",
+  "expected_verdict": "ISSUES_FOUND"
+ },
+ {
+  "id": "bad-gstin",
+  "title": "Invalid GSTIN",
+  "description": "GSTIN check digit is wrong",
+  "source": "data/train inv_tr5050000036 (synthetic, fictional parties)",
+  "expected_verdict": "ISSUES_FOUND"
+ },
+ {
+  "id": "rate-change",
+  "title": "Rate-change date",
+  "description": "Supply around the 22 Sep 2025 rate change",
+  "source": "data/train inv_tr5050000026 (synthetic, fictional parties)",
+  "expected_verdict": "ISSUES_FOUND"
+ },
+ {
+  "id": "bank-proviso",
+  "title": "Needs review",
+  "description": "Payment credited near the rate change",
+  "source": "data/train inv_tr5050000057 (synthetic, fictional parties)",
+  "expected_verdict": "NEEDS_REVIEW"
+ },
+ {
+  "id": "sez",
+  "title": "Out of scope",
+  "description": "SEZ supply, not covered",
+  "source": "data/train inv_tr5050000018 (synthetic, fictional parties)",
+  "expected_verdict": "OUT_OF_SCOPE"
+ }
+]

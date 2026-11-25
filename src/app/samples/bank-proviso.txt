@@ -1,0 +1,23 @@
+                        Tax Invoice                         
+Chambal Hardware Mart
+Plot 14, MIDC Phase 2, Hubballi, Karnataka
+29ASHQD1886Z3ZD
+Bill No.: GH-690
+Dated: 29.10.26
+Supply Dt: 03.11.26
+Whether tax is payable on reverse charge: No
+
+Buyer (Bill to): Konkan Distributors
+  Plot 14, MIDC Phase 2, Bengaluru, Karnataka
+  GSTIN/UIN: 29PKYQT4846H2ZL
+  State: Karnataka (29)
+
+Retreaded tractor rear tyre 16.9-28, 4012, 50, NOS, 14,760.00, 0, 738,000.00, CGST 2.5% 18,450.00  SGST 2.5% 18,450.00
+
+Sub-total (Taxable) ........ 738,000.00
+Central Tax ........ 18,450.00
+State Tax .......... 18,450.00
+Total ........ INR 774,900.00
+Amount Chargeable (in words): Rupees Seven Lakh Seventy Four Thousand Nine Hundred Only
+Advance/Payment recd. (books): 30.10.26; bank credit: 09.11.26
+For Chambal Hardware Mart    Authorised Signatory

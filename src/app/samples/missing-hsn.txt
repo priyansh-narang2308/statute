@@ -1,0 +1,23 @@
+Terms: Goods once sold will not be taken back. Interest @18% p.a. on overdue bills.
+TAX INVOICE / कर बीजक
+Declaration: We declare that this invoice shows the actual price of the goods described.
+From: Nilgiri Electricals / Unit 3, Ring Road, New Delhi, Delhi / GST No: 07KXLQR6713G1ZU
+Bill No / बिल सं.: SI-710
+Dinank: 2026-03-23
+Supply ka State: Maharashtra (27)
+RCM: No
+
+Bank: Fictional Co-op Bank, A/c 000000000000, IFSC FAKE0000000
+Kharidar: Saurashtra Building Materials
+  No. 41, 3rd Cross, Pune, Maharashtra
+  GST No: 27EGEQR7580W1ZW
+  State Code: 27
+
+1. Synthetic Enamel Paint 20 L | HSN 3208 | 25 TIN x 2,872.00 | Kar yogya mulya 71,800.00 | IGST 18% 12,924.00
+2. Gate Valve CI 2 inch | HSN  | 200 NOS x 1,472.00 | Kar yogya mulya 2,94,400.00 | IGST 18% 52,992.00
+
+Kar yogya mulya: 3,66,200.00
+IGST: 65,916.00
+Kul Rashi: Rs. 4,32,116.00
+Shabdon mein: Rupees Four Lakh Thirty Two Thousand One Hundred Sixteen Only
+For Nilgiri Electricals    Authorised Signatory

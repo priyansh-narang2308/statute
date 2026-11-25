@@ -1,0 +1,27 @@
+                   TAX INVOICE / कर बीजक                    
+Kaveri Enterprises
+B-9, Sector 5, Madurai, Tamil Nadu
+GST No: 33XPNQR3875L1ZG
+Bill No / बिल सं.: NB/26-27/574
+Dinank: 08-Jun-2026
+Supply ka State: Uttar Pradesh (09)
+RCM: No
+
+Kharidar: 5aurashtra Entcrprises
+  Survey 88, NH Bypass, Noida, Uttar Pradcsh
+  GST No: 09GRTQJ2099X2ZZ
+  State: Uttar Pradesh (09)
+
+Item 1: PVC Pipe 2 inch 6 m
+   HSN/SAC: 3917   Qty: 1 NOS   Rate: 404.00 less disc 20.20
+   Kar yogya mulya: 383.80   CGST 9% 34.54  SGST 9% 34.54
+Item 2: MS Hex Bolt M12 x 50
+   HSN/SAC: 7318   Qty: 2 NOS   Rate: 7.00 less disc 0.70
+   Kar yogya mulya: 13.30   CGST 9% 1.20  SGST 9% 1.20
+Item 3: Brass 8all Valve 1 inch
+   HSN/SAC: 8481   Qty: 200 NOS   Rate: 637.00
+   Kar yogya mulya: 1,27,400.00   CGST 9% 11,466.00  SGST 9% 11,466.00
+
+1,27,797.10 + CG5T 11,501.74 + SGST 11,501.74 + R/O 0.42 = Kul Rashi ₹1,50,801.00
+Shabdon mein: Rupees One Lakh Fifty Thousand Eight Hundred One Only
+For Kaveri Enterprises    Authorised Signatory

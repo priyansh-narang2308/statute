@@ -1,0 +1,19 @@
+TAX INVOICE
+From: Tapti Enterprises / B-9, Sector 5, Coimbatore, Tamil Nadu / GSTIN: 33NAYQE1505Y1ZI
+Invoice No: INV64
+Invoice Date: 30-Aug-2026
+Reverse Charge: No
+
+Bill To: Pench Valve Co.
+  No. 41, 3rd Cross, Chennai, Tamil Nadu
+  GSTIN: 33YHRQG5026H2ZO
+  State Code: 33
+
+CPVC Elbow 1 inch, 3917, 10, NOS, 36.00, 0, 360.00, CGST 9% 32.40  SGST 9% 32.40
+OPC 53 Grade Cement (50 kg bag), 2523, 1, BAG, 351.00, 17.55, 343.45, CGST 9% 30.91  SGST 9% 30.91
+Gate Valve CI 2 inch, 8481, 25, NOS, 1,696.00, 0, 42,400.00, CGST 9% 3,816.00  SGST 9% 3,816.00
+
+43,103.45 + CGST 3,879.31 + SGST 3,879.31 + R/O -0.07 = Grand Total ₹50,862.00
+Amount in words: Rupees Fifty Thousand Eight Hundred Sixty Two Only
+Declaration: We declare that this invoice shows the actual price of the goods described.
+For Tapti Enterprises    Authorised Signatory

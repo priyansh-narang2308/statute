@@ -3,3 +3,7 @@ pydantic==2.14.2
 jsonschema==4.25.0
 pytest==7.4.4
 requests==2.31.0
+# Local web app (src/app)
+fastapi==0.104.1
+uvicorn==0.24.0
+httpx==0.28.1

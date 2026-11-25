@@ -88,7 +88,7 @@ See `01_STAGE0_RESULTS.md`.
 7. **No human-typed invoices** exist, and the out-of-template performance of A0 and the models is unmeasured.
 8. **Stage 0 used a 120-item subset,** not the full dev set, and 2B-class models only.
 9. **A3v2 on qwen3.5:2b not run** (user decision).
-10. **No end-user application exists.** Do not say "runs locally".
+10. ~~No end-user application exists.~~ **Resolved 25 Nov 2026:** a local web app (`src/app/`, `scripts/run_app.sh`) runs on this machine with the rules reader; model readers are optional. The fine-tuned model is not yet in it.
 11. **Generator state-pair bug:** only 27-29 was actually withheld from non-hidden splits; 08-24 and 32-33 leak into train_dev, dev and prompt_dev (27 items). The fine-tuning export filters all three pairs, so they stay unseen in training. See `docs/DATASET.md`.
 
 ## 6. Gate: pass / fail
@@ -150,5 +150,5 @@ No quotes could be obtained. Getting one needs either an Adaption API key (creat
 ## 10. LinkedIn
 - **Real milestone reached:** a tested engine and a measured headroom result.
 - A draft can be prepared from these numbers only.
-- **Not published, and it must not claim the project runs locally** (no application yet).
+- **Not published.** It may now say the app runs locally (rules reader); it must not claim fine-tuned-model results until the hidden-set evaluation exists.
 - Any post waits for your go-ahead.

@@ -1,0 +1,22 @@
+                        TAX INVOICE                         
+Nilgiri Hardware Mart
+Plot 14, MIDC Phase 2, Hyderabad, Telangana
+GSTIN: 36ECWQX2936P1Z5
+Invoice No: INV253
+Invoice Date: 17 January 2026
+Date of Supply: 17 January 2026
+Place of Supply: Telangana (36)
+Reverse Charge: No
+
+Bill To: Sabari Agencies
+  B-9, Sector 5, Warangal, Telangana
+  GSTIN: 36YALQN3098U2ZS
+  State: Telangana (36)
+
+PU Wood Lacquer 4 L, 3208, 100, TIN, 1,127.00, 0, 1,12,700.00, CGST 9% 10,143.00  SGST 6% 6,762.00
+
+Taxable Value: 1,12,700.00
+CGST: 10,143.00   SGST: 6,762.00
+Grand Total: Rs. 1,29,605.00
+Amount in words: Rupees One Lakh Twenty Nine Thousand Six Hundred Five Only
+For Nilgiri Hardware Mart    Authorised Signatory
