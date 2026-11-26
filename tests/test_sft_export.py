@@ -88,13 +88,15 @@ def test_local_prompt_completion_file_if_present_matches_adaption_columns():
 def test_a4_inference_prompt_matches_training_rows():
     """A4 is evaluated on exactly what it was trained on: one user turn holding the uploaded prompt,
     then the assistant turn opened with an empty think block (as the adapter's template renders it)."""
-    adapter = ROOT / "models" / "a4_adapter" / "tokenizer_config.json"
-    if not adapter.exists():
+    adapter = ROOT / "models" / "a4_adapter"
+    if not (adapter / "tokenizer_config.json").exists():
         pytest.skip("A4 adapter not downloaded locally")
-    from evaluation import hf_local
+    from transformers import AutoTokenizer
     from evaluation.prompts import SFT_SYSTEM
+    tok = AutoTokenizer.from_pretrained(adapter, local_files_only=True)
     user = SFT_SYSTEM + "\n\nINVOICE TEXT:\n" + "TAX INVOICE\nInvoice No: X-1"
-    text = hf_local.build_prompt_text(user)
+    text = tok.apply_chat_template([{"role": "user", "content": user}], tokenize=False,
+                                   add_generation_prompt=True, enable_thinking=False)
     assert text == "<|im_start|>user\n" + user + "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
     pc = ROOT / "data" / "sft" / "train_extraction_pc.jsonl"
     if pc.exists():

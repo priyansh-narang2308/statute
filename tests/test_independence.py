@@ -36,4 +36,4 @@ def test_hidden_split_is_gitignored():
 
 def test_llm_client_restricted_to_cached_models():
     from evaluation.llm import ALLOWED_MODELS
-    assert ALLOWED_MODELS == {"qwen3.5:2b", "gemma4:e2b"}
+    assert ALLOWED_MODELS == {"qwen3.5:2b", "gemma4:e2b", "gst-audit-a4:latest", "gst-audit-a4"}

@@ -2,7 +2,7 @@
 
 usage: python -m evaluation.run_headroom --split data/dev --ids data/dev/headroom_ids.txt --arm A3 --model qwen3.5:2b
 arms: A0 rules-only | A1 untuned e2e | A2 prompt-engineered e2e | A3 hybrid (model extraction -> engine)
-      A4 fine-tuned hybrid: local Qwen3.5-4B + AutoScientist LoRA (evaluation.hf_local), prompt SFT_SYSTEM
+      A4 fine-tuned hybrid: Ollama gst-audit-a4:latest, prompt SFT_SYSTEM
 """
 from __future__ import annotations
 
@@ -109,6 +109,8 @@ ABSTAIN_INVALID = {"verdict": "NEEDS_REVIEW", "codes": [], "needs_review": ["EXT
 
 
 def run(split: Path, ids: list[str], arm: str, model: str | None, out: Path, seed: int = 0) -> dict:
+    if arm == "A4" and not model:
+        model = "gst-audit-a4:latest"
     eng = Engine()
     (out / "raw").mkdir(parents=True, exist_ok=True)
     rows = []
@@ -124,14 +126,13 @@ def run(split: Path, ids: list[str], arm: str, model: str | None, out: Path, see
             raw = {"content": json.dumps(rules_extract(text)), "wall_s": 0}
             rawp.write_text(json.dumps(raw))
         elif arm == "A4":
-            from . import hf_local
+            model_name = model or "gst-audit-a4:latest"
+            prompt_text = prompts.SFT_SYSTEM + "\n\nINVOICE TEXT:\n" + text
             try:  # one user turn = the exact training prompt (SFT_SYSTEM + blank line + invoice)
-                raw = hf_local.generate(prompts.SFT_SYSTEM + "\n\nINVOICE TEXT:\n" + text)
-            except FileNotFoundError:
-                raise
+                raw = chat(model_name, system="", user=prompt_text, seed=seed)
             except Exception as e:  # keep the failure as data
                 raw = {"content": None, "error": repr(e)}
-            raw.update(id=iid, arm=arm, model=hf_local.MODEL_ID)
+            raw.update(id=iid, arm=arm, model=model_name)
             rawp.write_text(json.dumps(raw))
         else:
             system = {"A1": prompts.A1_SYSTEM, "A2": prompts.A2_SYSTEM, "A3": prompts.A3_SYSTEM, "A3v2": prompts.A3V2_SYSTEM}[arm]
