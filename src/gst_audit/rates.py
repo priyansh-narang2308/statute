@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -88,7 +89,8 @@ def guard_holds(guard: str, description: str | None) -> bool:
         return True
     d = (description or "").lower()
     retread = "retread" in d or "re-tread" in d
-    tractor = "tractor" in d
+    # Word-boundary match: "tractor" but not "non-tractor", "extractor", etc.
+    tractor = bool(re.search(r'\btractor\b', d)) and not bool(re.search(r'\bnon[- ]?tractor\b', d))
     if guard == "RETREADED_TRACTOR_TYRE":
         return retread and tractor
     if guard == "NOT_RETREADED_TRACTOR_TYRE":

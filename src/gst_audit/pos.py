@@ -63,9 +63,12 @@ def place_of_supply(x: Extraction) -> PosResult:
     ship = _party_state(x.ship_to) if x.ship_to else None
     assumptions: list[str] = []
 
-    ship_differs = x.ship_to is not None and (
-        (x.ship_to.name and x.recipient.name and x.ship_to.name.strip().lower() != x.recipient.name.strip().lower())
-        or (ship is not None and bill is not None and ship != bill))
+    # s.10(1)(b) bill-to/ship-to: only trigger when ship-to is a genuinely DIFFERENT entity
+    # (name differs AND/OR state differs).  Same name + same state = same entity, no deemed POS.
+    _ship_name_differs = (x.ship_to.name and x.recipient.name
+                          and x.ship_to.name.strip().lower() != x.recipient.name.strip().lower()) if x.ship_to else False
+    _ship_state_differs = (ship is not None and bill is not None and ship != bill)
+    ship_differs = x.ship_to is not None and (_ship_name_differs or _ship_state_differs)
     if ship_differs:
         if bill is None:
             return PosResult(None, "IGST_s10_1_b", TaxType.UNDETERMINED, needs_review=["PLACE_OF_SUPPLY_UNDETERMINED"])

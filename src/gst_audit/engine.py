@@ -190,12 +190,13 @@ class Engine:
                           ("utgst", t.utgst_total), ("igst", t.igst_total)):
                 if tv is not None and not _close(round(sums[k], 2), tv, tol):
                     c.add("TOTAL_ARITHMETIC_ERROR", Severity.ERROR, f"totals.{k}_total", "CGST Rules r.46(j)", exp=round(sums[k], 2), found=tv)
-        if t.grand_total is not None and t.taxable_total is not None:
+        taxable_base = t.taxable_total if t.taxable_total is not None else (round(sums["taxable"], 2) if complete else None)
+        if t.grand_total is not None and taxable_base is not None:
             ro = t.round_off or 0.0
             if abs(ro) > 1.0 + 1e-9:
                 c.add("ROUND_OFF_EXCESSIVE", Severity.WARN, "totals.round_off", "consistency: round-off <= INR 1", found=ro)
             charges = sum(ch.amount or 0 for ch in x.other_charges)
-            exp = round(t.taxable_total + sum(v or 0 for v in (t.cgst_total, t.sgst_total, t.utgst_total, t.igst_total)) + ro + charges, 2)
+            exp = round(taxable_base + sum(v or 0 for v in (t.cgst_total, t.sgst_total, t.utgst_total, t.igst_total)) + ro + charges, 2)
             if not _close(exp, t.grand_total, tol):
                 c.add("TOTAL_ARITHMETIC_ERROR", Severity.ERROR, "totals.grand_total", "CGST Rules r.46(j)", exp=exp, found=t.grand_total)
         if t.amount_in_words_value is not None and t.grand_total is not None and not _close(t.amount_in_words_value, t.grand_total, 0.5):
@@ -252,7 +253,15 @@ class Engine:
             if row is None:
                 c.nr(why)
                 continue
-            out = TimeOfSupply(rule_applied=res.rule, rate_version_dates=[row.valid_from.isoformat()])
+            # Accumulate per-line ToS; don't overwrite previous lines' results.
+            line_tos = TimeOfSupply(rule_applied=res.rule, rate_version_dates=[row.valid_from.isoformat()])
+            if out is None:
+                out = line_tos
+            else:
+                # Merge: keep the first rule but accumulate distinct version dates.
+                for d_str in line_tos.rate_version_dates:
+                    if d_str not in out.rate_version_dates:
+                        out.rate_version_dates.append(d_str)
             if tt == TaxType.INTER_IGST:
                 if ln.igst_rate is not None and ln.igst_rate != row.igst:
                     c.add("RATE_MISMATCH_FOR_HSN_AND_DATE", Severity.ERROR, "igst_rate", f"{row.source} [{row.row_id}]; CGST {res.rule}",

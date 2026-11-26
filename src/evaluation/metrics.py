@@ -130,7 +130,9 @@ def aggregate(rows: list[dict]) -> dict:
     for c in codes:
         tp, fp, fn = code_tp[c], code_fp[c], code_fn[c]
         f1s[c] = round(2 * tp / (2 * tp + fp + fn), 4) if (2 * tp + fp + fn) else 1.0
-    gold_codes = [c for c in codes if code_tp[c] + code_fn[c] > 0]
+    # Include ALL codes in macro average — pure FP codes (gold=0, fp>0) must
+    # penalise the score, not be silently dropped.
+    gold_codes = codes  # was: [c for c in codes if code_tp[c] + code_fn[c] > 0]
     rt, rf, rn = ex["req_tp"], ex["req_fp"], ex["req_fn"]
     light_n = n - m["heavy_n"]
     return {
