@@ -1,0 +1,16 @@
+{
+  "id": "priyanshnarang/gst-audit-a4-merge-quantize",
+  "title": "gst-audit-a4-merge-quantize",
+  "code_file": "a4_merge_quantize.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "priyanshnarang/gst-audit-a4-adapter"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

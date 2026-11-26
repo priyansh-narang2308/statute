@@ -69,39 +69,50 @@ def test_run_headroom_a4_invokes_chat_with_sft_prompt(tmp_path):
     mock_extraction_json = {
         "schema_version": "extraction.v2",
         "doc_type": "TAX_INVOICE",
-        "invoice_number": "INV-123",
-        "invoice_date": "2026-01-15",
-        "supplier": {"name": "Test Supplier", "gstin": "27ABCDE1234F1Z5", "state_code": "27"},
-        "recipient": {"name": "Test Buyer", "gstin": "27ABCDE1234F1Z6", "state_code": "27"},
-        "place_of_supply": "27",
-        "supply_type": "INTRA_STATE",
-        "rcm": False,
-        "movement": {"goods_movement": True, "e_way_bill": None},
+        "scope_flags": [],
+        "supplier": {"name": "Test Supplier", "address": "1 Road", "gstin": "27ABCQD1234E1Z5", "state_code": "27"},
+        "recipient": {"name": "Test Buyer", "address": "2 Road", "gstin": "27PQRQS5678T1Z5", "state_code": "27"},
+        "ship_to": None,
+        "movement": {"goods_movement": None, "dispatch_state_code": None},
+        "invoice": {
+            "number": "INV-123",
+            "issue_date": "2026-01-15",
+            "supply_date": None,
+            "payment_book_date": None,
+            "payment_bank_credit_date": None,
+            "declared_place_of_supply_state_code": "27",
+            "reverse_charge": False,
+        },
         "lines": [{
-            "description": "Item 1",
-            "hsn_sac": "3917",
-            "item_type": "GOODS",
-            "quantity": 1.0,
+            "description": "PVC Pipe",
+            "hsn": "3917",
+            "qty": 1.0,
             "unit": "NOS",
             "unit_price": 100.0,
-            "discount_amount": 0.0,
-            "taxable_amount": 100.0,
+            "discount": None,
+            "taxable_value": 100.0,
             "cgst_rate": 9.0,
             "cgst_amount": 9.0,
             "sgst_rate": 9.0,
             "sgst_amount": 9.0,
-            "igst_rate": 0.0,
-            "igst_amount": 0.0,
-            "total_line_amount": 118.0
+            "utgst_rate": None,
+            "utgst_amount": None,
+            "igst_rate": None,
+            "igst_amount": None,
         }],
+        "other_charges": [],
         "totals": {
-            "taxable_amount": 100.0,
-            "cgst_amount": 9.0,
-            "sgst_amount": 9.0,
-            "igst_amount": 0.0,
-            "round_off": 0.0,
-            "total": 118.0
-        }
+            "taxable_total": 100.0,
+            "cgst_total": 9.0,
+            "sgst_total": 9.0,
+            "utgst_total": None,
+            "igst_total": None,
+            "round_off": None,
+            "grand_total": 118.0,
+            "amount_in_words_value": 118.0,
+        },
+        "missing_facts": [],
+        "ambiguities": [],
     }
 
     import json
@@ -147,3 +158,11 @@ def test_modelfile_and_import_script_exist():
     script = ROOT / "scripts" / "import_a4_ollama.sh"
     assert script.exists()
     assert script.stat().st_mode & 0o111  # executable
+
+
+def test_kaggle_notebook_embeds_frozen_sft_prompt():
+    import json as _json
+    nb = _json.loads((ROOT / "kaggle" / "a4_merge_quantize.ipynb").read_text())
+    src = "".join("".join(c["source"]) for c in nb["cells"])
+    assert repr(prompts.SFT_SYSTEM) in src
+    assert prompts.prompt_hash_sft() in src
