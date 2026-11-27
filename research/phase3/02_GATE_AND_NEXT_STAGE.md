@@ -188,9 +188,10 @@ All three AutoScientist optimization and training runs across the Qwen model fam
 | **S-08** | Frontier Hosted Model Inference & Reasoning | `qwen3.5-397b` | Hosted API | ~2 credits | `succeeded` |
 | **S-09** | Massive Domain Augmentation (40k Rows) | Adaption Data Engine (`db7f22b5...`) | 40,000 generated (53,794 total) | 400 credits | `succeeded` |
 | **S-10** | Pan-Indian Multilingual Localization (Hi, Ta, Mr) | Adaption Data Engine (`9f3c28b3...`) | 41,760 localized (55,348 total) | 418 credits | `succeeded` |
-| **S-11** | 70B AutoScientist Training (Llama-3.3-70B) | `meta-llama/Llama-3.3-70B-Instruct-Reference` (`1d138bc8...`) | 53,794 rows (`db7f22b5...`) | ~400 credits | `running` |
-| **S-12** | Statutory LLM-as-a-Judge Custom Rubric Certification | Adaption Custom Evals (`d835b27c...`) | 55,348 rows (`9f3c28b3...`) | ~250 credits | `running` |
-| **S-13** | South/West Multilingual Localization (Kn, Te, Gu) | Adaption Data Engine (`5698e750...`) | 41,760 localized rows | 418 credits | `running` |
+| **S-11** | 70B AutoScientist Training (Llama-3.3-70B) | `meta-llama/Llama-3.3-70B-Instruct-Reference` (`1d138bc8...`) | 53,794 rows (`db7f22b5...`) | ~400 credits | `running` (Iter 1.0/3.0, win rate 0.3549) |
+| **S-12** | Statutory LLM-as-a-Judge Custom Rubric Certification | Adaption Custom Evals (`d835b27c...`) | 55,348 rows (`9f3c28b3...`) | ~50 credits | `succeeded` (Score 3.08/10, +8.8% delta) |
+| **S-13** | South/West Multilingual Localization (Kn, Te, Gu) | Adaption Data Engine (`5698e750...`) | 53,506 total rows (41,760 localized) | 418 credits | `succeeded` |
 | **S-14** | Frontier Hosted Giant Model Tournament (397B, 120B, 31B) | Adaption Hosted Responses API | 3 models, 9 case evals | ~20 credits | `succeeded` |
+| **S-15** | 31B AutoScientist Training (Gemma-4-31B) | `google/gemma-4-31B-it` (`e3f9c575...`) | 55,348 rows (`9f3c28b3...`) | ~250 credits | `running` (Iter 1.0/3.0, win rate 0.3249) |
 
 
