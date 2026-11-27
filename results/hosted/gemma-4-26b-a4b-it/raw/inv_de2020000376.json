@@ -1,0 +1,7 @@
+{
+  "id": "inv_de2020000376",
+  "model": "gemma-4-26b-a4b-it",
+  "output_text": "```json\n{\n  \"extraction\": {\n    \"invoice_number\": \"SI-335\",\n    \"date\": \"2026-02-23\",\n    \"supplier\": {\n      \"name\": \"Pench Valve Co.\",\n      \"address\": \"No. 41, 3rd Cross, Faridabad, Haryana\",\n      \"gstin\": \"06URMQD7495N2ZE\"\n    },\n    \"recipient\": {\n      \"name\": \"Tapti Distributors\",\n      \"address\": \"B-9, Sector 5, Kochi, Kerala\",\n      \"gstin\": \"32SLDQY6686W1Z5\",\n      \"state_code\": \"32\"\n    },\n    \"ship_to\": null,\n    \"scope_flags\": [],\n    \"movement\": {\n      \"dispatch_state_code\": null,\n      \"goods_movement\": null\n    },\n    \"reverse_charge\": false,\n    \"lines\": [\n      {\n        \"description\": \"1 Anchor Fastener 10mm 7318\",\n        \"hsn\": \"7318\",\n        \"quantity\": 12,\n        \"unit_price\": 19.0,\n        \"tax_rates\": [\n          {\n            \"rate\": 18,\n            \"type\": \"IGST\",\n            \"amount\": 41.04\n          }\n        ],\n        \"amount\": 228.0\n      }\n    ],\n    \"other_charges\": [],\n    \"totals\": {\n      \"total_value\": 269.0,\n      \"tax_amount\": 41.04,\n      \"round_off\": -0.04,\n      \"amount_in_words_value\": 269.0\n    },\n    \"missing_facts\": [\n      \"HSN\"\n    ],\n    \"ambiguities\": []\n  }\n}\n```",
+  "cost": 0.000160191,
+  "timestamp": 1795725125.602605
+}

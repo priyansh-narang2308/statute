@@ -1,0 +1,7 @@
+{
+  "id": "inv_de2020000212",
+  "model": "gemma-4-26b-a4b-it",
+  "output_text": "```json\n{\n  \"extraction\": {\n    \"invoice_number\": \"GH/442/25\",\n    \"date\": \"2026-01-26\",\n    \"supplier\": {\n      \"name\": \"Godavari Bolt Works\",\n      \"gstin\": \"09RYMQE6869N3ZV\",\n      \"address\": \"Gala 22, Industrial Estate, Kanpur, Uttar Pradesh\"\n    },\n    \"recipient\": {\n      \"name\": \"Chambal Hardware Mart\",\n      \"gstin\": \"08JXXQZ7439L1ZP\",\n      \"address\": \"B-9, Sector 5, Jodhpur, Rajasthan\",\n      \"state_code\": \"08\"\n    },\n    \"ship_to\": null,\n    \"scope_flags\": [],\n    \"movement\": {\n      \"dispatch_state_code\": null,\n      \"goods_movement\": null\n    },\n    \"reverse_charge\": false,\n    \"lines\": [\n      {\n        \"description\": \"Brass Ball Valve 1 inch\",\n        \"hsn\": \"8481\",\n        \"quantity\": 20,\n        \"unit\": \"NOS\",\n        \"rate\": 706.0,\n        \"amount\": 14120.0,\n        \"igst_rate\": 18,\n        \"igst_amount\": 2541.6,\n        \"cgst_rate\": null,\n        \"sgst_rate\": null,\n        \"utgst_rate\": null,\n        \"discount\": null\n      }\n    ],\n    \"other_charges\": [],\n    \"totals\": {\n      \"sub_total\": 14120.0,\n      \"tax_total\": 2541.6,\n      \"rounding\": 0.4,\n      \"grand_total\": 16662.0,\n      \"amount_in_words_value\": 16662\n    },\n    \"missing_facts\": [\n      \"PLACE_OF_SUPPLY\"\n    ],\n    \"ambiguities\": []\n  }\n}\n```",
+  "cost": 0.0001762305,
+  "timestamp": 1795724293.355872
+}

@@ -1,0 +1,7 @@
+{
+  "id": "inv_de2020000117",
+  "model": "gemma-4-26b-a4b-it",
+  "output_text": "```json\n{\n  \"extraction\": {\n    \"invoice_number\": \"TX-467\",\n    \"invoice_date\": \"2026-02-25\",\n    \"supplier\": {\n      \"name\": \"Konkan Paint Depot\",\n      \"address\": \"Survey 88, NH Bypass, New Delhi, Delhi\",\n      \"gstin\": \"07VZPQF7407E1ZQ\"\n    },\n    \"recipient\": {\n      \"name\": \"Aravali Electricals\",\n      \"address\": \"B-9, Sector 5, Ahmedabad, Gujarat\",\n      \"gstin\": \"24MXSQS3621K3ZK\",\n      \"state_code\": \"24\"\n    },\n    \"ship_to\": null,\n    \"place_of_supply\": \"24\",\n    \"scope_flags\": [],\n    \"movement\": {\n      \"dispatch_state_code\": null,\n      \"goods_movement\": null\n    },\n    \"reverse_charge\": false,\n    \"lines\": [\n      {\n        \"description\": \"PVC Pipe 2 inch 6 m\",\n        \"hsn\": \"3917\",\n        \"quantity\": 100,\n        \"unit_price\": 601.0,\n        \"taxable_value\": 60100.0,\n        \"igst_rate\": 18,\n        \"igst_amount\": 10818.0,\n        \"cgst_rate\": null,\n        \"cgst_amount\": null,\n        \"sgst_rate\": null,\n        \"sgst_amount\": null,\n        \"utgst_rate\": null,\n        \"utgst_amount\": null,\n        \"discount\": null\n      }\n    ],\n    \"other_charges\": [],\n    \"totals\": {\n      \"taxable_value\": 60100.0,\n      \"igst_total\": 10818.0,\n      \"grand_total\": 70918.0,\n      \"amount_in_words_value\": 70918.0\n    },\n    \"missing_facts\": []\n  }\n}\n```",
+  "cost": 0.000177174,
+  "timestamp": 1795723817.523229
+}

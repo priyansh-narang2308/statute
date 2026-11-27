@@ -1,0 +1,7 @@
+{
+  "id": "inv_de2020000095",
+  "model": "gemma-4-26b-a4b-it",
+  "output_text": "```json\n{\n  \"extraction\": {\n    \"invoice_number\": \"SI-24\",\n    \"date\": \"2026-02-27\",\n    \"supplier\": {\n      \"name\": \"Malwa Valve Co.\",\n      \"address\": \"Survey 88, NH Bypass, Mysuru, Karnataka\",\n      \"gstin\": \"29HHTQC5302U3Z9\"\n    },\n    \"recipient\": {\n      \"name\": \"Vindhya Building Materia1s\",\n      \"address\": \"Shop 7, Laxmi Road, Panipat, Haryana\",\n      \"gstin\": \"06KVYQY8943R3ZF\",\n      \"state_code\": \"06\"\n    },\n    \"ship_to\": null,\n    \"scope_flags\": [],\n    \"movement\": {\n      \"dispatch_state_code\": null,\n      \"goods_movement\": null\n    },\n    \"reverse_charge\": false,\n    \"lines\": [\n      {\n        \"description\": \"PU Wood Lacquer 4 L\",\n        \"hsn_sac\": \"3208\",\n        \"quantity\": 12,\n        \"unit_price\": 974.0,\n        \"discount\": 584.4,\n        \"tax_rate\": 18,\n        \"igst_rate\": 18,\n        \"igst_amount\": 1998.65,\n        \"cgst_rate\": null,\n        \"sgst_rate\": null,\n        \"utgst_rate\": null,\n        \"amount\": 11103.6\n      }\n    ],\n    \"other_charges\": [],\n    \"totals\": {\n      \"subtotal\": 11103.6,\n      \"total_tax\": 1998.65,\n      \"rounding\": -0.25,\n      \"total_amount\": 13102.0,\n      \"amount_in_words_value\": 13102.0\n    },\n    \"missing_facts\": [\n      \"PLACE_OF_SUPPLY\"\n    ],\n    \"ambiguities\": []\n  }\n}\n```",
+  "cost": 0.00018184050000000002,
+  "timestamp": 1795723699.391993
+}

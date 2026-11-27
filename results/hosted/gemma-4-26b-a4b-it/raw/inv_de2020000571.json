@@ -1,0 +1,7 @@
+{
+  "id": "inv_de2020000571",
+  "model": "gemma-4-26b-a4b-it",
+  "output_text": "```json\n{\n  \"extraction\": {\n    \"invoice_number\": \"KV/721/25\",\n    \"date\": \"2026-01-07\",\n    \"supply_date\": \"2026-01-07\",\n    \"supplier\": {\n      \"name\": \"Konkan Traders\",\n      \"gstin\": \"09MAMQJ7117C3ZC\",\n      \"address\": \"Plot 14, MIDC Phase 2, Kanpur, Uttar Pradesh\"\n    },\n    \"recipient\": {\n      \"name\": \"Kesar Valley Enterprises\",\n      \"gstin\": \"07TNDQZ7078FZU\",\n      \"address\": \"Unit 3, Ring Road, New Delhi, Delhi\",\n      \"state_code\": \"07\"\n    },\n    \"ship_to\": null,\n    \"scope_flags\": [],\n    \"movement\": {\n      \"dispatch_state_code\": null,\n      \"goods_movement\": null\n    },\n    \"reverse_charge\": false,\n    \"lines\": [\n      {\n        \"description\": \"CPVC Elbow 1 inch\",\n        \"hsn\": \"3917\",\n        \"quantity\": 50,\n        \"unit\": \"NOS\",\n        \"rate\": 37.0,\n        \"amount\": 1850.0,\n        \"igst_rate\": 18,\n        \"igst_amount\": 333.0,\n        \"cgst_rate\": null,\n        \"sgst_rate\": null,\n        \"utgst_rate\": null,\n        \"discount\": null\n      }\n    ],\n    \"other_charges\": [],\n    \"totals\": {\n      \"value\": 1850.0,\n      \"igst\": 333.0,\n      \"total\": 2183.0,\n      \"amount_in_words_value\": 2183\n    },\n    \"missing_facts\": [\n      \"HSN\"\n    ],\n    \"ambiguities\": []\n  }\n}\n```",
+  "cost": 0.000171666,
+  "timestamp": 1795745651.4850602
+}

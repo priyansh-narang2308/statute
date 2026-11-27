@@ -1,0 +1,7 @@
+{
+  "id": "inv_de2020000074",
+  "model": "gemma-4-26b-a4b-it",
+  "output_text": "```json\n{\n  \"extraction\": {\n    \"invoice_number\": \"INV42\",\n    \"date\": \"2026-04-21\",\n    \"supplier\": {\n      \"name\": \"Vindhya Industrial Supplies\",\n      \"gstin\": \"24LCJQR6649G3ZT\",\n      \"address\": \"No. 41, 3rd Cr0ss, Ahmedabad, Gujarat\"\n    },\n    \"recipient\": {\n      \"name\": \"K0nkan Industrial Supp1ies\",\n      \"gstin\": \"27GYEQG4050G2ZH\",\n      \"address\": \"No. 41, 3rd Cross, Mumbai, Maharashtra\",\n      \"state_code\": \"27\"\n    },\n    \"ship_to\": null,\n    \"place_of_supply\": \"27\",\n    \"scope_flags\": [],\n    \"movement\": {\n      \"dispatch_state_code\": null,\n      \"goods_movement\": null\n    },\n    \"reverse_charge\": false,\n    \"lines\": [\n      {\n        \"description\": \"Brass Ball Valve 1 inch\",\n        \"hsn_sac\": \"8481\",\n        \"quantity\": 200,\n        \"unit\": \"N0S\",\n        \"rate\": 765.0,\n        \"amount\": 153000.0,\n        \"igst_rate\": 18,\n        \"igst_amount\": 27540.0,\n        \"cgst_rate\": null,\n        \"sgst_rate\": null,\n        \"utgst_rate\": null,\n        \"discount\": null\n      }\n    ],\n    \"other_charges\": [],\n    \"totals\": {\n      \"sub_total\": 153000.0,\n      \"tax_total\": 27540.0,\n      \"grand_total\": 180540.0,\n      \"amount_in_words_value\": 180540\n    },\n    \"missing_facts\": [],\n    \"ambiguities\": []\n  }\n}\n```",
+  "cost": 0.00018008099999999999,
+  "timestamp": 1795723579.6893141
+}

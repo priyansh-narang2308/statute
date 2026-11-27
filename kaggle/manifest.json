@@ -1,0 +1,25 @@
+{
+  "base_model": {
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  },
+  "prompt_hash_sft": "8e8d734a16eb",
+  "adapter": {
+    "expected_hashes": {
+      "adapter_model.safetensors": "0fe29fd18c3bc5d1779f536213ba6eee7fc9bff8f8e8df8d61656b740801c995",
+      "adapter_config.json": "831c97c6837567421e2bf8e81139446903e5dfe93d0ece60c18180b41b5eb066",
+      "tokenizer.json": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+      "tokenizer_config.json": "00c0a0c2700bb5f6b600311294743cfe0a0f76afbe14458241340da426e935e2"
+    }
+  },
+  "llama_cpp": {
+    "commit": "fa9f928f25a5fc765c7d0d1c7deb64e8f1a762a4",
+    "quant_type": "Q4_K_M"
+  },
+  "output_gguf": {
+    "filename": "gst-audit-a4-q4_k_m.gguf",
+    "size_bytes": 2741241632,
+    "sha256": "122ba616455feebffa6b0d5152c9d858ae9c9c33b05bd202120e5eeec842a0c4"
+  },
+  "generated_at": "2026-11-26T18:16:39Z"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "inv_de2020000265",
+  "model": "gemma-4-26b-a4b-it",
+  "output_text": "```json\n{\n  \"extraction\": {\n    \"invoice_number\": \"KV/430/25\",\n    \"invoice_date\": \"2026-02-13\",\n    \"supplier\": {\n      \"name\": \"Shivalik Tyre Retreaders\",\n      \"address\": \"Gala 22, Industrial Estate, Rajkot, Gujarat\",\n      \"gstin\": \"24ULXQH1133D2ZR\"\n    },\n    \"recipient\": {\n      \"name\": \"Kesar Valley Pipe House\",\n      \"address\": \"Shop 7, Laxmi Road, Kochi, Kerala\",\n      \"gstin\": \"32TRFQY7660G1ZV\",\n      \"state_code\": \"32\"\n    },\n    \"ship_to\": null,\n    \"place_of_supply\": \"32\",\n    \"scope_flags\": [\n      \"EXPORT\"\n    ],\n    \"movement\": {\n      \"dispatch_state_code\": null,\n      \"goods_movement\": null\n    },\n    \"reverse_charge\": false,\n    \"lines\": [\n      {\n        \"description\": \"Synthetic Enamel Paint 20 L\",\n        \"hsn\": \"3208\",\n        \"quantity\": 25,\n        \"unit\": \"TIN\",\n        \"taxable_value\": 70900.0,\n        \"igst_rate\": 18,\n        \"igst_amount\": 12762.0,\n        \"cgst_rate\": null,\n        \"sgst_rate\": null,\n        \"utgst_rate\": null,\n        \"discount\": null\n      }\n    ],\n    \"other_charges\": [],\n    \"totals\": {\n      \"taxable_value\": 70900.0,\n      \"integrated_tax\": 12762.0,\n      \"grand_total\": 83662.0,\n      \"amount_in_words_value\": 83662.0\n    },\n    \"missing_facts\": []\n  }\n}\n```",
+  "cost": 0.00017653649999999999,
+  "timestamp": 1795724535.578506
+}
