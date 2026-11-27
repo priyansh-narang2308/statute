@@ -29,7 +29,7 @@ Displayed balance before the first spend: 2,550 credits; expected after: 2,510. 
 | S-04 | 27 Nov 2026 12:00 | Adaptive Data Augmentation (5,000 domain rows) | `b5d766bd...` -> `087d7f9a...` (8,933 rows) | Completed | 50.0 | 50.0 | 2,459.852 |
 | S-05 | 27 Nov 2026 12:40 | Adaptive Data Augmentation (+5,000 domain rows) | `087d7f9a...` -> `dfd9be69...` (13,920 rows) | Completed | 50.0 | 50.0 | 2,409.852 |
 | S-06 | 27 Nov 2026 13:06 | AutoScientist 35B MoE Training (`Qwen3.6-35B-A3B`) | `dfd9be69...` (13,920 rows, Run `aa60178b...`) | Running (Iter 2/3, Win-rate 42.1%) | TBD | TBD | ~2,409.852 |
-| S-07 | 27 Nov 2026 14:16 | AutoScientist 9B Training (`Qwen3.5-9B`) | `087d7f9a...` (8,933 rows, Run `2356ca73...`) | Running | TBD | TBD | ~2,409.852 |
+| S-07 | 27 Nov 2026 14:16 | AutoScientist 9B Training (`Qwen3.5-9B`) | `087d7f9a...` (8,933 rows, Run `2356ca73...`) | Running (Iter 2/3, Win-rate 51.7%) | TBD | TBD | ~2,409.852 |
 
 ## 1. Code created
 - **Engine:** `src/gst_audit/` (engine 0.2.0). Typed models, generated JSON Schemas, versioned LIVE-only rate table, s.14 and s.10 logic, Rule 46, GSTIN checks, strict abstention.
