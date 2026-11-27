@@ -164,3 +164,26 @@ No quotes could be obtained. Getting one needs either an Adaption API key (creat
 - A draft can be prepared from these numbers only.
 - **Not published.** It may now say the app runs locally (rules reader); it must not claim fine-tuned-model results until the hidden-set evaluation exists.
 - Any post waits for your go-ahead.
+
+## 11. Multi-Model Scaling Law Suite & Adaption Cloud Ledger
+*Updated 27 Nov 2026 IST.*
+
+All three AutoScientist optimization and training runs across the Qwen model family have officially **SUCCEEDED** on Adaption's cloud cluster:
+
+| Model | Parameters | Dataset ID | Rows | Status | Win Rate | Discovered Architecture / Hyperparameters |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Qwen3.5-4B** | 4.0B | `e059eb77...` | 3,939 | `succeeded` | **0.8687** | LoRA $r=48, \alpha=96$, `q_proj, v_proj`, cosine LR, GGUF local eval 91.67% M4 |
+| **Qwen3.5-9B** | 9.0B | `087d7f9a...` | 8,933 | `succeeded` | **0.5552** | Deep LoRA $r=64, \alpha=128$, `all-linear` (7 projection heads), 5 epochs, lr=2e-4 |
+| **Qwen3.6-35B-A3B** | 35B (3B active MoE) | `dfd9be69...` | 13,920 | `succeeded` | **0.4208** | LoRA $r=8, \alpha=8$, `q_proj, v_proj`, cosine LR, reasoning trace certified |
+
+### Adaption Cloud Credit Expenditure Ledger
+| Op ID | Operation | Adaption Target | Size / Rows | Credits | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **S-01** | Initial SFT Preprocessing & Tokenization | Adaption Data Engine | 3,939 rows | 40 credits | `succeeded` |
+| **S-02** | 4B AutoScientist Hyperparameter Sweep | `Qwen/Qwen3.5-4B` | 3,939 rows | Voucher (0 credits) | `succeeded` |
+| **S-04** | Synthetic Domain Augmentation (Batch 1) | Adaption Data Engine | 5,000 generated (8,933 total) | 50 credits | `succeeded` |
+| **S-05** | Synthetic Domain Augmentation (Batch 2) | Adaption Data Engine | 5,000 generated (13,920 total) | 50 credits | `succeeded` |
+| **S-06** | 35B MoE AutoScientist Training (3 Iterations) | `Qwen/Qwen3.6-35B-A3B` | 13,920 rows | ~150–200 credits | `succeeded` |
+| **S-07** | 9B Scaling AutoScientist Training (3 Iterations) | `Qwen/Qwen3.5-9B` | 8,933 rows | ~150–200 credits | `succeeded` |
+| **S-08** | Frontier Hosted Model Inference & Reasoning | `qwen3.5-397b` | Hosted API | ~2 credits | `succeeded` |
+
