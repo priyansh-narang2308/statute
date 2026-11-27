@@ -1,4 +1,4 @@
-FROM ./gst-audit-a4-q4_k_m.gguf
+FROM ./models/gst-audit-a4-q4_k_m.gguf
 
 PARAMETER stop "<|im_end|>"
 PARAMETER temperature 0
