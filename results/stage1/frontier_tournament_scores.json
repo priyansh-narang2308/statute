@@ -1,0 +1,53 @@
+{
+  "qwen3.5-397b": [
+    {
+      "case_id": "CASE-01-INTERSTATE-WRONG-HEAD",
+      "ground_truth": "VIOLATION: Section 7 IGST Act. Supplier and recipient in different states requires IGST 18% (9000), not CGST+SGST.",
+      "model_output": "Here's a thinking process that leads to the suggested answer:\n\n1.  **Analyze the Request:**\n    *   **Task:** Extract statutory compliance defects from a provided invoice scenario.\n    *   **Context:** Indian GST Law (CGST/IGST Act and Rules).\n    *   **Input Data:**\n        *   Invoice #: INV-2024-901\n        *   Date: 2024-04-12\n        *   Supplier GSTIN: 27AABCS1429B1Z1 (State Code 27 = Maharashtra)\n        *   Recipient GSTIN: 29AABCS1429B1Z2 (State Code 29 = Karnataka)\n        *   Transaction Type: Inter-state (Maharashtra to Karnataka)\n        *   Taxable Value: 50,000\n        *   Tax C"
+    },
+    {
+      "case_id": "CASE-02-RULE46-MISSING-GSTIN",
+      "ground_truth": "VIOLATION: Rule 46(b) CGST Rules. Supplier GSTIN is mandatory on a tax invoice.",
+      "model_output": "Here's a thinking process that leads to the suggested answer:\n\n1.  **Analyze the Request:**\n    *   **Task:** Extract statutory compliance defects from a provided tax invoice scenario.\n    *   **Context:** Indian GST Law (CGST/IGST Act and Rules).\n    *   **Input Data:**\n        *   Invoice No: #TAX-8821\n        *   Date: 2024-05-18\n        *   Supplier: ABC Enterprises, Mumbai\n        *   Recipient GSTIN: 27BBBCS1111B1Z3\n        *   Taxable Value: 20,000\n        *   Tax: CGST 9% (1,800), SGST 9% (1,800)\n        *   Total: 23,600\n        *   *Critical Observation:* No supplier GSTIN printed.\n "
+    },
+    {
+      "case_id": "CASE-03-COMPOSITE-RATE-MISMATCH",
+      "ground_truth": "VIOLATION: Section 10 CGST Act & Rule 5 CGST Rules. Composition dealer cannot collect tax from recipient or issue a Tax Invoice (must issue Bill of Supply).",
+      "model_output": "Here's a thinking process that leads to the suggested answer:\n\n1.  **Analyze the Request:**\n    *   **Task:** Extract statutory compliance defects from the provided invoice details.\n    *   **Context:** Indian GST Audit.\n    *   **Input Data:**\n        *   Invoice #: C-102\n        *   Date: 2024-06-01\n        *   Supplier Status: Composite Dealer (Composition Scheme under Section 10).\n        *   Supplier GSTIN: 27AACCS9999C1Z5.\n        *   Recipient: Cash Customer (Unregistered/Consumer).\n        *   Taxable Value: 10,000.\n        *   Tax Charged: CGST 9% (900), SGST 9% (900).\n        *   Tot"
+    }
+  ],
+  "nemotron-SEA-LION-v4.8-120b-a12b": [
+    {
+      "case_id": "CASE-01-INTERSTATE-WRONG-HEAD",
+      "ground_truth": "VIOLATION: Section 7 IGST Act. Supplier and recipient in different states requires IGST 18% (9000), not CGST+SGST.",
+      "model_output": "The user wants me to identify statutory compliance defects in the provided invoice based on the CGST/IGST Act and Rules.\nI need to analyze the invoice details:\n- Invoice #: INV-2024-901\n- Date: 2024-04-12\n- Supplier GSTIN: 27AABCS1429B1Z1 (Maharashtra - State Code 27)\n- Recipient GSTIN: 29AABCS1429B1Z2 (Karnataka - State Code 29)\n- Taxable Value: 50,000\n- Tax Breakup: CGST 9% (4,500), SGST 9% (4,500)\n- Total: 59,000\n\nKey observation: Supplier is in Maharashtra (27), Recipient is in Karnataka (29). This is an **Inter-State Supply** (different state codes).\nHowever, the tax charged is **CGST + S"
+    },
+    {
+      "case_id": "CASE-02-RULE46-MISSING-GSTIN",
+      "ground_truth": "VIOLATION: Rule 46(b) CGST Rules. Supplier GSTIN is mandatory on a tax invoice.",
+      "model_output": "The user wants me to identify statutory compliance defects in a specific GST invoice based on the CGST Act and CGST Rules.\nI need to cite specific sections/rules.\n\nInvoice details:\n- Invoice #: TAX-8821\n- Date: 2024-05-18\n- Supplier: ABC Enterprises, Mumbai\n- Recipient GSTIN: 27BBBCS1111B1Z3\n- Taxable Value: 20,000\n- CGST: 9% = 1,800\n- SGST: 9% = 1,800\n- Total: 23,600\n- **Missing**: Supplier GSTIN printed.\n\nDefects to check:\n1.  **Mandatory Fields (Rule 46/47/48/49/50)** - Specifically Rule 46 (Tax Invoice) and Rule 49 (Bill of Supply).\n2.  **Supplier GSTIN** - Missing.\n3.  **HSN/SAC Code** - "
+    },
+    {
+      "case_id": "CASE-03-COMPOSITE-RATE-MISMATCH",
+      "ground_truth": "VIOLATION: Section 10 CGST Act & Rule 5 CGST Rules. Composition dealer cannot collect tax from recipient or issue a Tax Invoice (must issue Bill of Supply).",
+      "model_output": "The user wants me to identify statutory compliance defects in a given invoice for a Composite Dealer under the GST Composition Scheme.\nI need to cite specific sections of the CGST Act, IGST Act, and CGST Rules.\n**Statutory Compliance Defects in Invoice #C-102 (Composite Dealer)**\n\nBased on the invoice details provided, the following **statutory defects** are identified under the CGST Act, 2017, IGST Act, 2017, and CGST Rules, 2017:\n\n---\n\n### 1. **Incorrect Taxation (Charging CGST/SGST)**\n*   **Defect:** The invoice shows **CGST 9% (\u20b9900) and SGST 9% (\u20b9900)** on a taxable value of \u20b910,000.\n*   "
+    }
+  ],
+  "gemma-4-31b-it": [
+    {
+      "case_id": "CASE-01-INTERSTATE-WRONG-HEAD",
+      "ground_truth": "VIOLATION: Section 7 IGST Act. Supplier and recipient in different states requires IGST 18% (9000), not CGST+SGST.",
+      "model_output": "Based on the details provided, here are the statutory compliance defects identified in the invoice:\n\n### **Defect: Incorrect Nature of Tax Charged (Place of Supply Error)**\n\n**1. Observation:**\nThe supplier is located in **Maharashtra** (GSTIN starting with 27) and the recipient is located in **Karnataka** (GSTIN starting with 29). This is an **Inter-State supply** of goods/services. However, the invoice has been charged with **CGST and SGST** (Intra-State taxes) instead of **IGST**.\n\n**2. Statutory Citation:**\n*   **Section 7 of the IGST Act, 2017:** Defines the \"Place of Supply.\" Since the l"
+    },
+    {
+      "case_id": "CASE-02-RULE46-MISSING-GSTIN",
+      "ground_truth": "VIOLATION: Rule 46(b) CGST Rules. Supplier GSTIN is mandatory on a tax invoice.",
+      "model_output": "Based on the details provided, here are the statutory compliance defects identified in accordance with the **CGST Act, 2017** and **CGST Rules, 2017**:\n\n### 1. Absence of Supplier\u2019s GSTIN\n*   **Defect:** The invoice does not mention the GSTIN of the supplier (ABC Enterprises).\n*   **Statutory Citation:** **Rule 46(b) of the CGST Rules, 2017**. \n*   **Requirement:** Every tax invoice must contain the \"Goods and Services Tax Identification Number (GSTIN) of the supplier,\" if registered.\n\n### 2. Absence of HSN Code\n*   **Defect:** There is no mention of the Harmonized System of Nomenclature (HSN)"
+    },
+    {
+      "case_id": "CASE-03-COMPOSITE-RATE-MISMATCH",
+      "ground_truth": "VIOLATION: Section 10 CGST Act & Rule 5 CGST Rules. Composition dealer cannot collect tax from recipient or issue a Tax Invoice (must issue Bill of Supply).",
+      "model_output": "Based on the details provided, here are the statutory compliance defects identified under the CGST/IGST Act and Rules:\n\n### 1. Illegal Levy/Collection of Tax (Charging of GST)\n*   **Defect:** The supplier has charged CGST and SGST (9% each) on the invoice.\n*   **Statutory Cite:** **Section 10 of the CGST Act, 2017.**\n*   **Reasoning:** A dealer opted into the Composition Scheme is prohibited from collecting any tax from the recipient. Under Section 10, the composition levy is paid by the dealer out of their own pocket (as a percentage of turnover) and cannot be recovered from the customer.\n\n##"
+    }
+  ]
+}
