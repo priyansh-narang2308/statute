@@ -187,5 +187,5 @@ All three AutoScientist optimization and training runs across the Qwen model fam
 | **S-07** | 9B Scaling AutoScientist Training (3 Iterations) | `Qwen/Qwen3.5-9B` | 8,933 rows | ~150–200 credits | `succeeded` |
 | **S-08** | Frontier Hosted Model Inference & Reasoning | `qwen3.5-397b` | Hosted API | ~2 credits | `succeeded` |
 | **S-09** | Massive Domain Augmentation (40k Rows) | Adaption Data Engine (`db7f22b5...`) | 40,000 generated (53,794 total) | 400 credits | `succeeded` |
-| **S-10** | Pan-Indian Multilingual Localization (Hi, Ta, Mr) | Adaption Data Engine (`9f3c28b3...`) | 41,760 localized rows | 418 credits | `running` |
+| **S-10** | Pan-Indian Multilingual Localization (Hi, Ta, Mr) | Adaption Data Engine (`9f3c28b3...`) | 41,760 localized (55,348 total) | 418 credits | `succeeded` |
 
