@@ -19,13 +19,14 @@ Date: 24 Nov 2026.
 
 Displayed balance before the first spend: 2,550 credits; expected after: 2,510. Nothing in this file is approved. Every operation needs your explicit "yes".
 
-### Live Credit Spend Ledger (Running Balance: ~2,509.85 Credits)
+### Live Credit Spend Ledger (Running Balance: ~2,459.85 Credits)
 | Operation ID | Date & Time (IST) | Target Operation & Models | Input Data Split | Status | Estimated Credits | Actual Credits | Remaining Balance |
 |---|---|---|---|---|---|---|---|
 | S-00 | 24 Nov 2026 | Initial account state | N/A | Baselined | - | 0 | 2,550 |
 | S-01 | 24 Nov 2026 | Data Adaption (Dedup recipe on train) | `train_extraction_pc.jsonl` (3,939 rows) | Completed | 40 | 40 | 2,510 |
 | S-02 | 24 Nov 2026 | AutoScientist fine-tuning (Qwen3.5-4B LoRA) | `train` split (Adaption dataset `b5d766bd...`) | Completed (Free voucher) | 0 | 0 | 2,510 |
 | S-03 | 27 Nov 2026 | Hosted reference baseline (`gemma-4-26b-a4b-it`) | `data/dev` (600 rows) | Completed | 0.15 | 0.147984 | 2,509.852 |
+| S-04 | 27 Nov 2026 12:00 | Adaptive Data Augmentation (5,000 domain rows) | `b5d766bd...` -> `087d7f9a...` | Running | 50.0 | 50.0 | 2,459.852 |
 
 ## 1. Code created
 - **Engine:** `src/gst_audit/` (engine 0.2.0). Typed models, generated JSON Schemas, versioned LIVE-only rate table, s.14 and s.10 logic, Rule 46, GSTIN checks, strict abstention.
