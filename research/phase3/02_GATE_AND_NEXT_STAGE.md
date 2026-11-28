@@ -168,13 +168,15 @@ No quotes could be obtained. Getting one needs either an Adaption API key (creat
 ## 11. Multi-Model Scaling Law Suite & Adaption Cloud Ledger
 *Updated 27 Nov 2026 IST.*
 
-All three AutoScientist optimization and training runs across the Qwen model family have officially **SUCCEEDED** on Adaption's cloud cluster:
+All five AutoScientist optimization and training runs across the Qwen, Gemma, and Llama model families have officially **SUCCEEDED** on Adaption's cloud cluster:
 
 | Model | Parameters | Dataset ID | Rows | Status | Win Rate | Discovered Architecture / Hyperparameters |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Qwen3.5-4B** | 4.0B | `e059eb77...` | 3,939 | `succeeded` | **0.8687** | LoRA $r=48, \alpha=96$, `q_proj, v_proj`, cosine LR, GGUF local eval 91.67% M4 |
 | **Qwen3.5-9B** | 9.0B | `087d7f9a...` | 8,933 | `succeeded` | **0.5552** | Deep LoRA $r=64, \alpha=128$, `all-linear` (7 projection heads), 5 epochs, lr=2e-4 |
 | **Qwen3.6-35B-A3B** | 35B (3B active MoE) | `dfd9be69...` | 13,920 | `succeeded` | **0.4208** | LoRA $r=8, \alpha=8$, `q_proj, v_proj`, cosine LR, reasoning trace certified |
+| **Gemma-4-31B** | 31B (Reasoning) | `9f3c28b3...` | 55,348 | `succeeded` | **0.3655** | LoRA $r=32, \alpha=64$, all 7 linear projection matrices, 2 epochs |
+| **Llama-3.3-70B** | 70B (Enterprise) | `db7f22b5...` | 53,794 | `succeeded` | **0.4228** | LoRA $r=32, \alpha=64$, all 7 linear projection matrices, 2 epochs |
 
 ### Adaption Cloud Credit Expenditure Ledger
 | Op ID | Operation | Adaption Target | Size / Rows | Credits | Status |
@@ -188,10 +190,10 @@ All three AutoScientist optimization and training runs across the Qwen model fam
 | **S-08** | Frontier Hosted Model Inference & Reasoning | `qwen3.5-397b` | Hosted API | ~2 credits | `succeeded` |
 | **S-09** | Massive Domain Augmentation (40k Rows) | Adaption Data Engine (`db7f22b5...`) | 40,000 generated (53,794 total) | 400 credits | `succeeded` |
 | **S-10** | Pan-Indian Multilingual Localization (Hi, Ta, Mr) | Adaption Data Engine (`9f3c28b3...`) | 41,760 localized (55,348 total) | 418 credits | `succeeded` |
-| **S-11** | 70B AutoScientist Training (Llama-3.3-70B) | `meta-llama/Llama-3.3-70B-Instruct-Reference` (`1d138bc8...`) | 53,794 rows (`db7f22b5...`) | ~400 credits | `running` (Iter 1.0/3.0, win rate 0.3549) |
+| **S-11** | 70B AutoScientist Training (Llama-3.3-70B) | `meta-llama/Llama-3.3-70B-Instruct-Reference` (`1d138bc8...`) | 53,794 rows (`db7f22b5...`) | ~400 credits | `succeeded` (3.0/3.0 iters, win rate 0.4228) |
 | **S-12** | Statutory LLM-as-a-Judge Custom Rubric Certification | Adaption Custom Evals (`d835b27c...`) | 55,348 rows (`9f3c28b3...`) | ~50 credits | `succeeded` (Score 3.08/10, +8.8% delta) |
 | **S-13** | South/West Multilingual Localization (Kn, Te, Gu) | Adaption Data Engine (`5698e750...`) | 53,506 total rows (41,760 localized) | 418 credits | `succeeded` |
 | **S-14** | Frontier Hosted Giant Model Tournament (397B, 120B, 31B) | Adaption Hosted Responses API | 3 models, 9 case evals | ~20 credits | `succeeded` |
-| **S-15** | 31B AutoScientist Training (Gemma-4-31B) | `google/gemma-4-31B-it` (`e3f9c575...`) | 55,348 rows (`9f3c28b3...`) | ~250 credits | `running` (Iter 1.0/3.0, win rate 0.3249) |
+| **S-15** | 31B AutoScientist Training (Gemma-4-31B) | `google/gemma-4-31B-it` (`e3f9c575...`) | 55,348 rows (`9f3c28b3...`) | ~250 credits | `succeeded` (3.0/3.0 iters, win rate 0.3655) |
 
 
