@@ -31,7 +31,7 @@ Displayed balance before the first spend: 2,550 credits; expected after: 2,510. 
 | S-06 | 27 Nov 2026 13:06 | AutoScientist 35B MoE Training (`Qwen3.6-35B-A3B`) | `dfd9be69...` (13,920 rows, Run `aa60178b...`) | Completed (Free voucher) | 0 | 0 | 2,409.852 |
 | S-07 | 27 Nov 2026 14:16 | AutoScientist 9B Training (`Qwen3.5-9B`) | `087d7f9a...` (8,933 rows, Run `2356ca73...`) | Completed (Free voucher) | 0 | 0 | 2,409.852 |
 | S-08 | 27 Nov 2026 15:30 | Multilingual Localization (6 Indian vernacular scripts) | `9f3c28b3...` (55.3k) & `db7f22b5...` (53.8k) | Completed | 960.0 | 960.0 | 1,449.832 |
-| S-09 | 28 Nov 2026 13:02 | Sovereign Statutory Audit Dataset Invention (10,000 rows) | `b36708cc...` (`legal.tax_law`) | Running | 1,000.0 | 1,000.0 | 449.832 |
+| S-09 | 28 Nov 2026 13:02 | Sovereign Statutory Audit Dataset Invention (10,000 rows) | `b36708cc...` (`legal.tax_law`) | Completed (Grade A, 9.0/10) | 1,000.0 | 1,000.0 | 449.832 |
 | S-10 | 28 Nov 2026 17:57 | Platform Custom Rubric Evaluation Certification | `dfd9be69...` (Run `884cf46b...`) | Running | 0.0 | 0.0 | 449.832 |
 | S-11 | 28 Nov 2026 17:57 | Forensic Tax Fraud & Circular Trading Invention (4,000 rows) | `d80ea0d9...` (`Section 132 fake invoicing`) | Running | 400.0 | 400.0 | 49.832 |
 
