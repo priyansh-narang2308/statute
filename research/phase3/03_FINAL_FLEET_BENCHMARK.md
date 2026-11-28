@@ -131,14 +131,19 @@ To evaluate end-to-end statutory dispute reasoning beyond raw extraction, we ben
 3. **Case 3: Illegal Composition Scheme Levy:**  
    Composition dealer registered under Section 10 charged GST to a consumer and issued a Tax Invoice instead of a Bill of Supply.
 
-### 5.2 Comparative Analysis
-| Model | Case 1 Statutory Citation | Case 2 Statutory Citation | Case 3 Statutory Citation | Structural Formatting |
-| :--- | :--- | :--- | :--- | :--- |
-| **Qwen3.5-397B** | Section 7 IGST Act (Place of Supply) | Rule 46(b) CGST Rules (Mandatory Particulars) | Section 10 CGST Act (Composition Restrictions) | Chain-of-thought analysis with legal rationale. |
-| **Nemotron-SEA-LION-120B** | Section 7 IGST Act & Section 8 CGST Act | Rule 46(b) & Rule 49 (Bill of Supply contrast) | Section 10 CGST Act & Rule 5 CGST Rules | Regional tax breakdown with statutory clauses. |
-| **Gemma-4-31B-it** | Section 7 IGST Act (Place of Supply) | Rule 46(b) CGST Rules & HSN omission | Section 10 CGST Act (Turnover levy prohibition) | Defect-by-defect statutory analysis. |
+### 5.2 Comparative Analysis & Multi-Model Frontier Tournament
+We conducted multi-model evaluations across 6 frontier hosted models using `client.responses.create` (`results/stage1/frontier_models_audit_benchmark.json`):
 
-All three frontier models identified the core statutory violations accurately. However, in our architecture, we delegate statutory rulings to `src/gst_audit/` to eliminate legal hallucinations, utilizing neural models strictly for perception.
+| Model | Parameter Scale | Tokens Generated | Cost (Credits) | Place of Supply Citation | Rule 46 Citation | Legal Analysis Depth |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Qwen-SEA-LION-v5-397b-a17b-plus** | 397B (Frontier) | 1,269 | 0.003719 | Section 7 IGST Act | Rule 46(b) | Comprehensive internal CoT and bilingual analysis. |
+| **Qwen3.5-397B** | 397B | 1,269 | 0.003719 | Section 7 IGST Act | Rule 46(b) | Detailed statutory breakdown citing Section 5 levy. |
+| **Nemotron-SEA-LION-v4.8-120b** | 120B | 1,271 | 0.000481 | Section 7 & 8 | Rule 46(b) & 49 | Verbatim statutory clauses with state code mapping. |
+| **DeepSeek-V4-Flash** | MoE Flash | 1,307 | 0.000149 | Section 7 IGST Act | Rule 46 | Chain-of-thought analysis with fast generation. |
+| **GLM-5.3-Flash** | Flash | 1,238 | 0.000544 | Section 7 IGST Act | Rule 46(b) | Detailed penal consequence and ITC reversal advice. |
+| **Gemma-4-31B-it** | 31B Dense | 895 | 0.000244 | Section 7 IGST Act | Rule 46(b) | Structured legal audit report format. |
+
+All frontier models correctly identified the fundamental violation. In Statute's sovereign architecture, we utilize neural models strictly for sensory parsing (`extraction.v2`), delegating final adjudication to `src/gst_audit/` to eliminate legal hallucinations.
 
 ---
 
@@ -151,8 +156,12 @@ All three frontier models identified the core statutory violations accurately. H
 | `client.datasets.augment` | Further Expansion | `dfd9be69-81a6-419e-b953-f746c1eee6b1` (13,920 rows) | Scaled corpus for MoE training. |
 | `client.datasets.localize` | Multilingual Translation | `9f3c28b3-3419-4d05-882b-ab1e953c47d5` (55,348 rows) | Translation across 6 Indian languages (`hi, ta, mr, kn, te, gu`). |
 | `client.datasets.localize` | Augmented Multilingual | `db7f22b5-5216-46ee-95be-4ad7ad2cdba4` (53,794 rows) | Corpus for Llama-3.3-70B AutoScientist run. |
-| `client.datasets.invent` | Dispute Scenarios | `b36708cc-d6df-4247-8c7d-a33b6c2645e7` (10,000 rows) | Synthetic statutory disputes (1,000 credits reserved). |
-| `AutoScientist` | 5 Model Runs | 5 Hugging Face LoRA Repositories | Hyperparameter search and training on 8× H100s. |
+| `client.datasets.invent` | Statutory Audit Scenarios | `b36708cc-d6df-4247-8c7d-a33b6c2645e7` (10,000 rows) | Sovereign statutory dispute cases (1,000.0 credits allocated). |
+| `client.datasets.invent` | Forensic Fraud & Circular Trading | `d80ea0d9-ccf1-4d61-b236-b6938a32a7f2` (4,000 rows) | Section 132 penal fraud cases (400.0 credits allocated). |
+| `client.datasets.custom_evals` | Certification 1 (55k corpus) | `d835b27c-1721-4912-91aa-4d46c04cdeaa` | **+8.8% gain** (`2.83 -> 3.08` / 10 across 99 rows). |
+| `client.datasets.custom_evals` | Certification 2 (13.9k MoE) | `884cf46b-6b52-4e10-ac08-8d4090777e5e` | **+19.0% gain** (`3.26 -> 3.88` / 10 across 99 rows). |
+| `AutoScientist` | 5 Distributed Sweeps | 5 Published LoRA Repositories | Hyperparameter search and training on 8× H100 clusters. |
+| `client.responses.create` | 6 Frontier Models | `results/stage1/frontier_models_audit_benchmark.json` | Cross-model statutory legal audit tournament. |
 
 ---
 

@@ -91,9 +91,11 @@ Every major capability in the `adaption` Python SDK was exercised in production:
 - **`client.datasets.invent`:** Synthesizing `14,000` sovereign statutory and forensic dispute rows across two dedicated cloud jobs:
   1. `10,000`-row statutory audit dispute dataset (`b36708cc`, domains `legal.tax_law` and `corporate_business.business_law_compliance`; `1,000.0` credits allocated).
   2. `4,000`-row forensic tax fraud, circular trading, and Section 132 fake invoicing dataset (`d80ea0d9`, `400.0` credits allocated).
-- **`client.datasets.custom_evals`:** Whole-number `0–10` rubric judge certification across multiple model datasets (`3.08/10` post-adaption vs `2.83/10` pre-adaption on 55k corpus; active certification `884cf46b` on 35B MoE corpus).
+- **`client.datasets.custom_evals`:** Whole-number `0–10` rubric judge certification across platform datasets:
+  1. `3.08/10` post-adaption vs `2.83/10` pre-adaption (**+8.8% gain**, Eval ID `d835b27c` on 55k corpus).
+  2. `3.88/10` post-adaption vs `3.26/10` pre-adaption (**+19.0% gain**, Eval ID `884cf46b` on 13.9k 35B MoE corpus).
 - **`client.autoscientist`:** 5 completed H100 optimization runs (`4B`, `9B`, `35B MoE`, `31B`, `70B`), exported and pushed to Hugging Face Hub.
-- **`client.responses.create`:** Hosted inference tournament (`gemma-4-26b-a4b-it`, `qwen3.5-397b`, `nemotron-SEA-LION-v4.8-120b-a12b`, `gemma-4-31b-it`).
+- **`client.responses.create`:** Frontier legal tournament across 6 models (`deepseek-v4-flash`, `qwen3.5-397b`, `nemotron-SEA-LION-v4.8-120b-a12b`, `qwen-SEA-LION-v5-397b-a17b-plus`, `gemma-4-31b-it`, `glm-5.3-flash`).
 
 ---
 

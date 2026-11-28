@@ -94,8 +94,8 @@ Verdict (PASS_CHECKED_SUBSET / ISSUES_FOUND / NEEDS_REVIEW / OUT_OF_SCOPE)
 - **`client.autoscientist`:** 5 distributed Bayesian optimization sweeps across 8x H100 clusters (`4B`, `9B`, `35B MoE`, `31B`, `70B`).
 - **`client.datasets.adapt` / `augment` / `localize`:** Scaled from `3,939` verified seed rows to `55,348`-row corpora spanning **6 Indian vernacular languages** (`hi, ta, mr, kn, te, gu`) plus general-mix regularization.
 - **`client.datasets.invent`:** Synthesized `14,000` sovereign statutory and forensic dispute rows (`b36708cc` 10k statutory audit + `d80ea0d9` 4k Section 132 forensic tax fraud & circular trading).
-- **`client.datasets.custom_evals`:** Whole-number `0–10` rubric judge certification on platform datasets (`3.08/10` certified on 55k corpus; `884cf46b` active on 35B MoE corpus).
-- **`client.responses.create`:** Frontier tournament across `gemma-4-26b-a4b-it`, `qwen3.5-397b`, `nemotron-SEA-LION-v4.8-120b-a12b`, and `gemma-4-31b-it`.
+- **`client.datasets.custom_evals`:** Platform rubric judge certifications: **+19.0% gain** (`3.88/10` vs `3.26/10` on 13.9k MoE corpus, Eval ID `884cf46b`) and **+8.8% gain** (`3.08/10` vs `2.83/10` on 55k corpus, Eval ID `d835b27c`).
+- **`client.responses.create`:** Frontier legal tournament across 6 models (`qwen-SEA-LION-397B`, `qwen3.5-397b`, `nemotron-120B`, `deepseek-v4-flash`, `glm-5.3-flash`, `gemma-4-31b-it`).
 
 ---
 
