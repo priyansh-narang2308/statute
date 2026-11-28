@@ -13,8 +13,6 @@
 
 **Final Fleet Benchmark & Scaling Laws:** [research/phase3/03_FINAL_FLEET_BENCHMARK.md](research/phase3/03_FINAL_FLEET_BENCHMARK.md)
 
-**Portal Submission Copy:** [docs/DEVPOST_SUBMISSION.md](docs/DEVPOST_SUBMISSION.md)
-
 ---
 
 ## Executive Summary
