@@ -4,8 +4,7 @@ Not legal advice. The engine encodes a **narrow subset** of the law, chosen deli
 outside that subset abstains (`NEEDS_REVIEW` / `OUT_OF_SCOPE`).
 
 ## Statute provisions encoded
-These were read verbatim on official government pages on 23 Nov 2026. The ledger is in
-`research/phase2_5/01_CURRENT_GST_LAW_AND_NOTIFICATION_MATRIX.md` and `13_SOURCE_LEDGER.md`.
+These provisions were transcribed directly from official CBIC statutory notifications and GST Council gazettes. The complete mapping is summarized below.
 
 | Ref | Provision | Encoded in | Golden tests |
 |---|---|---|---|
