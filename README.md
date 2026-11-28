@@ -9,7 +9,11 @@
 [![HF Dataset](https://img.shields.io/badge/HuggingFace-SFT%20Dataset-orange.svg)](https://huggingface.co/datasets/priyansh2308/statute-indian-gst-sft)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-📄 **Detailed Criteria & Evidence Dossier:** [docs/SUBMISSION_REPORT.md](docs/SUBMISSION_REPORT.md) | 🔬 **Final Fleet Benchmark & Scaling Laws:** [research/phase3/03_FINAL_FLEET_BENCHMARK.md](research/phase3/03_FINAL_FLEET_BENCHMARK.md) | 📝 **Portal Submission Copy:** [docs/DEVPOST_SUBMISSION.md](docs/DEVPOST_SUBMISSION.md)
+**Detailed Criteria & Evidence Dossier:** [docs/SUBMISSION_REPORT.md](docs/SUBMISSION_REPORT.md)
+
+**Final Fleet Benchmark & Scaling Laws:** [research/phase3/03_FINAL_FLEET_BENCHMARK.md](research/phase3/03_FINAL_FLEET_BENCHMARK.md)
+
+**Portal Submission Copy:** [docs/DEVPOST_SUBMISSION.md](docs/DEVPOST_SUBMISSION.md)
 
 ---
 
@@ -18,6 +22,7 @@
 **Statute** is a sovereign tax intelligence system pairing **fine-tuned small and flagship language models** (Adaption AutoScientist, 4B to 70B) with a **deterministic statutory compliance engine** auditing Indian Goods and Services Tax (GST) B2B invoices under the CGST Act, IGST Act, and GST Rules 2017.
 
 ### Key Measured Outcomes
+
 - **+65.98 pp (4.2x) Gain on Unseen Templates (`hidden_test`):** On the first `n=97` held-out unseen invoices (provisional slice cached locally before thermal pause), fine-tuned `A4` (`gst-audit-a4:latest`) achieves **`86.60%` exact match (`M4`)** versus **`20.62%`** for regex rules (`A0`) on the identical 97 IDs (`A0` full hidden `n=600`: `17.50%`).
 - **91.67% Exact Match on Frozen Dev (`n=120`):** Up from `0.0%` hosted untuned `Gemma-4-26B-A4B`, `0.8%–1.7%` untuned local `gemma4:e2b`, `25.8%` prompt-engineered `A3v2`, and `78.3%` regex rules (`A0`), with **`95.83%` verdict accuracy** and **`0.0%` false negatives**.
 - **5-Model Cross-Architecture Fleet:** All 5 AutoScientist LoRA adapters (**Qwen3.5-4B, Qwen3.5-9B, Qwen3.6-35B MoE, Gemma-4-31B, Llama-3.3-70B**) are published live on Hugging Face.
@@ -30,17 +35,19 @@
 ## Published Model & Dataset Ecosystem (Hugging Face)
 
 ### 5 Fine-Tuned Model Adapters
-| Model Architecture | Parameter Scale | Training Rows | AutoScientist Recipe | Relative Win Rate vs Base | Hugging Face Repository |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Qwen3.5-4B** *(Flagship Local `A4`)* | 4B Dense | 3,939 | LoRA `r=48, alpha=96`, all-linear | **86.87%** | [priyansh2308/gst-audit-qwen3.5-4b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-4b-lora) |
-| **Qwen3.5-9B** | 9B Dense | 8,933 | LoRA `r=64, alpha=128`, all-linear | **55.52%** | [priyansh2308/gst-audit-qwen3.5-9b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-9b-lora) |
-| **Qwen3.6-35B-A3B** | 35B MoE (3B active) | 13,920 | LoRA `r=8, alpha=8`, `q/v_proj` | **42.08%** | [priyansh2308/gst-audit-qwen3.6-35b-moe-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.6-35b-moe-lora) |
-| **Gemma-4-31B-it** | 31B Dense | 55,348 | LoRA `r=32, alpha=64`, all-linear | **36.55%** | [priyansh2308/gst-audit-gemma-4-31b-lora](https://huggingface.co/priyansh2308/gst-audit-gemma-4-31b-lora) |
-| **Llama-3.3-70B** | 70B Dense | 53,794 | LoRA `r=32, alpha=64`, all-linear | **42.28%** | [priyansh2308/gst-audit-llama-3.3-70b-lora](https://huggingface.co/priyansh2308/gst-audit-llama-3.3-70b-lora) |
+
+| Model Architecture                     | Parameter Scale     | Training Rows | AutoScientist Recipe               | Relative Win Rate vs Base | Hugging Face Repository                                                                                           |
+| :------------------------------------- | :------------------ | :------------ | :--------------------------------- | :------------------------ | :---------------------------------------------------------------------------------------------------------------- |
+| **Qwen3.5-4B** _(Flagship Local `A4`)_ | 4B Dense            | 3,939         | LoRA `r=48, alpha=96`, all-linear  | **86.87%**                | [priyansh2308/gst-audit-qwen3.5-4b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-4b-lora)           |
+| **Qwen3.5-9B**                         | 9B Dense            | 8,933         | LoRA `r=64, alpha=128`, all-linear | **55.52%**                | [priyansh2308/gst-audit-qwen3.5-9b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-9b-lora)           |
+| **Qwen3.6-35B-A3B**                    | 35B MoE (3B active) | 13,920        | LoRA `r=8, alpha=8`, `q/v_proj`    | **42.08%**                | [priyansh2308/gst-audit-qwen3.6-35b-moe-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.6-35b-moe-lora) |
+| **Gemma-4-31B-it**                     | 31B Dense           | 55,348        | LoRA `r=32, alpha=64`, all-linear  | **36.55%**                | [priyansh2308/gst-audit-gemma-4-31b-lora](https://huggingface.co/priyansh2308/gst-audit-gemma-4-31b-lora)         |
+| **Llama-3.3-70B**                      | 70B Dense           | 53,794        | LoRA `r=32, alpha=64`, all-linear  | **42.28%**                | [priyansh2308/gst-audit-llama-3.3-70b-lora](https://huggingface.co/priyansh2308/gst-audit-llama-3.3-70b-lora)     |
 
 ![Cross-Architecture AutoScientist Scaling Laws](docs/assets/scaling_laws.png)
 
 ### Sovereign Dataset Publication
+
 - **Public Zero-Leakage SFT Corpus:** [priyansh2308/statute-indian-gst-sft](https://huggingface.co/datasets/priyansh2308/statute-indian-gst-sft) (`3,939` canonical train pairs + `1,000` `train_dev` pairs, 100% Indian GST extraction with held-out state pairs excluded).
 
 ![Adaption Cloud Training Corpus Progression](docs/assets/sovereign_pipeline.png)
@@ -75,6 +82,7 @@ Verdict (PASS_CHECKED_SUBSET / ISSUES_FOUND / NEEDS_REVIEW / OUT_OF_SCOPE)
 ```
 
 ### Supported Statutory Provisions
+
 1. **Rule 46 Particulars:** Mandatory particulars, invoice numbering, supplier/recipient GSTIN Mod-36 checksums, and declared state verification.
 2. **Place of Supply (IGST Act s.7/8/10(1)):** Deterministic determination of intra-state (`CGST + SGST`) versus inter-state (`IGST`) tax heads.
 3. **Time of Supply on Rate Change (CGST Act s.12/14):** Evaluates invoice date, supply completion, and payment date against statutory rate changes, including the **4-working-day bank-credit proviso**.
@@ -115,26 +123,32 @@ Verdict (PASS_CHECKED_SUBSET / ISSUES_FOUND / NEEDS_REVIEW / OUT_OF_SCOPE)
 ## Quick Start & Reproducibility
 
 ### 1. Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ### 2. Execute Full Test Suite
+
 ```bash
 PYTHONPATH=src pytest
 ```
+
 _Verified output: `236 passed` in ~10.5s._
 
 ### 3. Rebuild Public Splits & Verify Agreement
+
 ```bash
 PYTHONPATH=src python scripts/build_datasets.py
 PYTHONPATH=src python -m verify.verify data/dev
 ```
 
 ### 4. Launch Local Offline Audit Web App
+
 ```bash
 bash scripts/run_app.sh
 ```
+
 Open `http://127.0.0.1:8765` to audit sample invoices using deterministic Rules (`A0`) or local fine-tuned Ollama **`gst-audit-a4:latest`** (`A4`).
 
 ---
