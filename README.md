@@ -147,7 +147,9 @@ PYTHONPATH=src python -m verify.verify data/dev
 bash scripts/run_app.sh
 ```
 
-Open `http://127.0.0.1:8765` to audit sample invoices using deterministic Rules (`A0`) or local fine-tuned Ollama **`gst-audit-a4:latest`** (`A4`).
+Open `http://127.0.0.1:8765` to run local, zero-leakage statutory audits:
+- **Statutory Financial Penalty & Risk Engine**: Real-time rupee calculations for Section 16(2) ITC disallowance, Section 73 tax shortfalls, Section 50(1) interest (18% p.a.), and Section 122(1)/125 statutory penalties.
+- **Side-by-Side Comparison Studio**: Head-to-head arena comparing deterministic regex rules (`rules`) against local fine-tuned Ollama weights (**`gst-audit-a4:latest`**), with automated verdict consensus checks and field-by-field extraction diffing.
 
 ---
 

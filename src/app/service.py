@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import time
 
+from typing import Any
 import requests
 
 from evaluation import prompts
@@ -22,6 +23,7 @@ from gst_audit.models import Extraction
 from gst_audit.schema import validate_extraction
 
 from .explain import explain
+from .penalties import calculate_financial_exposure
 
 MAX_CHARS = 20_000
 # Model readers the app may use, with the exact prompt each was built/evaluated with.
@@ -96,5 +98,86 @@ def audit_text(text: str, reader: str = "rules") -> dict:
     else:
         audit = json.loads(ENGINE.audit(Extraction.model_validate(ext)).model_dump_json())
     t_audit = time.perf_counter() - t1
+    penalties = calculate_financial_exposure(audit, ext or {})
     return {"reader": reader, "extraction": ext, "audit": audit, "explained": explain(audit, ext or {}),
+            "penalties": penalties,
             "timing_ms": {"read": round(t_read * 1000, 1), "audit": round(t_audit * 1000, 1)}, "reader_meta": meta}
+
+
+def audit_compare(text: str, reader_a: str = "rules", reader_b: str = "gst-audit-a4:latest") -> dict:
+    """Runs two distinct readers on the same invoice text and performs deep comparative analysis."""
+    res_a = audit_text(text, reader_a)
+    res_b = audit_text(text, reader_b)
+
+    aud_a, aud_b = res_a.get("audit") or {}, res_b.get("audit") or {}
+    ext_a, ext_b = res_a.get("extraction") or {}, res_b.get("extraction") or {}
+    pen_a, pen_b = res_a.get("penalties") or {}, res_b.get("penalties") or {}
+
+    verd_a, verd_b = aud_a.get("verdict"), aud_b.get("verdict")
+    exp_a = pen_a.get("total_exposure_inr", 0.0)
+    exp_b = pen_b.get("total_exposure_inr", 0.0)
+
+    # Granular comparison of extracted legal particulars
+    diffs = []
+
+    def _cmp_field(path: str, label: str, va: Any, vb: Any):
+        match = (va == vb) or (va is None and vb is None)
+        diffs.append({"field": path, "label": label, "val_a": va, "val_b": vb, "match": match})
+
+    sup_a = ext_a.get("supplier") or {}
+    sup_b = ext_b.get("supplier") or {}
+    _cmp_field("supplier.gstin", "Supplier GSTIN", sup_a.get("gstin"), sup_b.get("gstin"))
+    _cmp_field("supplier.name", "Supplier Name", sup_a.get("name"), sup_b.get("name"))
+
+    rec_a = ext_a.get("recipient") or {}
+    rec_b = ext_b.get("recipient") or {}
+    _cmp_field("recipient.gstin", "Recipient GSTIN", rec_a.get("gstin"), rec_b.get("gstin"))
+    _cmp_field("recipient.name", "Recipient Name", rec_a.get("name"), rec_b.get("name"))
+
+    inv_a = ext_a.get("invoice") or {}
+    inv_b = ext_b.get("invoice") or {}
+    _cmp_field("invoice.number", "Invoice Number", inv_a.get("number"), inv_b.get("number"))
+    _cmp_field("invoice.issue_date", "Invoice Date", inv_a.get("issue_date"), inv_b.get("issue_date"))
+    _cmp_field("invoice.place_of_supply", "Place of Supply",
+               inv_a.get("declared_place_of_supply_state_code"), inv_b.get("declared_place_of_supply_state_code"))
+
+    lines_a = ext_a.get("lines") or []
+    lines_b = ext_b.get("lines") or []
+    _cmp_field("lines.count", "Item Line Count", len(lines_a), len(lines_b))
+
+    tot_a = ext_a.get("totals") or {}
+    tot_b = ext_b.get("totals") or {}
+    _cmp_field("totals.taxable_total", "Taxable Total", tot_a.get("taxable_total"), tot_b.get("taxable_total"))
+    _cmp_field("totals.grand_total", "Grand Total", tot_a.get("grand_total"), tot_b.get("grand_total"))
+
+    findings_a = aud_a.get("findings", [])
+    findings_b = aud_b.get("findings", [])
+
+    verdict_match = (verd_a == verd_b)
+    mismatches = [d for d in diffs if not d["match"]]
+
+    if verdict_match:
+        if not mismatches:
+            summary = f"Full consensus: Both readers produced verdict {verd_a} with matching extracted particulars."
+        else:
+            summary = f"Concordant verdict: Both readers concluded {verd_a}, but differed on {len(mismatches)} extracted fields."
+    else:
+        summary = f"Divergence detected: Reader A ({reader_a}) concluded {verd_a} while Reader B ({reader_b}) concluded {verd_b}."
+
+    return {
+        "reader_a": res_a,
+        "reader_b": res_b,
+        "comparison": {
+            "verdict_match": verdict_match,
+            "verdict_a": verd_a,
+            "verdict_b": verd_b,
+            "findings_count_a": len(findings_a),
+            "findings_count_b": len(findings_b),
+            "exposure_a_inr": exp_a,
+            "exposure_b_inr": exp_b,
+            "exposure_diff_inr": round(abs(exp_a - exp_b), 2),
+            "extraction_diffs": diffs,
+            "mismatch_count": len(mismatches),
+            "summary": summary,
+        },
+    }

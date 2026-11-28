@@ -28,6 +28,12 @@ class AuditRequest(BaseModel):
     reader: str = "rules"
 
 
+class CompareRequest(BaseModel):
+    text: str = Field(..., max_length=service.MAX_CHARS + 1)
+    reader_a: str = "rules"
+    reader_b: str = "gst-audit-a4:latest"
+
+
 @app.get("/")
 def index():
     return FileResponse(HERE / "static" / "index.html")
@@ -59,3 +65,13 @@ def audit(req: AuditRequest):
         raise HTTPException(400, str(e))
     except Exception as e:  # e.g. Ollama not running
         raise HTTPException(502, f"Reader failed: {e.__class__.__name__}: {e}")
+
+
+@app.post("/api/compare")
+def compare(req: CompareRequest):
+    try:
+        return service.audit_compare(req.text, req.reader_a, req.reader_b)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except Exception as e:
+        raise HTTPException(502, f"Comparison failed: {e.__class__.__name__}: {e}")

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GST-Audit</title>
+<title>GST-Audit · Sovereign Statutory Compliance Engine</title>
 <style>
 :root{
   --bg:#f6f5f1; --panel:#ffffff; --ink:#1b1d21; --muted:#5d6470; --line:#e3e1da; --soft:#efede7;
@@ -25,8 +25,11 @@ header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-
 header h1{margin:0;font-size:20px;letter-spacing:-.01em}
 header .tag{color:var(--muted);font-size:13px}
 header .local{margin-left:auto;font-size:12px;color:var(--ok);background:var(--ok-bg);padding:3px 10px;border-radius:999px}
-main{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);gap:20px;padding:20px 24px;max-width:1400px;margin:0 auto}
-@media (max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:16px}}
+.nav-modes{display:flex;gap:4px;background:var(--soft);padding:3px;border-radius:8px;margin-left:14px}
+.mode-btn{background:none;border:0;padding:4px 12px;font:600 13px var(--sans);color:var(--muted);border-radius:6px;cursor:pointer}
+.mode-btn.active{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+main{display:grid;grid-template-columns:minmax(320px,460px) minmax(0,1fr);gap:20px;padding:20px 24px;max-width:1440px;margin:0 auto}
+@media (max-width:960px){main{grid-template-columns:minmax(0,1fr);padding:16px}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
 h3{font-size:15px;margin:0}
@@ -34,10 +37,11 @@ h3{font-size:15px;margin:0}
 .chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer}
 .chip:hover{border-color:var(--accent)}
 .chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-textarea{width:100%;min-height:380px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:10px;
+textarea{width:100%;min-height:360px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:10px;
   font:12.5px/1.45 var(--mono);background:var(--bg);color:var(--ink)}
 .row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
-select{padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;flex:1;min-width:180px}
+.row-col{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;flex:1;min-width:180px}
 button.primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:9px 18px;font:600 15px var(--sans);cursor:pointer}
 button.primary:disabled{opacity:.55;cursor:wait}
 button.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 12px;font:13px var(--sans);cursor:pointer}
@@ -54,6 +58,17 @@ button.ghost{background:none;border:1px solid var(--line);color:var(--ink);borde
 .fact{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px}
 .fact b{font-weight:600}
 .impact{font-weight:700}
+.risk-card{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.risk-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.risk-title{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.risk-total{font-size:22px;font-weight:800;font-family:var(--mono)}
+.risk-total.bad{color:var(--bad)} .risk-total.ok{color:var(--ok)} .risk-total.warn{color:var(--warn)}
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:10px;margin-top:10px}
+.risk-cell{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.risk-cell .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.risk-cell .v{font-size:14px;font-weight:700;font-family:var(--mono);margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
 .finding{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--panel)}
 .finding.WARN{border-left-color:var(--warn)} .finding.INFO{border-left-color:var(--muted)}
 .finding .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -75,19 +90,32 @@ section{margin-bottom:18px}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th{background:var(--soft);font-weight:600;color:var(--muted);font-size:12px}
-td.l,th.l{text-align:left;white-space:normal;min-width:160px}
+td.l,th.l{text-align:left;white-space:normal;min-width:150px}
 td.hit{background:var(--mark);font-weight:700}
+td.mismatch{background:var(--bad-bg);color:var(--bad);font-weight:600}
+td.match{color:var(--ok)}
 details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:10px}
 summary{cursor:pointer;font-weight:600;font-size:14px}
 .err{background:var(--bad-bg);color:var(--bad);padding:10px 12px;border-radius:8px;margin-top:12px}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 24px 28px}
-.toolbar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px}
+.toolbar{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.consensus{border-radius:8px;padding:10px 14px;margin-bottom:14px;border:1px solid var(--line);font-size:14px}
+.consensus.match{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.consensus.diverge{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.arena-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:850px){.arena-grid{grid-template-columns:1fr}}
+.arena-col{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.arena-hdr{font-size:14px;font-weight:700;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
 </style>
 </head>
 <body>
 <header>
   <h1>GST-Audit</h1>
   <span class="tag">Pre-checks Indian B2B goods tax invoices against Rule 46, GSTIN, arithmetic, place of supply and notified rates</span>
+  <div class="nav-modes">
+    <button class="mode-btn active" id="modeSingle" title="Audit single invoice">Single Audit</button>
+    <button class="mode-btn" id="modeCompare" title="Compare Regex vs Fine-Tuned Model">Comparison Studio</button>
+  </div>
   <span class="local" title="Invoices are processed on this computer">● Runs on this computer</span>
 </header>
 <main>
@@ -96,70 +124,242 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 24px 28p
       <h2>Invoice text</h2>
       <div class="samples" id="samples" aria-label="Sample invoices"></div>
       <textarea id="text" spellcheck="false" placeholder="Paste the invoice text here, or pick a sample above."></textarea>
-      <div class="row">
-        <select id="reader" aria-label="How to read the invoice"></select>
-        <button class="primary" id="go">Audit</button>
+      
+      <!-- Single reader controls -->
+      <div id="singleControls">
+        <div class="row">
+          <select id="reader" aria-label="How to read the invoice"></select>
+          <button class="primary" id="go">Audit</button>
+        </div>
+        <div class="hint" id="readerHint">Samples are synthetic invoices with fictional businesses.</div>
       </div>
-      <div class="hint" id="readerHint">Samples are synthetic invoices with fictional businesses.</div>
+
+      <!-- Compare dual controls -->
+      <div id="compareControls" style="display:none">
+        <div class="row-col">
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="font-size:12px;font-weight:600;width:70px">Reader A:</span>
+            <select id="readerA" aria-label="Reader A"></select>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="font-size:12px;font-weight:600;width:70px">Reader B:</span>
+            <select id="readerB" aria-label="Reader B"></select>
+          </div>
+          <button class="primary" id="goCompare" style="margin-top:6px">Run Comparative Audit</button>
+        </div>
+        <div class="hint">Side-by-side verification: compares extraction accuracy, verdict consensus, and statutory penalty exposure.</div>
+      </div>
+
       <div id="error"></div>
     </div>
   </div>
   <div class="card" id="report"><div class="empty">Pick a sample or paste an invoice, then press <b>Audit</b>.</div></div>
 </main>
 <footer id="foot"></footer>
+
 <script>
 const $ = s => document.querySelector(s);
-const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) { if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else n.setAttribute(k, v); }
-  for (const k of kids) if (k != null) n.append(k); return n; };
-const inr = v => '₹' + Math.abs(v).toLocaleString('en-IN', {maximumFractionDigits: 2});
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else n.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) n.append(k);
+  return n;
+};
+const inr = v => '₹' + Math.abs(v).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const num = v => v == null ? '—' : Number(v).toLocaleString('en-IN', {maximumFractionDigits: 2});
-let last = null, activeSample = null;
+
+let appMode = 'single'; // 'single' | 'compare'
+let lastAudit = null, lastCompare = null, activeSample = null;
 
 async function init() {
-  const [info, samples] = await Promise.all([fetch('/api/info').then(r => r.json()), fetch('/api/samples').then(r => r.json())]);
+  const [info, samples] = await Promise.all([
+    fetch('/api/info').then(r => r.json()),
+    fetch('/api/samples').then(r => r.json())
+  ]);
+
   for (const r of info.readers) {
-    const o = el('option', {value: r.id, text: r.label + (r.available ? '' : ' (not installed)')});
-    if (!r.available) o.disabled = true; $('#reader').append(o);
+    const makeOpt = () => {
+      const o = el('option', {value: r.id, text: r.label + (r.available ? '' : ' (not installed)')});
+      if (!r.available) o.disabled = true;
+      return o;
+    };
+    $('#reader').append(makeOpt());
+    $('#readerA').append(makeOpt());
+    $('#readerB').append(makeOpt());
   }
-  $('#foot').textContent = `Engine ${info.engine_version} · rate table ${info.rules_version} · Not legal advice: a pre-check that cites the rule it applies and says when it cannot decide.`;
+  // Default reader B to fine-tuned model if present
+  if ($('#readerB').querySelector('option[value="gst-audit-a4:latest"]:not([disabled])')) {
+    $('#readerB').value = 'gst-audit-a4:latest';
+  } else if ($('#readerB').options.length > 1) {
+    $('#readerB').selectedIndex = 1;
+  }
+
+  $('#foot').textContent = `Engine ${info.engine_version} · rate table ${info.rules_version} · Not legal advice: a statutory pre-check that cites specific CGST/IGST sections and says when it cannot decide.`;
+
   for (const s of samples) {
     const b = el('button', {class: 'chip', title: s.description, 'aria-pressed': 'false', text: s.title});
     b.onclick = async () => {
       document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
-      b.setAttribute('aria-pressed', 'true'); activeSample = s.id;
-      $('#text').value = (await fetch('/api/samples/' + s.id).then(r => r.json())).text; run();
+      b.setAttribute('aria-pressed', 'true');
+      activeSample = s.id;
+      $('#text').value = (await fetch('/api/samples/' + s.id).then(r => r.json())).text;
+      if (appMode === 'single') runSingle();
+      else runCompare();
     };
     $('#samples').append(b);
   }
+
   $('#reader').addEventListener('change', () => {
-    $('#readerHint').textContent = $('#reader').value === 'rules' ? 'Rules reader: instant, works on the layouts it was written for.'
-      : 'Model reader: runs in Ollama on this computer; about 10–30 s per invoice.';
+    $('#readerHint').textContent = $('#reader').value === 'rules'
+      ? 'Rules reader: instant, deterministic regex parsing.'
+      : 'Model reader: local Ollama inference; approx. 10–30 s per invoice.';
   });
+
+  $('#modeSingle').onclick = () => switchMode('single');
+  $('#modeCompare').onclick = () => switchMode('compare');
 }
 
-async function run() {
-  const text = $('#text').value; $('#error').replaceChildren();
-  if (!text.trim()) { $('#error').append(el('div', {class: 'err', text: 'Paste the invoice text first.'})); return; }
-  $('#go').disabled = true; $('#go').textContent = 'Auditing…';
+function switchMode(m) {
+  appMode = m;
+  if (m === 'single') {
+    $('#modeSingle').classList.add('active');
+    $('#modeCompare').classList.remove('active');
+    $('#singleControls').style.display = 'block';
+    $('#compareControls').style.display = 'none';
+    if (lastAudit) renderSingle(lastAudit);
+  } else {
+    $('#modeSingle').classList.remove('active');
+    $('#modeCompare').classList.add('active');
+    $('#singleControls').style.display = 'none';
+    $('#compareControls').style.display = 'block';
+    if (lastCompare) renderCompare(lastCompare);
+  }
+}
+
+async function runSingle() {
+  const text = $('#text').value;
+  $('#error').replaceChildren();
+  if (!text.trim()) {
+    $('#error').append(el('div', {class: 'err', text: 'Paste the invoice text first.'}));
+    return;
+  }
+  $('#go').disabled = true;
+  $('#go').textContent = 'Auditing…';
   try {
-    const r = await fetch('/api/audit', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text, reader: $('#reader').value})});
+    const r = await fetch('/api/audit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text, reader: $('#reader').value})
+    });
     const j = await r.json();
     if (!r.ok) throw new Error(j.detail || 'Audit failed');
-    last = j; render(j);
-  } catch (e) { $('#error').append(el('div', {class: 'err', text: String(e.message || e)})); }
-  finally { $('#go').disabled = false; $('#go').textContent = 'Audit'; }
+    lastAudit = j;
+    renderSingle(j);
+  } catch (e) {
+    $('#error').append(el('div', {class: 'err', text: String(e.message || e)}));
+  } finally {
+    $('#go').disabled = false;
+    $('#go').textContent = 'Audit';
+  }
 }
 
-function render(j) {
-  const a = j.audit, x = j.explained, ext = j.extraction, R = $('#report'); R.replaceChildren();
-  const tb = el('div', {class: 'toolbar'});
-  const dl = el('button', {class: 'ghost', text: 'Download report (JSON)'});
-  dl.onclick = () => { const blob = new Blob([JSON.stringify({audit: a, extraction: ext, explained: x}, null, 2)], {type: 'application/json'});
-    const u = URL.createObjectURL(blob); const l = el('a', {href: u, download: 'gst-audit-report.json'}); l.click(); URL.revokeObjectURL(u); };
-  tb.append(dl); R.append(tb);
+async function runCompare() {
+  const text = $('#text').value;
+  $('#error').replaceChildren();
+  if (!text.trim()) {
+    $('#error').append(el('div', {class: 'err', text: 'Paste the invoice text first.'}));
+    return;
+  }
+  $('#goCompare').disabled = true;
+  $('#goCompare').textContent = 'Comparing…';
+  try {
+    const r = await fetch('/api/compare', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text, reader_a: $('#readerA').value, reader_b: $('#readerB').value})
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || 'Comparison failed');
+    lastCompare = j;
+    renderCompare(j);
+  } catch (e) {
+    $('#error').append(el('div', {class: 'err', text: String(e.message || e)}));
+  } finally {
+    $('#goCompare').disabled = false;
+    $('#goCompare').textContent = 'Run Comparative Audit';
+  }
+}
 
-  const v = el('div', {class: 'verdict ' + a.verdict}, el('div', {class: 'title', text: x.verdict_title}), el('div', {class: 'note', text: x.verdict_note}));
+function riskCard(pen) {
+  if (!pen) return null;
+  const card = el('div', {class: 'risk-card'});
+  const top = el('div', {class: 'risk-top'});
+  top.append(el('div', {class: 'risk-title', text: 'Statutory Financial Exposure & Risk Assessment'}));
+  
+  const totalCls = pen.total_exposure_inr === 0 ? 'ok' : (pen.total_exposure_inr > 50000 ? 'bad' : 'warn');
+  top.append(el('div', {class: 'risk-total ' + totalCls, text: inr(pen.total_exposure_inr)}));
+  card.append(top);
+
+  const grid = el('div', {class: 'risk-grid'});
+  grid.append(
+    el('div', {class: 'risk-cell'}, el('div', {class: 'k', text: 'ITC Ineligibility'}), el('div', {class: 'v', text: inr(pen.itc_disallowed_inr)})),
+    el('div', {class: 'risk-cell'}, el('div', {class: 'k', text: 'Tax Shortfall'}), el('div', {class: 'v', text: inr(pen.tax_shortfall_inr)})),
+    el('div', {class: 'risk-cell'}, el('div', {class: 'k', text: 'Interest (18% p.a.)'}), el('div', {class: 'v', text: inr(pen.interest_exposure_inr)})),
+    el('div', {class: 'risk-cell'}, el('div', {class: 'k', text: 'Penalty Risk'}), el('div', {class: 'v', text: inr(pen.penalty_risk_inr)}))
+  );
+  card.append(grid);
+
+  if (pen.provisions_invoked && pen.provisions_invoked.length) {
+    const badges = el('div', {class: 'badges'});
+    pen.provisions_invoked.forEach(p => badges.append(el('span', {class: 'badge', text: '§ ' + p})));
+    card.append(badges);
+  }
+
+  if (pen.breakdown && pen.breakdown.length) {
+    const det = el('details', {style: 'margin-top:10px;background:var(--panel)'});
+    det.append(el('summary', {text: `Statutory Exposure Breakdown (${pen.breakdown.length} item${pen.breakdown.length > 1 ? 's' : ''})`}));
+    const ul = el('ul', {class: 'list', style: 'margin-top:8px'});
+    for (const b of pen.breakdown) {
+      ul.append(el('li', {},
+        el('b', {text: b.category + ': '}), inr(b.amount_inr), ' — ', b.reason, ' ',
+        el('span', {class: 'ref', text: '[' + b.statutory_ref + ']'})
+      ));
+    }
+    det.append(ul);
+    card.append(det);
+  }
+
+  return card;
+}
+
+function renderSingle(j) {
+  const a = j.audit, x = j.explained, ext = j.extraction, pen = j.penalties || x.penalties, R = $('#report');
+  R.replaceChildren();
+
+  const tb = el('div', {class: 'toolbar'});
+  tb.append(el('span', {class: 'tag', text: `Reader: ${j.reader === 'rules' ? 'Rules (regex)' : j.reader}`}));
+  const dl = el('button', {class: 'ghost', text: 'Download report (JSON)'});
+  dl.onclick = () => {
+    const blob = new Blob([JSON.stringify({audit: a, extraction: ext, explained: x, penalties: pen}, null, 2)], {type: 'application/json'});
+    const u = URL.createObjectURL(blob);
+    const l = el('a', {href: u, download: 'gst-audit-report.json'});
+    l.click();
+    URL.revokeObjectURL(u);
+  };
+  tb.append(dl);
+  R.append(tb);
+
+  const rc = riskCard(pen);
+  if (rc) R.append(rc);
+
+  const v = el('div', {class: 'verdict ' + a.verdict},
+    el('div', {class: 'title', text: x.verdict_title}),
+    el('div', {class: 'note', text: x.verdict_note})
+  );
   const facts = el('div', {class: 'facts'});
   const fact = (k, val) => { if (val) facts.append(el('span', {class: 'fact'}, el('b', {text: k + ': '}), val)); };
   fact('Tax type', x.tax_type !== 'Not determined' ? x.tax_type : null);
@@ -189,51 +389,168 @@ function render(j) {
     }
     R.append(s);
   }
-  const listSec = (title, items) => { if (!items.length) return; const ul = el('ul', {class: 'list'});
+
+  const listSec = (title, items) => {
+    if (!items.length) return;
+    const ul = el('ul', {class: 'list'});
     for (const i of items) ul.append(el('li', {}, i.text, ' ', el('span', {class: 'ref', text: '(' + i.code + ')'})));
-    R.append(el('section', {}, el('h2', {text: title}), ul)); };
+    R.append(el('section', {}, el('h2', {text: title}), ul));
+  };
   listSec('Why it needs review', x.needs_review);
   listSec('Why it is out of scope', x.out_of_scope);
 
   if (ext) R.append(factsSection(ext, a.findings));
-  if (x.assumptions.length) { const ul = el('ul', {class: 'list'}); x.assumptions.forEach(i => ul.append(el('li', {text: i.text})));
-    R.append(el('details', {}, el('summary', {text: `Assumptions made (${x.assumptions.length})`}), ul)); }
-  if (x.not_checked.length) { const ul = el('ul', {class: 'list'}); x.not_checked.forEach(t => ul.append(el('li', {text: t})));
-    R.append(el('details', {}, el('summary', {text: `Not checked by this tool (${x.not_checked.length})`}), ul)); }
+  if (x.assumptions.length) {
+    const ul = el('ul', {class: 'list'});
+    x.assumptions.forEach(i => ul.append(el('li', {text: i.text})));
+    R.append(el('details', {}, el('summary', {text: `Assumptions made (${x.assumptions.length})`}), ul));
+  }
+  if (x.not_checked.length) {
+    const ul = el('ul', {class: 'list'});
+    x.not_checked.forEach(t => ul.append(el('li', {text: t})));
+    R.append(el('details', {}, el('summary', {text: `Not checked by this tool (${x.not_checked.length})`}), ul));
+  }
   R.append(el('div', {class: 'hint', text: `Read in ${j.timing_ms.read} ms with ${j.reader === 'rules' ? 'the rules reader' : j.reader} · audited in ${j.timing_ms.audit} ms`}));
+}
+
+function renderCompare(j) {
+  const cmp = j.comparison, ra = j.reader_a, rb = j.reader_b, R = $('#report');
+  R.replaceChildren();
+
+  const tb = el('div', {class: 'toolbar'});
+  tb.append(el('div', {style: 'font-weight:700;font-size:15px', text: 'Side-by-Side Verification Arena'}));
+  const dl = el('button', {class: 'ghost', text: 'Download Comparison (JSON)'});
+  dl.onclick = () => {
+    const blob = new Blob([JSON.stringify(j, null, 2)], {type: 'application/json'});
+    const u = URL.createObjectURL(blob);
+    const l = el('a', {href: u, download: 'gst-audit-comparison.json'});
+    l.click();
+    URL.revokeObjectURL(u);
+  };
+  tb.append(dl);
+  R.append(tb);
+
+  // Consensus banner
+  const bannerCls = cmp.verdict_match ? 'match' : 'diverge';
+  const cBanner = el('div', {class: 'consensus ' + bannerCls},
+    el('div', {style: 'font-weight:700;margin-bottom:2px', text: cmp.verdict_match ? '✓ Verdict Consensus' : '⚠ Verdict Divergence'}),
+    el('div', {text: cmp.summary})
+  );
+  R.append(cBanner);
+
+  // Exposure comparison widget
+  const expCard = el('div', {class: 'risk-card'});
+  expCard.append(el('div', {class: 'risk-title', text: 'Head-to-Head Financial Exposure Delta'}));
+  const expGrid = el('div', {class: 'risk-grid', style: 'grid-template-columns: 1fr 1fr 1fr'});
+  expGrid.append(
+    el('div', {class: 'risk-cell'}, el('div', {class: 'k', text: `Reader A (${ra.reader})`}), el('div', {class: 'v', text: inr(cmp.exposure_a_inr)})),
+    el('div', {class: 'risk-cell'}, el('div', {class: 'k', text: `Reader B (${rb.reader})`}), el('div', {class: 'v', text: inr(cmp.exposure_b_inr)})),
+    el('div', {class: 'risk-cell'}, el('div', {class: 'k', text: 'Exposure Difference'}), el('div', {class: 'v ' + (cmp.exposure_diff_inr === 0 ? 'ok' : 'warn'), text: inr(cmp.exposure_diff_inr)}))
+  );
+  expCard.append(expGrid);
+  R.append(expCard);
+
+  // Extraction diffs table
+  const diffSec = el('section', {}, el('h2', {text: `Extracted Particulars Comparison (${cmp.extraction_diffs.length} fields · ${cmp.mismatch_count} divergences)`}));
+  const dt = el('table'), dhr = el('tr');
+  dhr.append(el('th', {class: 'l', text: 'Particular'}), el('th', {class: 'l', text: ra.reader}), el('th', {class: 'l', text: rb.reader}), el('th', {text: 'Status'}));
+  dt.append(el('thead', {}, dhr));
+  const dbody = el('tbody');
+  for (const d of cmp.extraction_diffs) {
+    const tr = el('tr');
+    tr.append(
+      el('td', {class: 'l', text: d.label}),
+      el('td', {class: 'l mono ' + (d.match ? '' : 'mismatch'), text: String(d.val_a ?? '—')}),
+      el('td', {class: 'l mono ' + (d.match ? '' : 'mismatch'), text: String(d.val_b ?? '—')}),
+      el('td', {class: d.match ? 'match' : 'mismatch', text: d.match ? '✓ Match' : '⚠ Diff'})
+    );
+    dbody.append(tr);
+  }
+  dt.append(dbody);
+  diffSec.append(el('div', {class: 'tablewrap'}, dt));
+  R.append(diffSec);
+
+  // Dual side-by-side audit summaries
+  const arenaGrid = el('div', {class: 'arena-grid'});
+  const makeCol = (res, title) => {
+    const col = el('div', {class: 'arena-col'});
+    col.append(el('div', {class: 'arena-hdr'}, el('span', {text: title}), el('span', {class: 'mono', text: `${res.timing_ms.read + res.timing_ms.audit} ms`})));
+    col.append(el('div', {class: 'verdict ' + res.audit.verdict, style: 'margin-bottom:10px'},
+      el('div', {class: 'title', style: 'font-size:16px', text: res.explained.verdict_title}),
+      el('div', {class: 'note', style: 'font-size:12px', text: res.explained.verdict_note})
+    ));
+    col.append(riskCard(res.penalties));
+    if (res.explained.findings.length) {
+      col.append(el('div', {style: 'font-weight:600;font-size:12px;text-transform:uppercase;margin:8px 0', text: `Findings (${res.explained.findings.length})`}));
+      for (const f of res.explained.findings) {
+        col.append(el('div', {class: 'finding ' + f.severity, style: 'padding:8px 10px;margin-bottom:6px'},
+          el('div', {class: 'top'}, el('span', {class: 'sev ' + f.severity, text: f.severity}), el('b', {style: 'font-size:13px', text: f.title})),
+          el('div', {style: 'font-size:12px;margin-top:4px', text: f.meaning})
+        ));
+      }
+    } else {
+      col.append(el('div', {class: 'hint', text: 'No rule infractions detected.'}));
+    }
+    return col;
+  };
+
+  arenaGrid.append(makeCol(ra, `Reader A: ${ra.reader}`), makeCol(rb, `Reader B: ${rb.reader}`));
+  R.append(arenaGrid);
 }
 
 function factsSection(ext, findings) {
   const s = el('section', {}, el('h2', {text: 'What the invoice says (as read)'}));
-  const party = (k, p) => el('div', {class: 'party'}, el('div', {class: 'k', text: k}), el('div', {}, el('b', {text: p?.name || '—'})),
-    el('div', {text: p?.address || ''}), el('div', {class: 'mono', text: (p?.gstin || 'no GSTIN') + (p?.state_code ? '  ·  state ' + p.state_code : '')}));
+  const party = (k, p) => el('div', {class: 'party'},
+    el('div', {class: 'k', text: k}),
+    el('div', {}, el('b', {text: p?.name || '—'})),
+    el('div', {text: p?.address || ''}),
+    el('div', {class: 'mono', text: (p?.gstin || 'no GSTIN') + (p?.state_code ? ' · state ' + p.state_code : '')})
+  );
   s.append(el('div', {class: 'grid2'}, party('Supplier', ext.supplier), party(ext.ship_to ? 'Bill to' : 'Recipient', ext.recipient)));
   if (ext.ship_to) s.append(el('div', {class: 'grid2', style: 'margin-top:12px'}, party('Ship to', ext.ship_to), el('div')));
+
   const inv = ext.invoice || {}, hdr = el('div', {class: 'facts'});
   [['Invoice no', inv.number], ['Date', inv.issue_date], ['Place of supply (printed)', inv.declared_place_of_supply_state_code],
    ['Reverse charge', inv.reverse_charge == null ? 'not stated' : (inv.reverse_charge ? 'Yes' : 'No')]].forEach(([k, val]) =>
     hdr.append(el('span', {class: 'fact'}, el('b', {text: k + ': '}), val || '—')));
   s.append(hdr);
+
   const hits = new Set(findings.filter(f => f.line_index != null).map(f => f.line_index + ':' + f.field.replace('qty/unit', 'qty')));
   const cols = [['description', 'Item', 'l'], ['hsn', 'HSN'], ['qty', 'Qty'], ['unit_price', 'Price'], ['discount', 'Disc'], ['taxable_value', 'Taxable'],
     ['cgst_rate', 'CGST %'], ['cgst_amount', 'CGST'], ['sgst_rate', 'SGST %'], ['sgst_amount', 'SGST'], ['igst_rate', 'IGST %'], ['igst_amount', 'IGST']];
   const used = cols.filter(([k]) => k === 'description' || (ext.lines || []).some(l => l[k] != null) || ['hsn','taxable_value'].includes(k));
-  const t = el('table'), hr = el('tr'); used.forEach(([, h, c]) => hr.append(el('th', {class: c || '', text: h}))); t.append(el('thead', {}, hr));
+  const t = el('table'), hr = el('tr');
+  used.forEach(([, h, c]) => hr.append(el('th', {class: c || '', text: h})));
+  t.append(el('thead', {}, hr));
   const body = el('tbody');
-  (ext.lines || []).forEach((l, i) => { const tr = el('tr');
-    used.forEach(([k, , c]) => { const isNum = !['description', 'hsn'].includes(k); const val = l[k];
+  (ext.lines || []).forEach((l, i) => {
+    const tr = el('tr');
+    used.forEach(([k, , c]) => {
+      const isNum = !['description', 'hsn'].includes(k);
+      const val = l[k];
       const hit = hits.has(i + ':' + k) || (k.endsWith('_rate') && hits.has(i + ':rate')) || (k.endsWith('_amount') && hits.has(i + ':tax_amount'));
-      tr.append(el('td', {class: (c || '') + (hit ? ' hit' : ''), text: isNum ? num(val) : (val ?? '—')})); });
-    body.append(tr); });
-  t.append(body); s.append(el('div', {class: 'tablewrap', style: 'margin-top:12px'}, t));
+      tr.append(el('td', {class: (c || '') + (hit ? ' hit' : ''), text: isNum ? num(val) : (val ?? '—')}));
+    });
+    body.append(tr);
+  });
+  t.append(body);
+  s.append(el('div', {class: 'tablewrap', style: 'margin-top:12px'}, t));
+
   const tot = ext.totals || {}, tf = el('div', {class: 'facts'});
   [['Taxable', tot.taxable_total], ['CGST', tot.cgst_total], ['SGST', tot.sgst_total], ['IGST', tot.igst_total], ['Grand total', tot.grand_total]]
     .forEach(([k, val]) => { if (val != null) tf.append(el('span', {class: 'fact'}, el('b', {text: k + ': '}), '₹' + num(val))); });
   s.append(tf);
   return s;
 }
-$('#go').onclick = run;
-$('#text').addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') run(); });
+
+$('#go').onclick = runSingle;
+$('#goCompare').onclick = runCompare;
+$('#text').addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+    if (appMode === 'single') runSingle();
+    else runCompare();
+  }
+});
 init();
 </script>
 </body>

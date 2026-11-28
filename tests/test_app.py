@@ -109,3 +109,59 @@ def test_money_impact_sign_and_missing_data():
     assert explain.money_impact({**f, "expected": "6.0", "found": "9.0"}, ext) == -30.0
     assert explain.money_impact(f, {"lines": [{"taxable_value": None}]}) is None
     assert explain.money_impact({**f, "code": "TAX_AMOUNT_ERROR"}, ext) is None
+
+
+def test_penalties_on_clean_invoice():
+    text = client.get("/api/samples/clean").json()["text"]
+    res = _audit(text).json()
+    pen = res["penalties"]
+    assert pen["status"] == "COMPLIANT"
+    assert pen["total_exposure_inr"] == 0.0
+    assert pen["itc_disallowed_inr"] == 0.0
+    assert pen["tax_shortfall_inr"] == 0.0
+    assert pen["interest_exposure_inr"] == 0.0
+    assert pen["penalty_risk_inr"] == 0.0
+
+
+def test_penalties_on_wrong_rate():
+    text = client.get("/api/samples/wrong-rate").json()["text"]
+    res = _audit(text).json()
+    pen = res["penalties"]
+    assert pen["status"] == "ASSESSED"
+    assert pen["tax_shortfall_inr"] == 80392.0
+    assert pen["interest_exposure_inr"] > 0.0
+    assert pen["penalty_risk_inr"] >= 10000.0
+    expected_total = round(
+        pen["itc_disallowed_inr"] + pen["tax_shortfall_inr"] + pen["interest_exposure_inr"] + pen["penalty_risk_inr"], 2
+    )
+    assert pen["total_exposure_inr"] == expected_total
+    assert any("s.73" in prov for prov in pen["provisions_invoked"])
+    assert any("s.50(1)" in prov for prov in pen["provisions_invoked"])
+
+
+def test_penalties_on_bad_gstin():
+    text = client.get("/api/samples/bad-gstin").json()["text"]
+    res = _audit(text).json()
+    pen = res["penalties"]
+    assert pen["status"] == "ASSESSED"
+    assert pen["itc_disallowed_inr"] > 0.0
+    assert any("s.16(2)(a)" in prov for prov in pen["provisions_invoked"])
+
+
+def test_compare_endpoint_same_reader():
+    text = client.get("/api/samples/clean").json()["text"]
+    r = client.post("/api/compare", json={"text": text, "reader_a": "rules", "reader_b": "rules"})
+    assert r.status_code == 200
+    j = r.json()
+    assert j["comparison"]["verdict_match"] is True
+    assert j["comparison"]["mismatch_count"] == 0
+    assert j["comparison"]["exposure_diff_inr"] == 0.0
+    assert "Full consensus" in j["comparison"]["summary"]
+
+
+def test_compare_endpoint_uninstalled_reader(monkeypatch):
+    monkeypatch.setattr(service, "installed_ollama_models", lambda timeout=1.0: set())
+    text = client.get("/api/samples/clean").json()["text"]
+    r = client.post("/api/compare", json={"text": text, "reader_a": "rules", "reader_b": "gst-audit-a4:latest"})
+    assert r.status_code == 400
+    assert "not installed" in r.json()["detail"]

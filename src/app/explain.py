@@ -6,6 +6,7 @@ it never adds a legal claim the engine does not make.
 from __future__ import annotations
 
 from gst_audit.states import STATES
+from .penalties import calculate_financial_exposure
 
 FINDINGS = {
     "R46_MISSING_SUPPLIER_DETAILS": ("Supplier details incomplete",
@@ -177,4 +178,5 @@ def explain(audit: dict, extraction: dict) -> dict:
         "out_of_scope": [{"code": r, "text": OUT_OF_SCOPE.get(r, r)} for r in audit.get("out_of_scope_reasons", [])],
         "assumptions": [{"code": a, "text": ASSUMPTIONS.get(a, a)} for a in audit.get("assumptions", [])],
         "not_checked": [UNASSESSED.get(u, u) for u in audit.get("unassessed_particulars", [])],
+        "penalties": calculate_financial_exposure(audit, extraction),
     }
