@@ -88,9 +88,9 @@ Every major capability in the `adaption` Python SDK was exercised in production:
 - **`client.datasets.adapt` / `upload`:** Dataset quality scoring (9/10) and prompt deduplication (`b5d766bd`).
 - **`client.datasets.augment`:** Scaled corpus across `087d7f9a` (8,933 rows), `dfd9be69` (13,920 rows), and `db7f22b5` (53,794 rows).
 - **`client.datasets.localize`:** Pan-Indian localization across **6 vernacular scripts** (`9f3c28b3`: Hindi `hi`, Tamil `ta`, Marathi `mr` — 55,348 rows; `5698e750`: Kannada `kn`, Telugu `te`, Gujarati `gu` — 53,506 rows).
-- **`client.datasets.invent`:** Synthesizing `14,000` sovereign statutory and forensic dispute rows across two dedicated cloud jobs:
+- **`client.datasets.invent`:** Synthesized `14,000` sovereign statutory and forensic dispute rows across two completed cloud jobs:
   1. `10,000`-row statutory audit dispute dataset (`b36708cc`, completed with **Grade A quality score `9.0/10`**, domains `legal.tax_law` and `corporate_business.business_law_compliance`; `1,000.0` credits).
-  2. `4,000`-row forensic tax fraud, circular trading, and Section 132 fake invoicing dataset (`d80ea0d9`, `400.0` credits allocated).
+  2. `4,000`-row forensic tax fraud, circular trading, and Section 132 fake invoicing dataset (`d80ea0d9`, completed with **Grade A quality score `9.0/10`**; `400.0` credits deployed).
 - **`client.datasets.custom_evals`:** Whole-number `0–10` rubric judge certification across platform datasets:
   1. `3.08/10` post-adaption vs `2.83/10` pre-adaption (**+8.8% gain**, Eval ID `d835b27c` on 55k corpus).
   2. `3.88/10` post-adaption vs `3.26/10` pre-adaption (**+19.0% gain**, Eval ID `884cf46b` on 13.9k 35B MoE corpus).

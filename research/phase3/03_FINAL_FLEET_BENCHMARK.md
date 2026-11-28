@@ -157,7 +157,7 @@ All frontier models correctly identified the fundamental violation. In Statute's
 | `client.datasets.localize` | Multilingual Translation | `9f3c28b3-3419-4d05-882b-ab1e953c47d5` (55,348 rows) | Translation across 6 Indian languages (`hi, ta, mr, kn, te, gu`). |
 | `client.datasets.localize` | Augmented Multilingual | `db7f22b5-5216-46ee-95be-4ad7ad2cdba4` (53,794 rows) | Corpus for Llama-3.3-70B AutoScientist run. |
 | `client.datasets.invent` | Statutory Audit Scenarios | `b36708cc-d6df-4247-8c7d-a33b6c2645e7` (10,000 rows) | Completed (Grade A, 9.0/10 quality score, 10,000 rows; 1,000.0 credits). |
-| `client.datasets.invent` | Forensic Fraud & Circular Trading | `d80ea0d9-ccf1-4d61-b236-b6938a32a7f2` (4,000 rows) | Section 132 penal fraud cases (400.0 credits allocated). |
+| `client.datasets.invent` | Forensic Fraud & Circular Trading | `d80ea0d9-ccf1-4d61-b236-b6938a32a7f2` (4,000 rows) | Section 132 penal fraud cases (completed, Grade A 9.0/10, 400.0 credits deployed). |
 | `client.datasets.custom_evals` | Certification 1 (55k corpus) | `d835b27c-1721-4912-91aa-4d46c04cdeaa` | **+8.8% gain** (`2.83 -> 3.08` / 10 across 99 rows). |
 | `client.datasets.custom_evals` | Certification 2 (13.9k MoE) | `884cf46b-6b52-4e10-ac08-8d4090777e5e` | **+19.0% gain** (`3.26 -> 3.88` / 10 across 99 rows). |
 | `AutoScientist` | 5 Distributed Sweeps | 5 Published LoRA Repositories | Hyperparameter search and training on 8× H100 clusters. |
