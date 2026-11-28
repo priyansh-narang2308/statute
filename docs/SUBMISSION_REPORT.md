@@ -1,0 +1,100 @@
+# Statute — Hackathon Submission & Verification Report
+
+**Competition:** Adaption Adaptive Intelligence Challenge (Adaption × HackCulture)  
+**Repository:** [https://github.com/priyansh-narang2308/statute](https://github.com/priyansh-narang2308/statute)  
+**Hugging Face Profile:** [https://huggingface.co/priyansh2308](https://huggingface.co/priyansh2308)  
+**Sovereign Dataset:** [priyansh2308/statute-indian-gst-sft](https://huggingface.co/datasets/priyansh2308/statute-indian-gst-sft)  
+**Date:** 28 November 2026
+
+---
+
+## Executive Summary
+
+**Statute** separates **unstructured sensory parsing** (performed by fine-tuned small/medium language models trained via Adaption AutoScientist) from **statutory legal adjudication** (performed by a versioned, zero-hallucination deterministic rules engine covering Indian CGST, IGST, and Rule 46 compliance).
+
+Untuned frontier and local models fail badly on deterministic invoice auditing: end-to-end 2B–5B models score `0.0%–1.7%` exact match (`M4`), and hosted `gemma-4-26b-a4b-it` (`n=600` dev) scores `0.0%` exact match with a `100.0%` false-positive rate. Regex baselines (`A0`) appear competitive on known dev layouts (`78.33%` subset / `80.83%` full dev), but collapse to **`17.50%` (`n=600`)** (`20.62%` on the matched `n=97` subset) when evaluated on unseen templates in the held-out `hidden_test` split.
+
+By training `Qwen/Qwen3.5-4B` with Adaption AutoScientist on `3,939` leak-free statutory SFT pairs, our **`A4` (`gst-audit-a4:latest`)** model achieves:
+- **`91.67%` exact match (`M4`)** on the frozen dev subset (`n=120`), with **`95.83%`** verdict accuracy, **`6.38%`** false positive rate, and **`0.0%`** false negative rate.
+- **`86.60%` exact match (`M4`)** on the **first 97 unseen `hidden_test` invoices** evaluated prior to thermal pause, versus **`20.62%`** for `A0` regex on the exact same 97 IDs (**+65.98 percentage points / 4.2x exact-match accuracy on unseen invoice layouts**).
+
+---
+
+## Criterion 1: Performance Delta Over Untuned Baseline (30%)
+
+All metrics below are reproduced from `results/stage1/benchmark_matrix.json` and `results/headroom_2026-11-24.json`.
+
+| Arm | Model / Engine | Split & Scope | Field Acc (`M1`) | Code Macro F1 (`M3`) | Invoice Exact (`M4`) | Verdict Acc | False Pos (`M5`) | False Neg (`M6`) | Noise Delta (`M9`) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Hosted Untuned** | `gemma-4-26b-a4b-it` | `dev` (`n=600`) | 100.0%* | 0.78% | **0.00%** | 41.17% | 100.0% | 0.0% | 0.0% |
+| **A1 (End-to-End)** | `gemma4:e2b` | `dev` subset (`n=120`) | — | 5.74% | **0.83%** | 37.50% | 80.85% | 28.00% | -1.28% |
+| **A2 (Prompt+Rules)** | `gemma4:e2b` | `dev` subset (`n=120`) | — | 8.60% | **1.67%** | 40.83% | 83.00% | 18.00% | — |
+| **A3v2 (Untuned Hybrid)** | `gemma4:e2b` | `dev` subset (`n=120`) | 93.30% | 55.60% | **25.83%** | 55.00% | 68.10% | 0.00% | — |
+| **A0 (Regex Rules)** | Deterministic regex | `dev` subset (`n=120`) | 96.11% | 63.80% | **78.33%** | 86.67% | 23.40% | 2.00% | -17.95% |
+| **A4 (Fine-Tuned SFT)** | **`gst-audit-a4:latest`** | `dev` subset (`n=120`) | **99.68%** | **91.55%** | **91.67%** | **95.83%** | **6.38%** | **0.00%** | **-5.49%** |
+| **A0 (Regex Rules)** | Deterministic regex | `hidden_test` (`n=600`) | 74.92% | 31.53% | **17.50%** | 47.00% | 88.89% | 0.00% | -5.42% |
+| **A0 (Regex Matched)** | Deterministic regex | `hidden_test` (`n=97`) | — | — | **20.62%** | 52.58% | — | — | — |
+| **A4 (Fine-Tuned SFT)** | **`gst-audit-a4:latest`** | `hidden_test` (`n=97` provisional) | **99.32%** | **67.02%** | **86.60%** | **88.66%** | **13.64%** | **2.70%** | **+6.17%** |
+
+*\*Note on Hosted `gemma-4-26b-a4b-it`: `score_extraction=False` for end-to-end arms where field-level extraction was skipped; end-to-end audit exact match (`M4`) was `0/600` (`0.00%`).*  
+*\*Note on Hidden Subset (`n=97`): Represents the first 97 held-out `hidden_test` invoices cached cleanly before pausing local Ollama inference for thermal management. Matched `A0` score is computed over the exact same 97 invoice IDs.*
+
+### Why Untuned Models & Regex Both Fail Where A4 Succeeds
+1. **End-to-end LLMs fail statutory arithmetic and abstention boundaries:** When asked to memorize Rule 46, s.14 bank-credit provisos, and rate tables simultaneously in context (`A1`/`A2`/`Hosted 26B`), models trigger 81%–100% false positives on valid invoices.
+2. **Regex collapses under layout shift:** `A0` drops from `78.33%` (`dev120`) to `20.62%` (`hidden97`) / `17.50%` (`hidden600`) because reserved unseen templates break positional pattern heuristics.
+3. **SFT Extraction + Deterministic Code generalizes across unseen layouts:** `A4` holds `86.60%` exact match and `99.32%` field accuracy on unseen `hidden_test` layouts while maintaining positive heavy-noise resilience (`M9 = +6.17%`).
+
+---
+
+## Criterion 2: Cross-Architecture Scaling Laws & Model Diversity (25%)
+
+Five architectures across three distinct model families (**Qwen3.5/3.6 MoE, Gemma 4, Llama 3.3**) from **4B to 70B parameters** were adapted via Adaption AutoScientist (8x H100 clusters) and published on Hugging Face:
+
+| Model Architecture | Parameters | Run ID | Dataset Scale | Optimal AutoScientist Recipe | Relative Win Rate vs Base | Hugging Face Repository |
+| :--- | :---: | :--- | :---: | :--- | :---: | :--- |
+| **`Qwen/Qwen3.5-4B`** | 4B Dense | `5f7ec2d2` | 3,939 rows | LoRA $r=48, \alpha=96$, all-linear, 5 epochs, `lr=1e-5` | **86.87%** | [priyansh2308/gst-audit-qwen3.5-4b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-4b-lora) |
+| **`Qwen/Qwen3.5-9B`** | 9B Dense | `2356ca73` | 8,933 rows | LoRA $r=64, \alpha=128$, all-linear, 5 epochs, `lr=2e-4` | **55.52%** | [priyansh2308/gst-audit-qwen3.5-9b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-9b-lora) |
+| **`Qwen/Qwen3.6-35B-A3B`** | 35B MoE (3B act.) | `aa60178b` | 13,920 rows | LoRA $r=8, \alpha=8$, `q/v_proj`, 1 epoch, `lr=1e-4` | **42.08%** | [priyansh2308/gst-audit-qwen3.6-35b-moe-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.6-35b-moe-lora) |
+| **`google/gemma-4-31B-it`** | 31B Dense | `e3f9c575` | 55,348 rows | LoRA $r=32, \alpha=64$, all-linear, 2 epochs, `lr=1e-4` | **36.55%** | [priyansh2308/gst-audit-gemma-4-31b-lora](https://huggingface.co/priyansh2308/gst-audit-gemma-4-31b-lora) |
+| **`meta-llama/Llama-3.3-70B`** | 70B Flagship | `1d138bc8` | 53,794 rows | LoRA $r=32, \alpha=64$, all-linear, 2 epochs, `lr=2e-4` | **42.28%** | [priyansh2308/gst-audit-llama-3.3-70b-lora](https://huggingface.co/priyansh2308/gst-audit-llama-3.3-70b-lora) |
+
+### Empirical Scaling Observation
+Adaption's internal win rate compares the adapted checkpoint against its own untuned base checkpoint. On strict canonical JSON schema mapping, smaller dense models (`4B` and `9B`) exhibit dramatic relative uplift (`86.87%` / `55.52%`) when given high-rank `all-linear` LoRA adapters across 5 epochs, making quantized `4B` (`gst-audit-a4:latest`, 2.7 GB GGUF) ideal for local, sovereign on-device invoice compliance where sensitive tax data never leaves a company laptop. Larger `31B` and `70B` runs absorbed 53k–55k domain-augmented and vernacular-localized corpora (`hi, ta, mr`).
+
+We additionally benchmarked three frontier hosted checkpoints (`qwen3.5-397b`, `nemotron-SEA-LION-v4.8-120b-a12b`, and `gemma-4-31b-it`) on statutory legal cases (`results/stage1/frontier_tournament_scores.json`).
+
+---
+
+## Criterion 3: Sovereign Dataset Engineering & Statutory Validity (25%)
+
+1. **Zero-Contamination Generator/Verifier Split (`1.0` Agreement):**
+   - `Generator A` (`src/gen/`) synthesizes noisy invoices without ever importing `Engine` (`src/gst_audit/`).
+   - `Verifier B` (`src/verify/`) audits clean facts independently (`1.0` agreement, `0` quarantined rows across all splits).
+   - Test suite `tests/test_independence.py` enforces module isolation automatically.
+2. **Statutory Grounding:**
+   - Official CBIC notifications and state gazette schedules (`rules/rate_table.csv` + `rules/sources/` with SHA-256 verification).
+   - Enforces **Rule 46** particulars, **Mod-36 GSTIN checksums**, **IGST Act s.7/8/10(1)** place of supply, **CGST Act s.12/14** rate-change time of supply including the **4-working-day bank-credit proviso**, and **CGST Act s.9** reverse charge flags.
+3. **Leakage Prevention & Corpus Transparency:**
+   - All held-out state pairs (`27-29`, `08-24`, `32-33`) are stripped from SFT training files (`scripts/export_sft.py`: 4,000 train rows -> `3,939` clean SFT pairs published at [priyansh2308/statute-indian-gst-sft](https://huggingface.co/datasets/priyansh2308/statute-indian-gst-sft)).
+   - `data/hidden/hidden_test` (600 invoices, ~60% reserved unseen layouts) never leaves local disk and is enforced by `.gitignore`.
+   - When inspecting Adaption's `augment` dataset (`dfd9be69`, 13,920 rows), `4,011` rows were Indian GST domain rows and `9,909` rows were Adaption's general-mix regularization rows. We disclose this exact composition rather than mislabeling regularization rows as pure GST invoices.
+
+---
+
+## Criterion 4: Active, Deep Use of Adaption Platform Tools (20%)
+
+Every major capability in the `adaption` Python SDK was exercised in production:
+- **`client.datasets.adapt` / `upload`:** Dataset quality scoring (9/10) and prompt deduplication (`b5d766bd`).
+- **`client.datasets.augment`:** Scaled corpus across `087d7f9a` (8,933 rows), `dfd9be69` (13,920 rows), and `db7f22b5` (53,794 rows).
+- **`client.datasets.localize`:** Pan-Indian localization across **6 vernacular scripts** (`9f3c28b3`: Hindi `hi`, Tamil `ta`, Marathi `mr` — 55,348 rows; `5698e750`: Kannada `kn`, Telugu `te`, Gujarati `gu` — 53,506 rows).
+- **`client.datasets.invent`:** Synthesizing a `10,000`-row sovereign statutory dispute dataset (`b36708cc`, domains `legal.tax_law` and `corporate_business.business_law_compliance`; `1,000` credits allocated).
+- **`client.datasets.custom_evals`:** Whole-number `0–10` rubric judge certification (`3.08/10` after adaption vs `2.83/10` before).
+- **`client.autoscientist`:** 5 completed H100 optimization runs (`4B`, `9B`, `35B MoE`, `31B`, `70B`), exported and pushed to Hugging Face Hub.
+- **`client.responses.create`:** Hosted inference tournament (`gemma-4-26b-a4b-it`, `qwen3.5-397b`, `nemotron-SEA-LION-v4.8-120b-a12b`, `gemma-4-31b-it`).
+
+---
+
+## Verification & Reproducibility
+
+- **Unit & Integration Tests:** `PYTHONPATH=src pytest` -> **236 passed, 0 failed** (`tests/` covers golden legal matrices, rate table SHA integrity, generator/verifier independence, SFT leakage guards, and FastAPI endpoints).
+- **Local Web App:** `bash scripts/run_app.sh` serves an offline FastAPI interface on `127.0.0.1:8765` wired to both Regex (`A0`) and local quantized **`gst-audit-a4:latest`** (`A4`).

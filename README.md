@@ -5,73 +5,91 @@
 
 [![Tests](https://img.shields.io/badge/tests-236%20passed-brightgreen.svg)]()
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)]()
-[![Hugging Face](https://img.shields.io/badge/HuggingFace-Models%20Published-yellow.svg)](https://huggingface.co/priyansh2308)
+[![HF Models](https://img.shields.io/badge/HuggingFace-5%20Models%20Live-yellow.svg)](https://huggingface.co/priyansh2308)
+[![HF Dataset](https://img.shields.io/badge/HuggingFace-SFT%20Dataset-orange.svg)](https://huggingface.co/datasets/priyansh2308/statute-indian-gst-sft)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+
+📄 **Detailed Criteria & Evidence Dossier:** [docs/SUBMISSION_REPORT.md](docs/SUBMISSION_REPORT.md) | 📝 **Portal Submission Copy:** [docs/DEVPOST_SUBMISSION.md](docs/DEVPOST_SUBMISSION.md)
 
 ---
 
 ## Executive Summary
 
-**Statute** is a sovereign tax intelligence system combining deterministic statutory compliance rules with fine-tuned neural extraction models. It audits Indian Goods and Services Tax (GST) B2B invoices against statutory codifications (CGST Act, IGST Act, UTGST Act, and GST Rules 2017).
+**Statute** is a sovereign tax intelligence system pairing **fine-tuned small and flagship language models** (Adaption AutoScientist, 4B to 70B) with a **deterministic statutory compliance engine** auditing Indian Goods and Services Tax (GST) B2B invoices under the CGST Act, IGST Act, and GST Rules 2017.
 
-### Key Performance Outcomes
+### Key Measured Outcomes
+- **+65.98 pp (4.2x) Gain on Unseen Templates (`hidden_test`):** On the first `n=97` held-out unseen invoices (provisional slice cached locally before thermal pause), fine-tuned `A4` (`gst-audit-a4:latest`) achieves **`86.60%` exact match (`M4`)** versus **`20.62%`** for regex rules (`A0`) on the identical 97 IDs (`A0` full hidden `n=600`: `17.50%`).
+- **91.67% Exact Match on Frozen Dev (`n=120`):** Up from `0.0%` hosted untuned `Gemma-4-26B-A4B`, `0.8%–1.7%` untuned local `gemma4:e2b`, `25.8%` prompt-engineered `A3v2`, and `78.3%` regex rules (`A0`), with **`95.83%` verdict accuracy** and **`0.0%` false negatives**.
+- **5-Model Cross-Architecture Fleet:** All 5 AutoScientist LoRA adapters (**Qwen3.5-4B, Qwen3.5-9B, Qwen3.6-35B MoE, Gemma-4-31B, Llama-3.3-70B**) are published live on Hugging Face.
+- **Zero-Leakage Guarantee:** `data/hidden/` never leaves local disk; `Generator A` and `Verifier B` operate independently with `1.0` verified arithmetic agreement and `236` passing unit tests.
 
-- **+74.17 Percentage Point Gain:** Fine-tuned extraction (`A4`) achieves **91.67% exact match** (110/120 held-out cases) versus 17.5% for untuned regex baselines (`A0`).
-- **Zero False Negatives:** **0.0% false negative rate** on statutory tax defects, ensuring high-risk non-compliance is never missed.
-- **Cross-Architecture Fleet:** 5 fine-tuned LoRA architectures spanning 4B to 70B parameters, trained across 8x H100 GPU clusters with Adaption AutoScientist.
-- **Multilingual Sovereign Dataset:** 170,000+ statutory B2B invoice pairs augmented and localized across 6 Indian vernacular languages (Hindi, Kannada, Telugu, Gujarati, Marathi, Tamil).
-- **Zero-Leakage Guarantee:** Verification sets remain held-out locally. Golden statutory test cases independently verify Section 7/8 Place of Supply, Section 9 Reverse Charges, and Section 12/14 Time of Supply.
+![Performance Delta Benchmark](docs/assets/benchmark_delta.png)
 
 ---
 
-## Published Model Fleet
+## Published Model & Dataset Ecosystem (Hugging Face)
 
-All fine-tuned LoRA adapters are published on Hugging Face:
+### 5 Fine-Tuned Model Adapters
+| Model Architecture | Parameter Scale | Training Rows | AutoScientist Recipe | Relative Win Rate vs Base | Hugging Face Repository |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Qwen3.5-4B** *(Flagship Local `A4`)* | 4B Dense | 3,939 | LoRA `r=48, alpha=96`, all-linear | **86.87%** | [priyansh2308/gst-audit-qwen3.5-4b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-4b-lora) |
+| **Qwen3.5-9B** | 9B Dense | 8,933 | LoRA `r=64, alpha=128`, all-linear | **55.52%** | [priyansh2308/gst-audit-qwen3.5-9b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-9b-lora) |
+| **Qwen3.6-35B-A3B** | 35B MoE (3B active) | 13,920 | LoRA `r=8, alpha=8`, `q/v_proj` | **42.08%** | [priyansh2308/gst-audit-qwen3.6-35b-moe-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.6-35b-moe-lora) |
+| **Gemma-4-31B-it** | 31B Dense | 55,348 | LoRA `r=32, alpha=64`, all-linear | **36.55%** | [priyansh2308/gst-audit-gemma-4-31b-lora](https://huggingface.co/priyansh2308/gst-audit-gemma-4-31b-lora) |
+| **Llama-3.3-70B** | 70B Dense | 53,794 | LoRA `r=32, alpha=64`, all-linear | **42.28%** | [priyansh2308/gst-audit-llama-3.3-70b-lora](https://huggingface.co/priyansh2308/gst-audit-llama-3.3-70b-lora) |
 
-| Model Architecture  | Parameter Scale     | Training Rows | Win Rate vs Base | Hugging Face Repository                                                                                           |
-| :------------------ | :------------------ | :------------ | :--------------- | :---------------------------------------------------------------------------------------------------------------- |
-| **Qwen3.6-35B-A3B** | 35B MoE (3B active) | 13,920 rows   | 42.08%           | [priyansh2308/gst-audit-qwen3.6-35b-moe-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.6-35b-moe-lora) |
-| **Qwen3.5-4B**      | 4B Dense            | 3,939 rows    | **86.87%**       | [priyansh2308/gst-audit-qwen3.5-4b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-4b-lora)           |
-| **Qwen3.5-9B**      | 9B Dense Deep LoRA  | 8,933 rows    | **55.52%**       | [priyansh2308/gst-audit-qwen3.5-9b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-9b-lora)           |
-| **Gemma-4-31B-it**  | 31B Dense           | 55,348 rows   | 36.55%           | [priyansh2308/gst-audit-gemma-4-31b-lora](https://huggingface.co/priyansh2308/gst-audit-gemma-4-31b-lora)         |
-| **Llama-3.3-70B**   | 70B Flagship        | 53,794 rows   | 42.28%           | [priyansh2308/gst-audit-llama-3.3-70b-lora](https://huggingface.co/priyansh2308/gst-audit-llama-3.3-70b-lora)     |
+![Cross-Architecture AutoScientist Scaling Laws](docs/assets/scaling_laws.png)
+
+### Sovereign Dataset Publication
+- **Public Zero-Leakage SFT Corpus:** [priyansh2308/statute-indian-gst-sft](https://huggingface.co/datasets/priyansh2308/statute-indian-gst-sft) (`3,939` canonical train pairs + `1,000` `train_dev` pairs, 100% Indian GST extraction with held-out state pairs excluded).
+
+![Adaption Cloud Training Corpus Progression](docs/assets/sovereign_pipeline.png)
 
 ---
 
 ## Statutory Engine Architecture
 
-The architecture enforces a strict two-phase pipeline:
+The system strictly isolates probabilistic extraction from deterministic legal judgment:
 
 ```
-Unstructured / Noisy Invoice
+Unstructured / Noisy Invoice (OCR / Text)
            │
            ▼
 ┌──────────────────────────────────────────────┐
-│ Neural Extraction Layer (extraction.v2)       │
+│ Neural Extraction Layer (extraction.v2 JSON) │
 │ Fine-Tuned PEFT LoRA Adapters (4B to 70B)    │
 └──────────────────────────────────────────────┘
-           │ Strict JSON Schema
+           │ Strict Typed Schema + Sanitizer
            ▼
 ┌──────────────────────────────────────────────┐
 │ Deterministic Statutory Engine (src/gst_audit)│
 │  ├─ Rule 46: Mandatory Invoice Particulars    │
 │  ├─ Section 9: Reverse Charge Mechanism (RCM)│
-│  ├─ Sections 7 & 8: Place of Supply (POS)    │
+│  ├─ Sections 7, 8 & 10: Place of Supply (POS)│
 │  ├─ Sections 12 & 14: Time of Supply (TOS)   │
-│  ├─ Section 16: Input Tax Credit Eligibility │
-│  └─ ISO 3166-2: State Code & GSTIN Checksums │
+│  └─ Mod-36 GSTIN Checksums & State Validation│
 └──────────────────────────────────────────────┘
            │
            ▼
-Audit Verdict & Statutory Citation (e.g., PASS, ISSUES_FOUND)
+Verdict (PASS_CHECKED_SUBSET / ISSUES_FOUND / NEEDS_REVIEW / OUT_OF_SCOPE)
 ```
 
 ### Supported Statutory Provisions
+1. **Rule 46 Particulars:** Mandatory particulars, invoice numbering, supplier/recipient GSTIN Mod-36 checksums, and declared state verification.
+2. **Place of Supply (IGST Act s.7/8/10(1)):** Deterministic determination of intra-state (`CGST + SGST`) versus inter-state (`IGST`) tax heads.
+3. **Time of Supply on Rate Change (CGST Act s.12/14):** Evaluates invoice date, supply completion, and payment date against statutory rate changes, including the **4-working-day bank-credit proviso**.
+4. **Reverse Charge Mechanism (CGST Act s.9(3)/9(4)):** Flags missing or inconsistent reverse-charge declarations.
+5. **Conservative Abstention:** Unsupported or ambiguous regimes return `NEEDS_REVIEW` or `OUT_OF_SCOPE` rather than hallucinating compliance.
 
-1. **Rule 46 Particulars:** Mandatory fields, consecutive serial numbers, supplier/recipient GSTIN validation with Mod-36 checksum checks.
-2. **Place of Supply (IGST Act Sections 7, 8, 10):** Deterministic classification of intra-state (CGST + SGST) versus inter-state (IGST) transactions.
-3. **Time of Supply on Rate Change (CGST Act Section 14):** Evaluates invoice date, delivery date, and payment receipt date against statutory rate changes, including the 4-working-day bank credit proviso.
-4. **Reverse Charge Mechanism (CGST Act Section 9(3)/9(4)):** Identifies specified goods and notified services subject to recipient reverse charge.
+---
+
+## Adaption Platform Utilization
+
+- **`client.autoscientist`:** 5 distributed Bayesian optimization sweeps across 8x H100 clusters (`4B`, `9B`, `35B MoE`, `31B`, `70B`).
+- **`client.datasets.adapt` / `augment` / `localize`:** Scaled from `3,939` verified seed rows to `55,348`-row corpora spanning **6 Indian vernacular languages** (`hi, ta, mr, kn, te, gu`) plus general-mix regularization.
+- **`client.datasets.invent`:** Synthesizing `10,000` statutory audit dispute rows (`b36708cc`, `legal.tax_law` & `corporate_business.business_law_compliance`).
+- **`client.datasets.custom_evals`:** Whole-number `0–10` rubric judge certification (`3.08/10` post-adaption vs `2.83/10` pre-adaption).
+- **`client.responses.create`:** Frontier tournament across `gemma-4-26b-a4b-it`, `qwen3.5-397b`, `nemotron-SEA-LION-v4.8-120b-a12b`, and `gemma-4-31b-it`.
 
 ---
 
@@ -80,62 +98,47 @@ Audit Verdict & Statutory Citation (e.g., PASS, ISSUES_FOUND)
 ```
 .
 ├── src/
-│   ├── gst_audit/     # Deterministic statutory rules engine & Pydantic schemas
+│   ├── gst_audit/     # Deterministic statutory rules engine, rate tables & schemas
 │   ├── gen/           # Independent synthetic invoice generator (zero engine leakage)
-│   ├── verify/        # Statutory verification harness for clean facts
-│   ├── evaluation/    # Accuracy, headroom benchmarks, and Ollama integration
-│   └── app/           # Local audit UI (FastAPI on 127.0.0.1)
-├── tests/             # 236 pytest unit and regression tests
-├── scripts/           # Dataset builders, benchmark scripts, and HF publish tooling
-├── rules/             # Source-cited statutory rate tables and legal references
-├── results/           # Benchmark outputs, tournament logs, and metrics
-└── docs/              # Statutory citations, reason codes, and schemas
+│   ├── verify/        # Statutory verifier on clean facts (1.0 agreement)
+│   ├── evaluation/    # Headroom benchmark harness, metrics (M1-M9) & Ollama client
+│   └── app/           # Offline FastAPI audit UI on 127.0.0.1:8765 (Rules + A4)
+├── tests/             # 236 pytest tests (golden legal matrices, SHA integrity, API)
+├── scripts/           # Dataset builders, chart generators, HF upload & eval scripts
+├── rules/             # Source-cited statutory rate tables & CBIC gazette PDFs
+├── results/           # Stage-0, Stage-1, hosted baselines & benchmark_matrix.json
+└── docs/              # SUBMISSION_REPORT.md, DEVPOST_SUBMISSION.md, RULE_SOURCES.md & charts
 ```
 
 ---
 
-## Quick Start & Verification
+## Quick Start & Reproducibility
 
 ### 1. Install Dependencies
-
 ```bash
 pip install -r requirements.txt
 ```
 
 ### 2. Execute Full Test Suite
-
 ```bash
 PYTHONPATH=src pytest
 ```
+_Verified output: `236 passed` in ~10.5s._
 
-_Expected: 236 passed in ~10 seconds._
+### 3. Rebuild Public Splits & Verify Agreement
+```bash
+PYTHONPATH=src python scripts/build_datasets.py
+PYTHONPATH=src python -m verify.verify data/dev
+```
 
-### 3. Launch Local Audit Web Interface
-
+### 4. Launch Local Offline Audit Web App
 ```bash
 bash scripts/run_app.sh
 ```
-
-Navigate to `http://127.0.0.1:8765` to audit sample invoices or paste unstructured tax invoice text.
-
-### 4. Run Baseline vs Fine-Tuned Evaluation
-
-```bash
-PYTHONPATH=src python -m evaluation.run_headroom --split data/dev --arm A0 --out /tmp/a0
-```
+Open `http://127.0.0.1:8765` to audit sample invoices using deterministic Rules (`A0`) or local fine-tuned Ollama **`gst-audit-a4:latest`** (`A4`).
 
 ---
 
-## Platform Utilization (Adaption SDK)
+## License & Disclaimer
 
-- **`client.autoscientist`:** 5 distributed Bayesian hyperparameter sweeps executed across 8x H100 GPU clusters.
-- **`client.datasets.augment`:** Domain augmentation producing high-defect statutory tax invoice variations.
-- **`client.datasets.localize`:** Multi-lingual vernacular localization across Kannada, Telugu, Gujarati, Hindi, Marathi, and Tamil.
-- **`client.datasets.invent`:** 10,000-row sovereign statutory dispute adjudication dataset generated directly via platform synthesis (1,000 credits allocated).
-- **`client.responses.create`:** Frontier Tournament evaluation benchmarking open-source models against 397B parameter models.
-
----
-
-## License & Statutory Disclaimer
-
-Distributed under the Apache 2.0 License. All tax invoices, entity names, and GSTIN identifiers generated within this repository are synthetic and fictional. This software produces statutory audit findings citing specific sections of Indian GST law for analytical verification and does not constitute a formal tax filing certificate.
+Licensed under Apache 2.0. All invoices, business names, and GSTIN identifiers are synthetic and fictional. Findings cite statutory provisions for analytical verification and do not constitute formal legal or tax advice.
