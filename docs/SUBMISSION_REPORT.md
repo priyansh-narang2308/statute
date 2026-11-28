@@ -88,8 +88,10 @@ Every major capability in the `adaption` Python SDK was exercised in production:
 - **`client.datasets.adapt` / `upload`:** Dataset quality scoring (9/10) and prompt deduplication (`b5d766bd`).
 - **`client.datasets.augment`:** Scaled corpus across `087d7f9a` (8,933 rows), `dfd9be69` (13,920 rows), and `db7f22b5` (53,794 rows).
 - **`client.datasets.localize`:** Pan-Indian localization across **6 vernacular scripts** (`9f3c28b3`: Hindi `hi`, Tamil `ta`, Marathi `mr` — 55,348 rows; `5698e750`: Kannada `kn`, Telugu `te`, Gujarati `gu` — 53,506 rows).
-- **`client.datasets.invent`:** Synthesizing a `10,000`-row sovereign statutory dispute dataset (`b36708cc`, domains `legal.tax_law` and `corporate_business.business_law_compliance`; `1,000` credits allocated).
-- **`client.datasets.custom_evals`:** Whole-number `0–10` rubric judge certification (`3.08/10` after adaption vs `2.83/10` before).
+- **`client.datasets.invent`:** Synthesizing `14,000` sovereign statutory and forensic dispute rows across two dedicated cloud jobs:
+  1. `10,000`-row statutory audit dispute dataset (`b36708cc`, domains `legal.tax_law` and `corporate_business.business_law_compliance`; `1,000.0` credits allocated).
+  2. `4,000`-row forensic tax fraud, circular trading, and Section 132 fake invoicing dataset (`d80ea0d9`, `400.0` credits allocated).
+- **`client.datasets.custom_evals`:** Whole-number `0–10` rubric judge certification across multiple model datasets (`3.08/10` post-adaption vs `2.83/10` pre-adaption on 55k corpus; active certification `884cf46b` on 35B MoE corpus).
 - **`client.autoscientist`:** 5 completed H100 optimization runs (`4B`, `9B`, `35B MoE`, `31B`, `70B`), exported and pushed to Hugging Face Hub.
 - **`client.responses.create`:** Hosted inference tournament (`gemma-4-26b-a4b-it`, `qwen3.5-397b`, `nemotron-SEA-LION-v4.8-120b-a12b`, `gemma-4-31b-it`).
 
