@@ -9,7 +9,7 @@
 [![HF Dataset](https://img.shields.io/badge/HuggingFace-SFT%20Dataset-orange.svg)](https://huggingface.co/datasets/priyansh2308/statute-indian-gst-sft)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-📄 **Detailed Criteria & Evidence Dossier:** [docs/SUBMISSION_REPORT.md](docs/SUBMISSION_REPORT.md) | 📝 **Portal Submission Copy:** [docs/DEVPOST_SUBMISSION.md](docs/DEVPOST_SUBMISSION.md)
+📄 **Detailed Criteria & Evidence Dossier:** [docs/SUBMISSION_REPORT.md](docs/SUBMISSION_REPORT.md) | 🔬 **Final Fleet Benchmark & Scaling Laws:** [research/phase3/03_FINAL_FLEET_BENCHMARK.md](research/phase3/03_FINAL_FLEET_BENCHMARK.md) | 📝 **Portal Submission Copy:** [docs/DEVPOST_SUBMISSION.md](docs/DEVPOST_SUBMISSION.md)
 
 ---
 

@@ -4,6 +4,7 @@
 **Repository:** [https://github.com/priyansh-narang2308/statute](https://github.com/priyansh-narang2308/statute)  
 **Hugging Face Profile:** [https://huggingface.co/priyansh2308](https://huggingface.co/priyansh2308)  
 **Sovereign Dataset:** [priyansh2308/statute-indian-gst-sft](https://huggingface.co/datasets/priyansh2308/statute-indian-gst-sft)  
+**Scaling Laws & Benchmark Dossier:** [research/phase3/03_FINAL_FLEET_BENCHMARK.md](../research/phase3/03_FINAL_FLEET_BENCHMARK.md)  
 **Date:** 28 November 2026
 
 ---
