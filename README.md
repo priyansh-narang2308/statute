@@ -15,6 +15,7 @@
 **Statute** is a sovereign tax intelligence system combining deterministic statutory compliance rules with fine-tuned neural extraction models. It audits Indian Goods and Services Tax (GST) B2B invoices against statutory codifications (CGST Act, IGST Act, UTGST Act, and GST Rules 2017).
 
 ### Key Performance Outcomes
+
 - **+74.17 Percentage Point Gain:** Fine-tuned extraction (`A4`) achieves **91.67% exact match** (110/120 held-out cases) versus 17.5% for untuned regex baselines (`A0`).
 - **Zero False Negatives:** **0.0% false negative rate** on statutory tax defects, ensuring high-risk non-compliance is never missed.
 - **Cross-Architecture Fleet:** 5 fine-tuned LoRA architectures spanning 4B to 70B parameters, trained across 8x H100 GPU clusters with Adaption AutoScientist.
@@ -27,13 +28,13 @@
 
 All fine-tuned LoRA adapters are published on Hugging Face:
 
-| Model Architecture | Parameter Scale | Training Rows | Win Rate vs Base | Hugging Face Repository |
-| :--- | :--- | :--- | :--- | :--- |
-| **Qwen3.6-35B-A3B** | 35B MoE (3B active) | 13,920 rows | 42.08% | [priyansh2308/gst-audit-qwen3.6-35b-moe-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.6-35b-moe-lora) |
-| **Qwen3.5-4B** | 4B Dense | 3,939 rows | **86.87%** | [priyansh2308/gst-audit-qwen3.5-4b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-4b-lora) |
-| **Qwen3.5-9B** | 9B Dense Deep LoRA | 8,933 rows | **55.52%** | [priyansh2308/gst-audit-qwen3.5-9b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-9b-lora) |
-| **Gemma-4-31B-it** | 31B Dense | 55,348 rows | 36.55% | [priyansh2308/gst-audit-gemma-4-31b-lora](https://huggingface.co/priyansh2308/gst-audit-gemma-4-31b-lora) |
-| **Llama-3.3-70B** | 70B Flagship | 53,794 rows | 42.28% | [priyansh2308/gst-audit-llama-3.3-70b-lora](https://huggingface.co/priyansh2308/gst-audit-llama-3.3-70b-lora) |
+| Model Architecture  | Parameter Scale     | Training Rows | Win Rate vs Base | Hugging Face Repository                                                                                           |
+| :------------------ | :------------------ | :------------ | :--------------- | :---------------------------------------------------------------------------------------------------------------- |
+| **Qwen3.6-35B-A3B** | 35B MoE (3B active) | 13,920 rows   | 42.08%           | [priyansh2308/gst-audit-qwen3.6-35b-moe-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.6-35b-moe-lora) |
+| **Qwen3.5-4B**      | 4B Dense            | 3,939 rows    | **86.87%**       | [priyansh2308/gst-audit-qwen3.5-4b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-4b-lora)           |
+| **Qwen3.5-9B**      | 9B Dense Deep LoRA  | 8,933 rows    | **55.52%**       | [priyansh2308/gst-audit-qwen3.5-9b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-9b-lora)           |
+| **Gemma-4-31B-it**  | 31B Dense           | 55,348 rows   | 36.55%           | [priyansh2308/gst-audit-gemma-4-31b-lora](https://huggingface.co/priyansh2308/gst-audit-gemma-4-31b-lora)         |
+| **Llama-3.3-70B**   | 70B Flagship        | 53,794 rows   | 42.28%           | [priyansh2308/gst-audit-llama-3.3-70b-lora](https://huggingface.co/priyansh2308/gst-audit-llama-3.3-70b-lora)     |
 
 ---
 
@@ -66,6 +67,7 @@ Audit Verdict & Statutory Citation (e.g., PASS, ISSUES_FOUND)
 ```
 
 ### Supported Statutory Provisions
+
 1. **Rule 46 Particulars:** Mandatory fields, consecutive serial numbers, supplier/recipient GSTIN validation with Mod-36 checksum checks.
 2. **Place of Supply (IGST Act Sections 7, 8, 10):** Deterministic classification of intra-state (CGST + SGST) versus inter-state (IGST) transactions.
 3. **Time of Supply on Rate Change (CGST Act Section 14):** Evaluates invoice date, delivery date, and payment receipt date against statutory rate changes, including the 4-working-day bank credit proviso.
@@ -95,23 +97,29 @@ Audit Verdict & Statutory Citation (e.g., PASS, ISSUES_FOUND)
 ## Quick Start & Verification
 
 ### 1. Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ### 2. Execute Full Test Suite
+
 ```bash
 PYTHONPATH=src pytest
 ```
-*Expected: 236 passed in ~10 seconds.*
+
+_Expected: 236 passed in ~10 seconds._
 
 ### 3. Launch Local Audit Web Interface
+
 ```bash
 bash scripts/run_app.sh
 ```
+
 Navigate to `http://127.0.0.1:8765` to audit sample invoices or paste unstructured tax invoice text.
 
 ### 4. Run Baseline vs Fine-Tuned Evaluation
+
 ```bash
 PYTHONPATH=src python -m evaluation.run_headroom --split data/dev --arm A0 --out /tmp/a0
 ```
