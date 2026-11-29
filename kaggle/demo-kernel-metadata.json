@@ -1,0 +1,14 @@
+{
+  "id": "priyanshnarang/statute-gst-audit-interactive-demo",
+  "title": "Statute: Indian GST Audit & Compliance Demo",
+  "code_file": "statute_interactive_audit_demo.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

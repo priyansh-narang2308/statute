@@ -128,9 +128,16 @@ The production web application ([src/app/](file:///Users/priyanshnarang/Develope
    - **Statutory Interest (CGST Section 50(1)):** Mandated 18% per annum pro-rata interest from invoice date to audit settlement date.
    - **General Penalty Exposure (CGST Section 122(1) / Section 125):** Automated penalty calculation gated by statutory minimum caps (₹10,000 / ₹25,000).
 
+### Frontier 4: Kaggle & Colab 1-Click Interactive Reproducibility Demo
+For evaluation without local dependencies or GPU setup, we authored and validated a self-contained, 1-click interactive demo notebook ([notebooks/statute_interactive_audit_demo.ipynb](file:///Users/priyanshnarang/Developer/adaption-hack/notebooks/statute_interactive_audit_demo.ipynb) and [kaggle/statute_interactive_audit_demo.ipynb](file:///Users/priyanshnarang/Developer/adaption-hack/kaggle/statute_interactive_audit_demo.ipynb)):
+1. **Interactive Statutory Audit Arena:** Pre-loaded with 5 diverse commercial and forensic scenarios (Clean Compliant, Section 14 Rate Mismatch, Wrong Tax Head Interstate vs Intrastate, Corrupted Mod-36 GSTIN Checksum, and Rule 46 Missing Particulars).
+2. **Dual-Reader Mode:** Instant 1-millisecond CPU execution via Arm A0 rules, or live 4-bit neural LoRA inference using the published Hugging Face checkpoint ([priyansh2308/gst-audit-qwen3.5-4b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-4b-lora)).
+3. **Interactive Invoice Sandbox:** Allows judges to paste custom invoice text and audit legal compliance and financial penalty exposure with a single click.
+
 ---
 
 ## Verification & Reproducibility
 
-- **Unit & Integration Tests:** `PYTHONPATH=src pytest` -> **245 passed, 0 failed** (`tests/` covers golden legal matrices, rate table SHA integrity, generator/verifier independence, SFT leakage guards, in-the-wild benchmark schemas, and FastAPI endpoints).
+- **Unit & Integration Tests:** `PYTHONPATH=src pytest` -> **247 passed, 0 failed** (`tests/` covers golden legal matrices, rate table SHA integrity, generator/verifier independence, SFT leakage guards, in-the-wild benchmark schemas, demo notebook syntax, and FastAPI endpoints).
 - **Local Web App:** `bash scripts/run_app.sh` serves an offline FastAPI interface on `127.0.0.1:8765` wired to both Regex (`A0`) and local quantized **`gst-audit-a4:latest`** (`A4`).
+- **Interactive Cloud Demo:** [notebooks/statute_interactive_audit_demo.ipynb](file:///Users/priyanshnarang/Developer/adaption-hack/notebooks/statute_interactive_audit_demo.ipynb) runs out-of-the-box on Kaggle / Google Colab with zero configuration.

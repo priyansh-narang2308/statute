@@ -3,7 +3,7 @@
 > **Sovereign Adaptive Intelligence for Statutory Indian GST Audit, Legal Compliance Verification, and Multi-Architecture Invoice Extraction.**
 > Built for the **Adaption Adaptive Intelligence Challenge** (Adaption x HackCulture 2026).
 
-[![Tests](https://img.shields.io/badge/tests-245%20passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/tests-247%20passed-brightgreen.svg)]()
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)]()
 [![HF Models](https://img.shields.io/badge/HuggingFace-5%20Models%20Live-yellow.svg)](https://huggingface.co/priyansh2308)
 [![HF Dataset](https://img.shields.io/badge/HuggingFace-SFT%20Dataset-orange.svg)](https://huggingface.co/datasets/priyansh2308/statute-indian-gst-sft)
@@ -24,7 +24,7 @@
 - **+65.98 pp (4.2x) Gain on Unseen Templates (`hidden_test`):** On the first `n=97` held-out unseen invoices (provisional slice cached locally before thermal pause), fine-tuned `A4` (`gst-audit-a4:latest`) achieves **`86.60%` exact match (`M4`)** versus **`20.62%`** for regex rules (`A0`) on the identical 97 IDs (`A0` full hidden `n=600`: `17.50%`).
 - **91.67% Exact Match on Frozen Dev (`n=120`):** Up from `0.0%` hosted untuned `Gemma-4-26B-A4B`, `0.8%–1.7%` untuned local `gemma4:e2b`, `25.8%` prompt-engineered `A3v2`, and `78.3%` regex rules (`A0`), with **`95.83%` verdict accuracy** and **`0.0%` false negatives**.
 - **5-Model Cross-Architecture Fleet:** All 5 AutoScientist LoRA adapters (**Qwen3.5-4B, Qwen3.5-9B, Qwen3.6-35B MoE, Gemma-4-31B, Llama-3.3-70B**) are published live on Hugging Face.
-- **Zero-Leakage Guarantee:** `data/hidden/` never leaves local disk; `Generator A` and `Verifier B` operate independently with `1.0` verified arithmetic agreement and `245` passing unit tests.
+- **Zero-Leakage Guarantee:** `data/hidden/` never leaves local disk; `Generator A` and `Verifier B` operate independently with `1.0` verified arithmetic agreement and `247` passing unit tests.
 
 ![Performance Delta Benchmark](docs/assets/benchmark_delta.png)
 
@@ -109,7 +109,9 @@ Verdict (PASS_CHECKED_SUBSET / ISSUES_FOUND / NEEDS_REVIEW / OUT_OF_SCOPE)
 │   ├── verify/        # Statutory verifier on clean facts (1.0 agreement)
 │   ├── evaluation/    # Headroom benchmark harness, metrics (M1-M9) & Ollama client
 │   └── app/           # Offline FastAPI audit UI on 127.0.0.1:8765 (Rules + A4)
-├── tests/             # 245 pytest tests (golden legal matrices, SHA integrity, dev_wild, API)
+├── tests/             # 247 pytest tests (golden legal matrices, SHA integrity, dev_wild, API)
+├── notebooks/         # 1-click interactive reproducibility & demo notebook for judges
+├── kaggle/            # Kaggle kernels (quantization pipeline + interactive audit demo)
 ├── scripts/           # Dataset builders, chart generators, HF upload & eval scripts
 ├── rules/             # Source-cited statutory rate tables & CBIC gazette PDFs
 ├── results/           # Stage-0, Stage-1, hosted baselines & benchmark_matrix.json
@@ -132,7 +134,7 @@ pip install -r requirements.txt
 PYTHONPATH=src pytest
 ```
 
-_Verified output: `245 passed` in ~10.8s._
+_Verified output: `247 passed` in ~7.7s._
 
 ### 3. Rebuild Public Splits & Verify Agreement
 
