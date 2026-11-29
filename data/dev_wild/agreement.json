@@ -1,0 +1,331 @@
+{
+  "split": "dev_wild",
+  "count": 35,
+  "agreement_rate": 1.0,
+  "sectors": [
+    "Industrial Fasteners & Hardware",
+    "Fluid Control & Industrial Valves",
+    "Safe Abstention & Enterprise Cases",
+    "Electrical Equipment & Cables",
+    "Construction Materials & Cement",
+    "Paints & Polymer Piping",
+    "Logistics & Fleet Consumables"
+  ],
+  "items": [
+    {
+      "id": "inv_wild_001",
+      "sector": "Logistics & Fleet Consumables",
+      "erp": "TallyPrime Freight Slip",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_002",
+      "sector": "Logistics & Fleet Consumables",
+      "erp": "Zoho Books Inter-State Consignment",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_003",
+      "sector": "Logistics & Fleet Consumables",
+      "erp": "Busy Accounting Defective",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    },
+    {
+      "id": "inv_wild_004",
+      "sector": "Logistics & Fleet Consumables",
+      "erp": "SAP Business One Interstate Error",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    },
+    {
+      "id": "inv_wild_005",
+      "sector": "Logistics & Fleet Consumables",
+      "erp": "Marg ERP Rate Defect",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    },
+    {
+      "id": "inv_wild_006",
+      "sector": "Construction Materials & Cement",
+      "erp": "TallyPrime Cement Dealership",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_007",
+      "sector": "Construction Materials & Cement",
+      "erp": "SAP Cement Interstate Supply",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_008",
+      "sector": "Construction Materials & Cement",
+      "erp": "Busy Bad GSTIN Checksum",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    },
+    {
+      "id": "inv_wild_009",
+      "sector": "Construction Materials & Cement",
+      "erp": "Marg ERP Under-Billed Rate Defect",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    },
+    {
+      "id": "inv_wild_010",
+      "sector": "Construction Materials & Cement",
+      "erp": "Tally Line Arithmetic Defect",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    },
+    {
+      "id": "inv_wild_011",
+      "sector": "Electrical Equipment & Cables",
+      "erp": "Zoho Books Electricals",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_012",
+      "sector": "Electrical Equipment & Cables",
+      "erp": "SAP Cable Systems Interstate",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_013",
+      "sector": "Electrical Equipment & Cables",
+      "erp": "Tally Electrical Interstate Clean",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_014",
+      "sector": "Electrical Equipment & Cables",
+      "erp": "Busy Accounting Wrong Tax Head",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    },
+    {
+      "id": "inv_wild_015",
+      "sector": "Electrical Equipment & Cables",
+      "erp": "Marg Missing Invoice Date Defect",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    },
+    {
+      "id": "inv_wild_016",
+      "sector": "Industrial Fasteners & Hardware",
+      "erp": "Tally Fasteners B2B",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_017",
+      "sector": "Industrial Fasteners & Hardware",
+      "erp": "SAP Fasteners Interstate",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_018",
+      "sector": "Industrial Fasteners & Hardware",
+      "erp": "Zoho Books Stainless Fasteners",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_019",
+      "sector": "Industrial Fasteners & Hardware",
+      "erp": "Busy Fasteners Rate Defect",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    },
+    {
+      "id": "inv_wild_020",
+      "sector": "Industrial Fasteners & Hardware",
+      "erp": "Tally Unequal CGST SGST Defect",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 2
+    },
+    {
+      "id": "inv_wild_021",
+      "sector": "Paints & Polymer Piping",
+      "erp": "Marg ERP Industrial Paints",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_022",
+      "sector": "Paints & Polymer Piping",
+      "erp": "Tally PVC Pipes Interstate",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_023",
+      "sector": "Paints & Polymer Piping",
+      "erp": "Zoho Books Astral Piping",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_024",
+      "sector": "Paints & Polymer Piping",
+      "erp": "Busy Malformed 14-Char GSTIN",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    },
+    {
+      "id": "inv_wild_025",
+      "sector": "Paints & Polymer Piping",
+      "erp": "Marg Paints Undercharged Rate Defect",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    },
+    {
+      "id": "inv_wild_026",
+      "sector": "Fluid Control & Industrial Valves",
+      "erp": "SAP Valves Engineering",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_027",
+      "sector": "Fluid Control & Industrial Valves",
+      "erp": "TallyPrime Ball Valves Interstate",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_028",
+      "sector": "Fluid Control & Industrial Valves",
+      "erp": "Zoho Flow Control Systems",
+      "intended": "PASS_CHECKED_SUBSET",
+      "actual": "PASS_CHECKED_SUBSET",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_029",
+      "sector": "Fluid Control & Industrial Valves",
+      "erp": "Busy Total Arithmetic Defect",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    },
+    {
+      "id": "inv_wild_030",
+      "sector": "Fluid Control & Industrial Valves",
+      "erp": "SAP Valves Wrong Tax Head",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    },
+    {
+      "id": "inv_wild_031",
+      "sector": "Safe Abstention & Enterprise Cases",
+      "erp": "Zoho Enterprise IT Hardware",
+      "intended": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_032",
+      "sector": "Safe Abstention & Enterprise Cases",
+      "erp": "Tally Pharma Formulations",
+      "intended": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_033",
+      "sector": "Safe Abstention & Enterprise Cases",
+      "erp": "SAP Workstation Infrastructure",
+      "intended": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "match": true,
+      "findings_count": 0
+    },
+    {
+      "id": "inv_wild_034",
+      "sector": "Industrial Fasteners & Hardware",
+      "erp": "Marg Missing Invoice Number Defect",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    },
+    {
+      "id": "inv_wild_035",
+      "sector": "Industrial Fasteners & Hardware",
+      "erp": "Busy Accounting Missing Date Defect",
+      "intended": "ISSUES_FOUND",
+      "actual": "ISSUES_FOUND",
+      "match": true,
+      "findings_count": 1
+    }
+  ]
+}

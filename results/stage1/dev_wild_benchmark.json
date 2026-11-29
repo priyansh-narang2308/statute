@@ -1,0 +1,29 @@
+{
+  "benchmark": "dev_wild",
+  "sample_size": 35,
+  "A0_rules": {
+    "M1_field_accuracy": 0.4364,
+    "M2_required_field_f1": 0.616,
+    "M4_invoice_exact": 0.0,
+    "verdict_accuracy": 0.4571,
+    "M5_false_positive_rate": 1.0,
+    "M6_false_negative_rate": 0.0,
+    "M7_schema_validity": 1.0,
+    "avg_wall_s": 0.001
+  },
+  "A4_fine_tuned": {
+    "M1_field_accuracy": 0.9097,
+    "M2_required_field_f1": 1.0,
+    "M4_invoice_exact": 0.3143,
+    "verdict_accuracy": 0.4857,
+    "M5_false_positive_rate": 0.875,
+    "M6_false_negative_rate": 0.0,
+    "M7_schema_validity": 1.0,
+    "avg_wall_s": 20.838
+  },
+  "deltas_pp": {
+    "M1_field_accuracy_pp": 47.33,
+    "M4_invoice_exact_pp": 31.43,
+    "verdict_accuracy_pp": 2.86
+  }
+}

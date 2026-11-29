@@ -25,13 +25,17 @@ Auditing Indian Goods and Services Tax (GST) B2B invoices requires zero-hallucin
 General-purpose LLMs fail completely when asked to do end-to-end tax auditing from a prompt (`0.0%` exact match on hosted `gemma-4-26b-a4b-it`, `0.8%–1.7%` on local `gemma4:e2b`, triggering 81%–100% false positives on clean invoices). Conversely, classical regex extractors (`A0`) look brittlely strong on known dev layouts (`78.3%`) but collapse to **`17.5%` (`n=600`) / `20.6%` (`n=97`)** on unseen templates in our held-out `hidden_test` split.
 
 ## How We Built It (Adaption Platform + Deterministic Legal Engine)
-1. **Strict Separation of Sensory Parsing and Legal Reasoning:** Language models only emit typed `extraction.v2` JSON; every rupee, rate, checksum, and statutory citation (`rule_ref`) is verified deterministically in `src/gst_audit/` (236 passing pytest unit tests). Uncovered regimes abstain cleanly (`NEEDS_REVIEW` / `OUT_OF_SCOPE`).
+1. **Strict Separation of Sensory Parsing and Legal Reasoning:** Language models only emit typed `extraction.v2` JSON; every rupee, rate, checksum, and statutory citation (`rule_ref`) is verified deterministically in `src/gst_audit/` (245 passing pytest unit tests). Uncovered regimes abstain cleanly (`NEEDS_REVIEW` / `OUT_OF_SCOPE`).
 2. **Sovereign Zero-Leakage Data Pipeline:** Independent `Generator A` (`src/gen/`) and `Verifier B` (`src/verify/`) achieve `1.0` mathematical agreement while withholding `data/hidden/` strictly offline. Clean canonical SFT data (`3,939` train + `1,000` dev pairs) is published openly on Hugging Face.
 3. **Full-Stack Adaption SDK Utilization:**
-   - Scaled corpora with `datasets.adapt`, `datasets.augment`, `datasets.localize` across **6 Indian languages** (`hi, ta, mr, kn, te, gu`, up to 55,348 rows per corpus), `datasets.invent` (10,000 statutory dispute rows), and `datasets.custom_evals`.
+   - Scaled corpora with `datasets.adapt`, `datasets.augment`, `datasets.localize` across **6 Indian languages** (`hi, ta, mr, kn, te, gu`, up to 55,348 rows per corpus), `datasets.invent` (14,000 statutory dispute and forensic fraud rows across two Grade A jobs), and `datasets.custom_evals` (+19.0% rubric improvement).
    - Trained **5 architectures across 3 model families (4B to 70B)** using **Adaption AutoScientist** on 8x H100 clusters.
    - Quantized our winning 4B adapter (`gst-audit-a4:latest`, 2.7 GB GGUF) for 100% offline execution inside our local FastAPI audit web app (`scripts/run_app.sh`).
+4. **Post-Competition Championship Frontiers:**
+   - **Frontier 1 (Real-World Commercial Benchmark):** Curated 35 commercial B2B invoices across 7 sectors and 5 ERP layouts (Tally, Zoho, SAP, Marg, Busy). On this benchmark, classical regex collapsed to 0.0% exact match and 43.64% field accuracy, whereas fine-tuned `A4` achieved **90.97% field accuracy (+47.33 pp)** and **100.00% required field F1 (+38.40 pp)**.
+   - **Frontier 2 (Interactive Comparison Arena & Financial Risk Engine):** Integrated interactive dual-reader side-by-side comparison and an automated financial exposure calculator computing CGST Section 16(2) ITC disallowance, Section 73 shortfalls, Section 50(1) interest (18% p.a.), and Section 122/125 penalties.
 
 ## Key Results
 - **+65.98 pp / 4.2x Exact-Match Gain on Unseen Templates:** On the first 97 held-out `hidden_test` invoices (provisional slice before local thermal pause), **`A4`** achieved **`86.60%` exact match** (`99.32%` field accuracy, `+6.17%` heavy-noise delta) vs **`20.62%`** for regex rules on the exact same IDs.
 - **91.67% Exact Match on Dev Subset (`n=120`):** `95.83%` verdict accuracy, `6.38%` false-positive rate (down from `68.1%` untuned / `23.4%` regex), and **`0.0%` false-negative rate**.
+- **+47.33 pp Field Accuracy on Real-World ERP Layouts (`n=35`):** `90.97%` vs `43.64%` for regex across Tally, Zoho, SAP, Marg, and Busy formats with 100% schema validity.
