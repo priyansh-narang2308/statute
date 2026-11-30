@@ -22,6 +22,7 @@ from gst_audit.engine import Config, Engine
 from gst_audit.models import Extraction
 from gst_audit.schema import validate_extraction
 
+from .drc01a import generate_drc01a_notice
 from .explain import explain
 from .penalties import calculate_financial_exposure
 
@@ -99,8 +100,9 @@ def audit_text(text: str, reader: str = "rules") -> dict:
         audit = json.loads(ENGINE.audit(Extraction.model_validate(ext)).model_dump_json())
     t_audit = time.perf_counter() - t1
     penalties = calculate_financial_exposure(audit, ext or {})
+    drc01a = generate_drc01a_notice(audit, ext or {}, penalties) if audit.get("verdict") == "ISSUES_FOUND" else None
     return {"reader": reader, "extraction": ext, "audit": audit, "explained": explain(audit, ext or {}),
-            "penalties": penalties,
+            "penalties": penalties, "drc01a": drc01a,
             "timing_ms": {"read": round(t_read * 1000, 1), "audit": round(t_audit * 1000, 1)}, "reader_meta": meta}
 
 

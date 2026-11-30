@@ -127,6 +127,9 @@ The production web application ([src/app/](file:///Users/priyanshnarang/Develope
    - **Shortfall Tax Demand (CGST Section 73):** Underpaid tax recovery for under-rate or missing tax invoices.
    - **Statutory Interest (CGST Section 50(1)):** Mandated 18% per annum pro-rata interest from invoice date to audit settlement date.
    - **General Penalty Exposure (CGST Section 122(1) / Section 125):** Automated penalty calculation gated by statutory minimum caps (₹10,000 / ₹25,000).
+3. **Official Form GST DRC-01A Pre-Notice Exporter ([src/app/drc01a.py](file:///Users/priyanshnarang/Developer/adaption-hack/src/app/drc01a.py)):**
+   - Implements official statutory intimation under Rule 142(1A) of the CGST Rules, 2017.
+   - Generates formal, printable pre-notice documentation detailing tax ascertainment across CGST/SGST/IGST heads, Section 16(2) grounds, Section 73 shortfalls, and Section 50(1) interest.
 
 ### Frontier 4: Kaggle & Colab 1-Click Interactive Reproducibility Demo
 For evaluation without local dependencies or GPU setup, we authored and validated a self-contained, 1-click interactive demo notebook ([notebooks/statute_interactive_audit_demo.ipynb](file:///Users/priyanshnarang/Developer/adaption-hack/notebooks/statute_interactive_audit_demo.ipynb) and [kaggle/statute_interactive_audit_demo.ipynb](file:///Users/priyanshnarang/Developer/adaption-hack/kaggle/statute_interactive_audit_demo.ipynb)):
@@ -134,10 +137,18 @@ For evaluation without local dependencies or GPU setup, we authored and validate
 2. **Dual-Reader Mode:** Instant 1-millisecond CPU execution via Arm A0 rules, or live 4-bit neural LoRA inference using the published Hugging Face checkpoint ([priyansh2308/gst-audit-qwen3.5-4b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-4b-lora)).
 3. **Interactive Invoice Sandbox:** Allows judges to paste custom invoice text and audit legal compliance and financial penalty exposure with a single click.
 
+### Frontier 5: Video Demonstration & December 19 Finalist Pitch Deck
+1. **3-Minute Video Demonstration Script ([docs/DEMO_VIDEO_SCRIPT.md](file:///Users/priyanshnarang/Developer/adaption-hack/docs/DEMO_VIDEO_SCRIPT.md)):**
+   - Precise second-by-second cue sheet (0:00 to 3:00) with visual directions and exact voiceover narrative.
+   - Covers the macroeconomic problem, the two-stage sovereign architecture, the Adaption platform training pipeline, the live comparison UI, and the 1-click Kaggle demo.
+2. **10-Slide Finalist Presentation Deck ([docs/PRESENTATION_DECK.md](file:///Users/priyanshnarang/Developer/adaption-hack/docs/PRESENTATION_DECK.md)):**
+   - Slide-by-slide structure with speaker scripts for the live 19 December finalist presentation.
+   - Comprehensive Anticipated Judge Q&A section with data-backed answers addressing cloud vs local inference, synthetic-to-real generalization, gazette rate updates, and statutory penalty mechanics.
+
 ---
 
 ## Verification & Reproducibility
 
-- **Unit & Integration Tests:** `PYTHONPATH=src pytest` -> **247 passed, 0 failed** (`tests/` covers golden legal matrices, rate table SHA integrity, generator/verifier independence, SFT leakage guards, in-the-wild benchmark schemas, demo notebook syntax, and FastAPI endpoints).
+- **Unit & Integration Tests:** `PYTHONPATH=src pytest` -> **250 passed, 0 failed** (`tests/` covers golden legal matrices, rate table SHA integrity, generator/verifier independence, SFT leakage guards, in-the-wild benchmark schemas, demo notebook syntax, DRC-01A notice generation, and FastAPI endpoints).
 - **Local Web App:** `bash scripts/run_app.sh` serves an offline FastAPI interface on `127.0.0.1:8765` wired to both Regex (`A0`) and local quantized **`gst-audit-a4:latest`** (`A4`).
 - **Interactive Cloud Demo:** [notebooks/statute_interactive_audit_demo.ipynb](file:///Users/priyanshnarang/Developer/adaption-hack/notebooks/statute_interactive_audit_demo.ipynb) runs out-of-the-box on Kaggle / Google Colab with zero configuration.

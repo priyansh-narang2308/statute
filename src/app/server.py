@@ -75,3 +75,18 @@ def compare(req: CompareRequest):
         raise HTTPException(400, str(e))
     except Exception as e:
         raise HTTPException(502, f"Comparison failed: {e.__class__.__name__}: {e}")
+
+
+@app.post("/api/notice/drc01a")
+def notice_drc01a(req: AuditRequest):
+    try:
+        res = service.audit_text(req.text, req.reader)
+        audit = res.get("audit") or {}
+        ext = res.get("extraction") or {}
+        pen = res.get("penalties") or {}
+        from .drc01a import generate_drc01a_notice
+        return generate_drc01a_notice(audit, ext, pen)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except Exception as e:
+        raise HTTPException(502, f"Notice generation failed: {e.__class__.__name__}: {e}")

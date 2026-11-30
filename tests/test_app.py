@@ -165,3 +165,37 @@ def test_compare_endpoint_uninstalled_reader(monkeypatch):
     r = client.post("/api/compare", json={"text": text, "reader_a": "rules", "reader_b": "gst-audit-a4:latest"})
     assert r.status_code == 400
     assert "not installed" in r.json()["detail"]
+
+
+def test_drc01a_notice_on_wrong_rate_sample():
+    text = client.get("/api/samples/wrong-rate").json()["text"]
+    res = _audit(text).json()
+    assert res["audit"]["verdict"] == "ISSUES_FOUND"
+    drc = res["drc01a"]
+    assert drc is not None
+    assert drc["form"] == "FORM GST DRC-01A"
+    assert drc["rule_reference"] == "See Rule 142(1A)"
+    assert "DRC-01A/STATUTE/" in drc["reference_number"]
+    assert len(drc["tax_ascertained_table"]) >= 1
+    assert drc["total_demand_inr"] > 0
+    assert any("Section 73" in g["head"] for g in drc["grounds_of_summary"])
+
+
+def test_drc01a_notice_on_bad_gstin_sample():
+    text = client.get("/api/samples/bad-gstin").json()["text"]
+    res = _audit(text).json()
+    drc = res["drc01a"]
+    assert drc is not None
+    assert any("Section 16(2)" in g["head"] for g in drc["grounds_of_summary"])
+
+
+def test_drc01a_api_endpoint():
+    text = client.get("/api/samples/wrong-rate").json()["text"]
+    r = client.post("/api/notice/drc01a", json={"text": text, "reader": "rules"})
+    assert r.status_code == 200
+    drc = r.json()
+    assert drc["form"] == "FORM GST DRC-01A"
+    assert drc["part"] == "PART A"
+    assert "DRC-01A/STATUTE/" in drc["reference_number"]
+    assert drc["total_demand_inr"] > 0
+
