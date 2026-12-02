@@ -17,7 +17,7 @@ Untuned frontier and local models fail badly on deterministic invoice auditing: 
 
 By training `Qwen/Qwen3.5-4B` with Adaption AutoScientist on `3,939` leak-free statutory SFT pairs, our **`A4` (`gst-audit-a4:latest`)** model achieves:
 - **`91.67%` exact match (`M4`)** on the frozen dev subset (`n=120`), with **`95.83%`** verdict accuracy, **`6.38%`** false positive rate, and **`0.0%`** false negative rate.
-- **`86.60%` exact match (`M4`)** on the **first 97 unseen `hidden_test` invoices** evaluated prior to thermal pause, versus **`20.62%`** for `A0` regex on the exact same 97 IDs (**+65.98 percentage points / 4.2x exact-match accuracy on unseen invoice layouts**).
+- **Provisional:** `86.60%` exact match (`M4`) on the first 97 of 600 unseen `hidden_test` invoices (not a random sample), versus `20.62%` for `A0` regex on the same 97 IDs. The full 600-invoice run with 95% CIs is pending and supersedes this.
 
 ---
 
@@ -43,7 +43,7 @@ All metrics below are reproduced from `results/stage1/benchmark_matrix.json` and
 ### Why Untuned Models & Regex Both Fail Where A4 Succeeds
 1. **End-to-end LLMs fail statutory arithmetic and abstention boundaries:** When asked to memorize Rule 46, s.14 bank-credit provisos, and rate tables simultaneously in context (`A1`/`A2`/`Hosted 26B`), models trigger 81%–100% false positives on valid invoices.
 2. **Regex collapses under layout shift:** `A0` drops from `78.33%` (`dev120`) to `20.62%` (`hidden97`) / `17.50%` (`hidden600`) because reserved unseen templates break positional pattern heuristics.
-3. **SFT Extraction + Deterministic Code generalizes across unseen layouts:** `A4` holds `86.60%` exact match and `99.32%` field accuracy on unseen `hidden_test` layouts while maintaining positive heavy-noise resilience (`M9 = +6.17%`).
+3. **Early sign of generalization (provisional, n=97):** `A4` holds `86.60%` exact match and `99.32%` field accuracy on unseen `hidden_test` layouts while maintaining positive heavy-noise resilience (`M9 = +6.17%`).
 
 ---
 
@@ -62,7 +62,7 @@ Five architectures across three distinct model families (**Qwen3.5/3.6 MoE, Gemm
 ### Empirical Scaling Observation
 Adaption's internal win rate compares the adapted checkpoint against its own untuned base checkpoint. On strict canonical JSON schema mapping, smaller dense models (`4B` and `9B`) exhibit dramatic relative uplift (`86.87%` / `55.52%`) when given high-rank `all-linear` LoRA adapters across 5 epochs, making quantized `4B` (`gst-audit-a4:latest`, 2.7 GB GGUF) ideal for local, sovereign on-device invoice compliance where sensitive tax data never leaves a company laptop. Larger `31B` and `70B` runs absorbed 53k–55k domain-augmented and vernacular-localized corpora (`hi, ta, mr`).
 
-We additionally benchmarked three frontier hosted checkpoints (`qwen3.5-397b`, `nemotron-SEA-LION-v4.8-120b-a12b`, and `gemma-4-31b-it`) on statutory legal cases (`results/stage1/frontier_tournament_scores.json`).
+As an exploratory, anecdotal check we prompted three frontier hosted checkpoints (`qwen3.5-397b`, `nemotron-SEA-LION-v4.8-120b-a12b`, and `gemma-4-31b-it`) on 9 handwritten statutory cases (`results/stage1/frontier_tournament_scores.json`); this is not a benchmark.
 
 ---
 
@@ -77,7 +77,7 @@ We additionally benchmarked three frontier hosted checkpoints (`qwen3.5-397b`, `
    - Enforces **Rule 46** particulars, **Mod-36 GSTIN checksums**, **IGST Act s.7/8/10(1)** place of supply, **CGST Act s.12/14** rate-change time of supply including the **4-working-day bank-credit proviso**, and **CGST Act s.9** reverse charge flags.
 3. **Leakage Prevention & Corpus Transparency:**
    - All held-out state pairs (`27-29`, `08-24`, `32-33`) are stripped from SFT training files (`scripts/export_sft.py`: 4,000 train rows -> `3,939` clean SFT pairs published at [priyansh2308/statute-indian-gst-sft](https://huggingface.co/datasets/priyansh2308/statute-indian-gst-sft)).
-   - `data/hidden/hidden_test` (600 invoices, ~60% reserved unseen layouts) never leaves local disk and is enforced by `.gitignore`.
+   - `data/hidden/hidden_test` (600 invoices, ~60% reserved unseen layouts) is never uploaded or used for training (`.gitignore` plus a guard test). Per-item baseline outputs were committed by mistake on 27 Nov and removed on 2 Dec 2026; a fresh hidden split will be used for the final number.
    - When inspecting Adaption's `augment` dataset (`dfd9be69`, 13,920 rows), `4,011` rows were Indian GST domain rows and `9,909` rows were Adaption's general-mix regularization rows. We disclose this exact composition rather than mislabeling regularization rows as pure GST invoices.
 
 ---
@@ -91,11 +91,11 @@ Every major capability in the `adaption` Python SDK was exercised in production:
 - **`client.datasets.invent`:** Synthesized `14,000` sovereign statutory and forensic dispute rows across two completed cloud jobs:
   1. `10,000`-row statutory audit dispute dataset (`b36708cc`, completed with **Grade A quality score `9.0/10`**, domains `legal.tax_law` and `corporate_business.business_law_compliance`; `1,000.0` credits).
   2. `4,000`-row forensic tax fraud, circular trading, and Section 132 fake invoicing dataset (`d80ea0d9`, completed with **Grade A quality score `9.0/10`**; `400.0` credits deployed).
-- **`client.datasets.custom_evals`:** Whole-number `0–10` rubric judge certification across platform datasets:
-  1. `3.08/10` post-adaption vs `2.83/10` pre-adaption (**+8.8% gain**, Eval ID `d835b27c` on 55k corpus).
-  2. `3.88/10` post-adaption vs `3.26/10` pre-adaption (**+19.0% gain**, Eval ID `884cf46b` on 13.9k 35B MoE corpus).
+- **`client.datasets.custom_evals`:** Exploratory `0–10` LLM-judge rubric scores (absolute scores are low):
+  1. `3.08/10` post-adaption vs `2.83/10` pre-adaption (relative +8.8%, Eval ID `d835b27c` on 55k corpus).
+  2. `3.88/10` post-adaption vs `3.26/10` pre-adaption (relative +19.0%, Eval ID `884cf46b` on 13.9k 35B MoE corpus).
 - **`client.autoscientist`:** 5 completed H100 optimization runs (`4B`, `9B`, `35B MoE`, `31B`, `70B`), exported and pushed to Hugging Face Hub.
-- **`client.responses.create`:** Frontier legal tournament across 6 models (`deepseek-v4-flash`, `qwen3.5-397b`, `nemotron-SEA-LION-v4.8-120b-a12b`, `qwen-SEA-LION-v5-397b-a17b-plus`, `gemma-4-31b-it`, `glm-5.3-flash`).
+- **`client.responses.create`:** Exploratory comparison on 9 handwritten cases across 6 models (`deepseek-v4-flash`, `qwen3.5-397b`, `nemotron-SEA-LION-v4.8-120b-a12b`, `qwen-SEA-LION-v5-397b-a17b-plus`, `gemma-4-31b-it`, `glm-5.3-flash`).
 
 ---
 
@@ -103,10 +103,10 @@ Every major capability in the `adaption` Python SDK was exercised in production:
 
 Following the initial development phase, two advanced research frontiers were engineered and evaluated:
 
-### Frontier 1: Real-World In-The-Wild Generalization Benchmark (`data/dev_wild`)
+### Frontier 1: Synthetic ERP-Style Stress Set (`data/dev_wild`)
 To evaluate commercial layout robustness beyond synthetic generator distributions, we curated **35 real-world inspired commercial Indian B2B invoice layouts** spanning **7 industry sectors** (Logistics & Supply Chain, Pharmaceuticals & Healthcare, FMCG & Consumer Goods, Electronics & IT Hardware, Textiles & Apparels, Steel & Heavy Manufacturing, Cloud & SaaS) across **5 distinct commercial ERP formatting paradigms** (Tally multi-column tables, Zoho inline split layouts, SAP nested purchase order grids, Marg wholesale distribution sheets, and Busy voucher registers).
 
-All 35 layouts maintain **100.0% mathematical agreement (35/35)** against the deterministic verifier engine (`data/dev_wild/agreement.json`). Evaluating classical regex extractors against our fine-tuned `gst-audit-a4:latest` yields dramatic empirical proof of neural generalization:
+All 35 layouts maintain **100.0% mathematical agreement (35/35)** against the deterministic verifier engine (`data/dev_wild/agreement.json`). Evaluating classical regex extractors against our fine-tuned `gst-audit-a4:latest` gives the following (note: invoices are synthetic, generated by `scripts/build_dev_wild.py`; exact match and verdict accuracy are the decision-relevant rows):
 
 | Metric | Arm A0 (Deterministic Regex) | Arm A4 (Fine-Tuned Qwen3.5-4B) | Empirical Delta | Commercial Impact |
 | :--- | :---: | :---: | :---: | :--- |
@@ -149,6 +149,6 @@ For evaluation without local dependencies or GPU setup, we authored and validate
 
 ## Verification & Reproducibility
 
-- **Unit & Integration Tests:** `PYTHONPATH=src pytest` -> **250 passed, 0 failed** (`tests/` covers golden legal matrices, rate table SHA integrity, generator/verifier independence, SFT leakage guards, in-the-wild benchmark schemas, demo notebook syntax, DRC-01A notice generation, and FastAPI endpoints).
+- **Unit & Integration Tests:** `PYTHONPATH=src pytest` -> **251 passed, 0 failed** (`tests/` covers golden legal matrices, rate table SHA integrity, generator/verifier independence, SFT leakage guards, synthetic stress-set schemas, demo notebook syntax, DRC-01A notice generation, and FastAPI endpoints).
 - **Local Web App:** `bash scripts/run_app.sh` serves an offline FastAPI interface on `127.0.0.1:8765` wired to both Regex (`A0`) and local quantized **`gst-audit-a4:latest`** (`A4`).
 - **Interactive Cloud Demo:** [notebooks/statute_interactive_audit_demo.ipynb](file:///Users/priyanshnarang/Developer/adaption-hack/notebooks/statute_interactive_audit_demo.ipynb) runs out-of-the-box on Kaggle / Google Colab with zero configuration.

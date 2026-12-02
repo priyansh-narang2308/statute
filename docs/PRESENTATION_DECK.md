@@ -68,9 +68,9 @@
   4. **`client.datasets.invent`:** Synthesized **14,000 sovereign dispute rows** across two completed cloud jobs with **Grade A (9.0/10)** scores:
      - Job 1 (`b36708cc`): 10,000 statutory tax audit dispute rows.
      - Job 2 (`d80ea0d9`): 4,000 forensic circular trading and Section 132 fake invoicing rows.
-  5. **`client.datasets.custom_evals`:** +19.0% rubric improvement certified by Adaption evaluator.
+  5. **`client.datasets.custom_evals`:** exploratory rubric scores (3.88 vs 3.26 / 10).
   6. **`client.autoscientist`:** 5 full training runs on dedicated 8x H100 clusters.
-  7. **`client.responses.create`:** Frontier legal tournament across 6 state-of-the-art models.
+  7. **`client.responses.create`:** Exploratory comparison on 9 handwritten cases across 6 hosted models.
 - **Speaker Script:**  
   "We utilized every major capability in the Adaption platform. Using Adaption Invent, we synthesized fourteen thousand complex statutory dispute cases with Grade A quality scores. We used Adaption Localize to translate invoices into six major Indian vernacular scripts. And we leveraged Adaption AutoScientist to train our models on dedicated 8x H100 clusters."
 
@@ -91,7 +91,7 @@
 
 ---
 
-## Slide 7: Real-World In-The-Wild Benchmark (`dev_wild`)
+## Slide 7: Synthetic ERP-Style Stress Set (`dev_wild`)
 - **Commercial Dataset Distribution:**
   - 35 commercial layouts across 7 industry sectors: Logistics, Pharma, FMCG, Electronics, Textiles, Steel, IT Hardware.
   - 5 ERP layout paradigms: Tally columnar, Zoho split, SAP purchase order grids, Marg wholesale registers, Busy vouchers.
@@ -134,7 +134,7 @@
 ## Slide 10: Conclusion & Commercial Vision
 - **Summary:**
   - Sovereign, zero-hallucination tax compliance powered by Adaption AutoScientist.
-  - +65.98 pp gain on unseen templates; +47.33 pp on real-world commercial ERPs.
+  - 91.7% vs 78.3% on dev; regex 17.5% on unseen layouts; A4 unseen run (provisional: first 97 of 600 hidden invoices, not a random sample; full run pending).
   - Complete legal document automation with Form GST DRC-01A.
 - **Future Expansion:**
   - Integration with GSTN API / e-Invoice portal (IRN/QR code verification).
@@ -149,14 +149,14 @@
 
 ### Q1: "Why not just use GPT-4o with structured JSON outputs and a legal system prompt?"
 **Answer:**  
-"We tested state-of-the-art frontier models in our tournament (`results/stage1/frontier_tournament_scores.json`). Prompted models hallucinate tax rate schedules, fail on the 4-working-day bank credit rule under Section 14, and cannot compute Mod-36 checksums accurately. More importantly, in enterprise finance, sending unredacted B2B invoices containing client pricing and GSTINs to external cloud APIs violates data sovereignty and confidentiality policies. Statute runs 100% locally on a 2.7 GB GGUF model with zero data egress."
+"In a small exploratory comparison on 9 handwritten cases (`results/stage1/frontier_tournament_scores.json`), Prompted models hallucinate tax rate schedules, fail on the 4-working-day bank credit rule under Section 14, and cannot compute Mod-36 checksums accurately. More importantly, in enterprise finance, sending unredacted B2B invoices containing client pricing and GSTINs to external cloud APIs violates data sovereignty and confidentiality policies. Statute runs 100% locally on a 2.7 GB GGUF model with zero data egress."
 
 ### Q2: "How do you know the model didn't overfit to your synthetic invoice generator?"
 **Answer:**  
 "We enforced three strict layers of anti-overfitting discipline:  
 First, mathematical generator-verifier independence where the generator never imported the audit engine (`tests/test_independence.py`).  
-Second, a frozen held-out test split of 600 invoices with unseen layouts and held-out state pairs never seen during training, where the model achieved 86.6% exact match (+65.98 pp over regex).  
-Third, our `dev_wild` benchmark of 35 commercial layouts across 7 industries and 5 different ERP formats (Tally, Zoho, SAP, Marg, Busy), where our fine-tuned model achieved 90.97% field accuracy versus 43.64% for regex."
+Second, a frozen held-out test split of 600 invoices with unseen layouts and held-out state pairs never seen during training, where regex collapses to 17.5%; on the first 97 of those our model scores 86.6%, and the full run is in progress.  
+Third, our synthetic `dev_wild` stress set of 35 ERP-style layouts across 7 industries and 5 different ERP formats (Tally, Zoho, SAP, Marg, Busy), where our fine-tuned model achieved 90.97% field accuracy versus 43.64% for regex."
 
 ### Q3: "What happens when the GST Council changes tax rates or CBIC issues a new notification?"
 **Answer:**  
