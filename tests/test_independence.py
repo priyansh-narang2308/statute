@@ -37,3 +37,11 @@ def test_hidden_split_is_gitignored():
 def test_llm_client_restricted_to_cached_models():
     from evaluation.llm import ALLOWED_MODELS
     assert ALLOWED_MODELS == {"qwen3.5:2b", "gemma4:e2b", "gst-audit-a4:latest", "gst-audit-a4"}
+
+
+def test_no_hidden_split_outputs_are_tracked():
+    """Per-item outputs on the hidden split must never be committed (they expose its invoices)."""
+    import subprocess
+    tracked = subprocess.run(["git", "ls-files"], capture_output=True, text=True, cwd=ROOT).stdout.splitlines()
+    leaked = [p for p in tracked if p.startswith(("data/hidden/", "results/")) and "hidden" in p and "/raw/" in p]
+    assert not leaked, leaked[:5]
