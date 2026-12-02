@@ -21,12 +21,15 @@
 
 ### Key Measured Outcomes
 
-- **+65.98 pp (4.2x) Gain on Unseen Templates (`hidden_test`):** On the first `n=97` held-out unseen invoices (provisional slice cached locally before thermal pause), fine-tuned `A4` (`gst-audit-a4:latest`) achieves **`86.60%` exact match (`M4`)** versus **`20.62%`** for regex rules (`A0`) on the identical 97 IDs (`A0` full hidden `n=600`: `17.50%`).
 - **91.67% Exact Match on Frozen Dev (`n=120`):** Up from `0.0%` hosted untuned `Gemma-4-26B-A4B`, `0.8%–1.7%` untuned local `gemma4:e2b`, `25.8%` prompt-engineered `A3v2`, and `78.3%` regex rules (`A0`), with **`95.83%` verdict accuracy** and **`0.0%` false negatives**.
-- **5-Model Cross-Architecture Fleet:** All 5 AutoScientist LoRA adapters (**Qwen3.5-4B, Qwen3.5-9B, Qwen3.6-35B MoE, Gemma-4-31B, Llama-3.3-70B**) are published live on Hugging Face.
-- **Zero-Leakage Guarantee:** `data/hidden/` never leaves local disk; `Generator A` and `Verifier B` operate independently with `1.0` verified arithmetic agreement and `250` passing unit tests.
+- **Unseen templates are hard for rules:** regex rules (`A0`) drop from `80.8%` on dev to **`17.5%`** on the full held-out `hidden_test` (`n=600`), confirming its layouts are genuinely unseen.
+- **Provisional, not final:** `A4` has been run on only the first `97` of `600` hidden invoices (not a random sample; `86.6%` vs `20.6%` for `A0` on the same IDs). The full run, with 95% confidence intervals, is pending and is the result we will report.
+- **5-Model Cross-Architecture Fleet:** All 5 AutoScientist LoRA adapters (**Qwen3.5-4B, Qwen3.5-9B, Qwen3.6-35B MoE, Gemma-4-31B, Llama-3.3-70B**) are published on Hugging Face.
+- **Independent verification:** `Generator A` and `Verifier B` agree `1.0` on all splits; `250+` passing unit tests. The hidden split is never uploaded or used for training. (Note: on 27 Nov 2026 per-item rules-baseline outputs for `hidden_test` were committed by mistake; they were removed on 2 Dec 2026 and a guard test now blocks this. A fresh hidden split will be used for the final number.)
 
 ![Performance Delta Benchmark](docs/assets/benchmark_delta.png)
+
+_The hidden-set bars in this chart use the provisional n=97 slice described above, not the full hidden set._
 
 ---
 
@@ -34,7 +37,7 @@
 
 ### 5 Fine-Tuned Model Adapters
 
-| Model Architecture                     | Parameter Scale     | Training Rows | AutoScientist Recipe               | Relative Win Rate vs Base | Hugging Face Repository                                                                                           |
+| Model Architecture                     | Parameter Scale     | Training Rows | AutoScientist Recipe               | AutoScientist win rate vs base¹ | Hugging Face Repository                                                                                           |
 | :------------------------------------- | :------------------ | :------------ | :--------------------------------- | :------------------------ | :---------------------------------------------------------------------------------------------------------------- |
 | **Qwen3.5-4B** _(Flagship Local `A4`)_ | 4B Dense            | 3,939         | LoRA `r=48, alpha=96`, all-linear  | **86.87%**                | [priyansh2308/gst-audit-qwen3.5-4b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-4b-lora)           |
 | **Qwen3.5-9B**                         | 9B Dense            | 8,933         | LoRA `r=64, alpha=128`, all-linear | **55.52%**                | [priyansh2308/gst-audit-qwen3.5-9b-lora](https://huggingface.co/priyansh2308/gst-audit-qwen3.5-9b-lora)           |
@@ -42,11 +45,13 @@
 | **Gemma-4-31B-it**                     | 31B Dense           | 55,348        | LoRA `r=32, alpha=64`, all-linear  | **36.55%**                | [priyansh2308/gst-audit-gemma-4-31b-lora](https://huggingface.co/priyansh2308/gst-audit-gemma-4-31b-lora)         |
 | **Llama-3.3-70B**                      | 70B Dense           | 53,794        | LoRA `r=32, alpha=64`, all-linear  | **42.28%**                | [priyansh2308/gst-audit-llama-3.3-70b-lora](https://huggingface.co/priyansh2308/gst-audit-llama-3.3-70b-lora)     |
 
+¹ Win rates are reported by Adaption AutoScientist on evaluations derived from each run's training data, not on our held-out sets. They are not comparable across runs (different datasets and sizes) and are not our accuracy metric (`M4`). Larger models did not score higher here.
+
 ![Cross-Architecture AutoScientist Scaling Laws](docs/assets/scaling_laws.png)
 
 ### Sovereign Dataset Publication
 
-- **Public Zero-Leakage SFT Corpus:** [priyansh2308/statute-indian-gst-sft](https://huggingface.co/datasets/priyansh2308/statute-indian-gst-sft) (`3,939` canonical train pairs + `1,000` `train_dev` pairs, 100% Indian GST extraction with held-out state pairs excluded).
+- **Public SFT Corpus (train + train_dev only):** [priyansh2308/statute-indian-gst-sft](https://huggingface.co/datasets/priyansh2308/statute-indian-gst-sft) (`3,939` canonical train pairs + `1,000` `train_dev` pairs, 100% Indian GST extraction with held-out state pairs excluded).
 
 ![Adaption Cloud Training Corpus Progression](docs/assets/sovereign_pipeline.png)
 
@@ -94,8 +99,8 @@ Verdict (PASS_CHECKED_SUBSET / ISSUES_FOUND / NEEDS_REVIEW / OUT_OF_SCOPE)
 - **`client.autoscientist`:** 5 distributed Bayesian optimization sweeps across 8x H100 clusters (`4B`, `9B`, `35B MoE`, `31B`, `70B`).
 - **`client.datasets.adapt` / `augment` / `localize`:** Scaled from `3,939` verified seed rows to `55,348`-row corpora spanning **6 Indian vernacular languages** (`hi, ta, mr, kn, te, gu`) plus general-mix regularization.
 - **`client.datasets.invent`:** Synthesized `14,000` sovereign statutory and forensic dispute rows (`b36708cc` 10k statutory audit + `d80ea0d9` 4k Section 132 forensic tax fraud & circular trading).
-- **`client.datasets.custom_evals`:** Platform rubric judge certifications: **+19.0% gain** (`3.88/10` vs `3.26/10` on 13.9k MoE corpus, Eval ID `884cf46b`) and **+8.8% gain** (`3.08/10` vs `2.83/10` on 55k corpus, Eval ID `d835b27c`).
-- **`client.responses.create`:** Frontier legal tournament across 6 models (`qwen-SEA-LION-397B`, `qwen3.5-397b`, `nemotron-120B`, `deepseek-v4-flash`, `glm-5.3-flash`, `gemma-4-31b-it`).
+- **`client.datasets.custom_evals`:** Platform LLM-judge custom-rubric evals: `3.88/10` vs `3.26/10` base (13.9k MoE corpus, Eval ID `884cf46b`) and `3.08/10` vs `2.83/10` (55k corpus, Eval ID `d835b27c`). Absolute scores are low; treat as exploratory.
+- **`client.responses.create`:** Exploratory comparison on 9 handwritten cases (anecdotal, free-text, not a benchmark) across 6 models (`qwen-SEA-LION-397B`, `qwen3.5-397b`, `nemotron-120B`, `deepseek-v4-flash`, `glm-5.3-flash`, `gemma-4-31b-it`).
 
 ---
 
@@ -149,7 +154,7 @@ PYTHONPATH=src python -m verify.verify data/dev
 bash scripts/run_app.sh
 ```
 
-Open `http://127.0.0.1:8765` to run local, zero-leakage statutory audits:
+Open `http://127.0.0.1:8765` to run local statutory audits (invoices never leave your machine):
 - **Statutory Financial Penalty & Risk Engine**: Real-time rupee calculations for Section 16(2) ITC disallowance, Section 73 tax shortfalls, Section 50(1) interest (18% p.a.), and Section 122(1)/125 statutory penalties.
 - **Side-by-Side Comparison Studio**: Head-to-head arena comparing deterministic regex rules (`rules`) against local fine-tuned Ollama weights (**`gst-audit-a4:latest`**), with automated verdict consensus checks and field-by-field extraction diffing.
 
