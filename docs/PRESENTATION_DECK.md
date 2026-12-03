@@ -93,7 +93,12 @@
 
 ---
 
-## Slide 7: Synthetic ERP-Style Stress Set (`dev_wild`)
+## Slide 7a: Unseen-Layout Stress Test (`ood_layouts`, n=100)
+- 8 layouts never used in any split: marketplace, ERP grid, e-invoice-style print, services letter, key=value export, two-column, Hindi-English, bill summary.
+- Exact match: regex `5%` vs fine-tuned `41%` (+36 pp, 95% CI +26 to +46). Verdict `42%` vs `67%`. Field accuracy `47.9%` vs `96.4%`. False negatives `0%`.
+- Weak spot: blank unit or grand total on unfamiliar layouts triggers false "missing field" flags.
+
+## Slide 7b: Synthetic ERP-Style Stress Set (`dev_wild`)
 - **Commercial Dataset Distribution:**
   - 35 commercial layouts across 7 industry sectors: Logistics, Pharma, FMCG, Electronics, Textiles, Steel, IT Hardware.
   - 5 ERP layout paradigms: Tally columnar, Zoho split, SAP purchase order grids, Marg wholesale registers, Busy vouchers.
@@ -158,7 +163,8 @@
 "We enforced three strict layers of anti-overfitting discipline:  
 First, mathematical generator-verifier independence where the generator never imported the audit engine (`tests/test_independence.py`).  
 Second, a frozen held-out test split of 600 invoices with unseen layouts and held-out state pairs never seen during training, where regex gets 22.3% right and our fine-tuned model gets 85.7% right: a 63-point gain with a 95% confidence interval of 59 to 68 points.  
-Third, our synthetic `dev_wild` stress set of 35 ERP-style layouts across 7 industries and 5 different ERP formats (Tally, Zoho, SAP, Marg, Busy), where our fine-tuned model achieved 90.97% field accuracy versus 43.64% for regex."
+Third, our synthetic `dev_wild` stress set of 35 ERP-style layouts across 7 industries and 5 different ERP formats (Tally, Zoho, SAP, Marg, Busy), where our fine-tuned model achieved 90.97% field accuracy versus 43.64% for regex.  
+Fourth, 100 invoices in 8 layouts never used anywhere in training or testing: regex gets 5% exactly right, our model 41%, with 96% field accuracy and zero missed issues. That is also where we are weakest, and we say so."
 
 ### Q3: "What happens when the GST Council changes tax rates or CBIC issues a new notification?"
 **Answer:**  

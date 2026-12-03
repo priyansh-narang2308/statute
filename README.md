@@ -3,7 +3,7 @@
 > **Sovereign Adaptive Intelligence for Statutory Indian GST Audit, Legal Compliance Verification, and Multi-Architecture Invoice Extraction.**
 > Built for the **Adaption Adaptive Intelligence Challenge** (Adaption x HackCulture 2026).
 
-[![Tests](https://img.shields.io/badge/tests-250%20passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/tests-259%20passed-brightgreen.svg)]()
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)]()
 [![HF Models](https://img.shields.io/badge/HuggingFace-5%20Models%20Live-yellow.svg)](https://huggingface.co/priyansh2308)
 [![HF Dataset](https://img.shields.io/badge/HuggingFace-SFT%20Dataset-orange.svg)](https://huggingface.co/datasets/priyansh2308/statute-indian-gst-sft)
@@ -26,7 +26,7 @@
 - **Headline, fresh unseen test set (`hidden_v2`, n=600):** fine-tuned `A4` gets **`85.7%`** of invoices exactly right vs **`22.3%`** for regex rules: **+63.3 pp (95% CI +59.2 to +67.5)**. Verdict accuracy `92.2%` vs `52.0%` (+40.2 pp, CI +36.0 to +44.3), `0.0%` false negatives, `99.4%` field accuracy. `hidden_v2` is 600 newly generated invoices with reserved layouts and state pairs (seed 4242), built after the original hidden split was exposed, and never used for training or tuning. Paired bootstrap CIs: `results/stage1/ci_hidden_v2_A0_vs_A4.json`.
 - **Stress test, 8 invoice layouts never seen in any split (`ood_layouts`, n=100):** fine-tuned `A4` gets **`41%`** exactly right vs **`5%`** for regex rules (**+36 pp, 95% CI +26 to +46**), verdict accuracy `67%` vs `42%` (+25 pp, CI +17 to +33), field accuracy `96.4%` vs `47.9%`, and still `0.0%` false negatives. This is our main known weakness: on unfamiliar layouts the model sometimes leaves a unit or grand total empty, which triggers false "missing field" findings (false-positive rate `68.6%`). All invoices are synthetic (marketplace, ERP grid, e-invoice-style print, services letter, key=value export, two-column, Hindi-English bilingual, bill-summary); labels come from the same generator, and the independent verifier agrees `1.0`. Built by `scripts/build_ood_layouts.py`, kept local; CIs in `results/stage1/ci_ood_layouts_A0_vs_A4.json`.
 - **5-Model Cross-Architecture Fleet:** All 5 AutoScientist LoRA adapters (**Qwen3.5-4B, Qwen3.5-9B, Qwen3.6-35B MoE, Gemma-4-31B, Llama-3.3-70B**) are published on Hugging Face.
-- **Independent verification:** `Generator A` and `Verifier B` agree `1.0` on all splits; `250+` passing unit tests. The hidden split is never uploaded or used for training. (Note: on 27 Nov 2026 per-item rules-baseline outputs for `hidden_test` were committed by mistake. They were removed on 2 Dec 2026 and purged from git history on 3 Dec 2026, a guard test now blocks this, and the headline number uses the fresh `hidden_v2` split instead.)
+- **Independent verification:** `Generator A` and `Verifier B` agree `1.0` on all splits; `259` passing unit tests. The hidden split is never uploaded or used for training. (Note: on 27 Nov 2026 per-item rules-baseline outputs for `hidden_test` were committed by mistake. They were removed on 2 Dec 2026 and purged from git history on 3 Dec 2026, a guard test now blocks this, and the headline number uses the fresh `hidden_v2` split instead.)
 
 ![Performance Delta Benchmark](docs/assets/benchmark_delta.png)
 
@@ -115,7 +115,7 @@ Verdict (PASS_CHECKED_SUBSET / ISSUES_FOUND / NEEDS_REVIEW / OUT_OF_SCOPE)
 │   ├── verify/        # Statutory verifier on clean facts (1.0 agreement)
 │   ├── evaluation/    # Headroom benchmark harness, metrics (M1-M9) & Ollama client
 │   └── app/           # Offline FastAPI audit UI on 127.0.0.1:8765 (Rules + A4)
-├── tests/             # 250 pytest tests (golden legal matrices, SHA integrity, dev_wild, API)
+├── tests/             # 259 pytest tests (golden legal matrices, SHA integrity, dev_wild, unseen layouts, API)
 ├── notebooks/         # 1-click interactive reproducibility & demo notebook for judges
 ├── kaggle/            # Kaggle kernels (quantization pipeline + interactive audit demo)
 ├── scripts/           # Dataset builders, chart generators, HF upload & eval scripts
@@ -140,7 +140,7 @@ pip install -r requirements.txt
 PYTHONPATH=src pytest
 ```
 
-_Verified output: `250 passed` in ~10.3s._
+_Verified output: `259 passed` in ~10s._
 
 ### 3. Rebuild Public Splits & Verify Agreement
 
