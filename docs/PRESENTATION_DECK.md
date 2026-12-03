@@ -134,7 +134,7 @@
 ## Slide 10: Conclusion & Commercial Vision
 - **Summary:**
   - Sovereign, zero-hallucination tax compliance powered by Adaption AutoScientist.
-  - 91.7% vs 78.3% on dev; regex 17.5% on unseen layouts; A4 unseen run (provisional: first 97 of 600 hidden invoices, not a random sample; full run pending).
+  - 91.7% vs 78.3% on dev; regex 17.5% on unseen layouts; A4 85.7% vs regex 22.3% on 600 fresh unseen invoices (+63.3 pp, 95% CI +59.2 to +67.5).
   - Complete legal document automation with Form GST DRC-01A.
 - **Future Expansion:**
   - Integration with GSTN API / e-Invoice portal (IRN/QR code verification).
@@ -155,7 +155,7 @@
 **Answer:**  
 "We enforced three strict layers of anti-overfitting discipline:  
 First, mathematical generator-verifier independence where the generator never imported the audit engine (`tests/test_independence.py`).  
-Second, a frozen held-out test split of 600 invoices with unseen layouts and held-out state pairs never seen during training, where regex collapses to 17.5%; on the first 97 of those our model scores 86.6%, and the full run is in progress.  
+Second, a frozen held-out test split of 600 invoices with unseen layouts and held-out state pairs never seen during training, where regex gets 22.3% right and our fine-tuned model gets 85.7% right: a 63-point gain with a 95% confidence interval of 59 to 68 points.  
 Third, our synthetic `dev_wild` stress set of 35 ERP-style layouts across 7 industries and 5 different ERP formats (Tally, Zoho, SAP, Marg, Busy), where our fine-tuned model achieved 90.97% field accuracy versus 43.64% for regex."
 
 ### Q3: "What happens when the GST Council changes tax rates or CBIC issues a new notification?"

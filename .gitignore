@@ -54,3 +54,4 @@ results/engine_tests_junit.xml
 
 # Downloaded fine-tuned adapters / imported models (large, local only).
 models/
+results/stage1/*hidden*/failed_conn/

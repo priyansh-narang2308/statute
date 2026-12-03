@@ -813,5 +813,105 @@
     "M8_abstention_recall": 0.9375,
     "M9_noise_delta_exact": 0.0617,
     "note": "First 97 of 600 held-out hidden_test invoices before thermal pause; zero leakage."
+  },
+  "A0_rules_hidden_v2_600": {
+    "n": 600,
+    "M1_field_accuracy": 0.7606,
+    "M2_required_field_f1": 0.784,
+    "M3_code_macro_f1": 0.3136,
+    "M4_invoice_exact": 0.2233,
+    "verdict_accuracy": 0.52,
+    "M5_false_positive_rate": 0.8689,
+    "M6_false_negative_rate": 0.0,
+    "M7_json_validity": 1.0,
+    "M7_schema_validity": 1.0,
+    "M8_abstention_precision": 1.0,
+    "M8_abstention_recall": 0.4795,
+    "M9_noise_delta_exact": -0.0711,
+    "mean_wall_s": null,
+    "manifest": {
+      "arm": "A0",
+      "model": null,
+      "split": "data/hidden/hidden_v2",
+      "n_ids": 600,
+      "seed": 0,
+      "prompt_hash": "a0416c2e535e",
+      "prompt_hash_v2": "5a0e1fbd4cd1",
+      "prompt_hash_sft": "8e8d734a16eb",
+      "engine_version": "0.2.0",
+      "python": "3.13.9",
+      "finished": "2026-12-02T21:55:48",
+      "ollama_version": "ollama version is 0.40.18"
+    }
+  },
+  "A4_qwen4b_hidden_v2_600": {
+    "n": 600,
+    "M1_field_accuracy": 0.9943,
+    "M2_required_field_f1": 0.9996,
+    "M3_code_macro_f1": 0.6343,
+    "M4_invoice_exact": 0.8567,
+    "verdict_accuracy": 0.9217,
+    "M5_false_positive_rate": 0.1066,
+    "M6_false_negative_rate": 0.0,
+    "M7_json_validity": 1.0,
+    "M7_schema_validity": 0.695,
+    "M8_abstention_precision": 0.92,
+    "M8_abstention_recall": 0.9452,
+    "M9_noise_delta_exact": 0.0007,
+    "mean_wall_s": 90.14,
+    "manifest": {
+      "arm": "A4",
+      "model": "gst-audit-a4:latest",
+      "split": "data/hidden/hidden_v2",
+      "n_ids": 600,
+      "seed": 0,
+      "prompt_hash": "a0416c2e535e",
+      "prompt_hash_v2": "5a0e1fbd4cd1",
+      "prompt_hash_sft": "8e8d734a16eb",
+      "engine_version": "0.2.0",
+      "python": "3.13.9",
+      "finished": "2026-12-03T12:58:49",
+      "ollama_version": "ollama version is 0.40.18"
+    }
+  },
+  "ci_hidden_v2_A0_vs_A4": {
+    "exact": {
+      "metric": "exact",
+      "n": 600,
+      "base": 0.2233,
+      "base_ci95": [
+        0.19,
+        0.2567
+      ],
+      "new": 0.8567,
+      "new_ci95": [
+        0.8283,
+        0.8833
+      ],
+      "delta": 0.6333,
+      "delta_ci95": [
+        0.5917,
+        0.675
+      ]
+    },
+    "verdict_ok": {
+      "metric": "verdict_ok",
+      "n": 600,
+      "base": 0.52,
+      "base_ci95": [
+        0.48,
+        0.56
+      ],
+      "new": 0.9217,
+      "new_ci95": [
+        0.9,
+        0.9417
+      ],
+      "delta": 0.4017,
+      "delta_ci95": [
+        0.36,
+        0.4433
+      ]
+    }
   }
 }

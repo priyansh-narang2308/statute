@@ -23,13 +23,13 @@
 
 - **91.67% Exact Match on Frozen Dev (`n=120`):** Up from `0.0%` hosted untuned `Gemma-4-26B-A4B`, `0.8%–1.7%` untuned local `gemma4:e2b`, `25.8%` prompt-engineered `A3v2`, and `78.3%` regex rules (`A0`), with **`95.83%` verdict accuracy** and **`0.0%` false negatives**.
 - **Unseen templates are hard for rules:** regex rules (`A0`) drop from `80.8%` on dev to **`17.5%`** on the full held-out `hidden_test` (`n=600`), confirming its layouts are genuinely unseen.
-- **Provisional, not final:** `A4` has been run on only the first `97` of `600` hidden invoices (not a random sample; `86.6%` vs `20.6%` for `A0` on the same IDs). The full run, with 95% confidence intervals, is pending and is the result we will report.
+- **Headline, fresh unseen test set (`hidden_v2`, n=600):** fine-tuned `A4` gets **`85.7%`** of invoices exactly right vs **`22.3%`** for regex rules: **+63.3 pp (95% CI +59.2 to +67.5)**. Verdict accuracy `92.2%` vs `52.0%` (+40.2 pp, CI +36.0 to +44.3), `0.0%` false negatives, `99.4%` field accuracy. `hidden_v2` is 600 newly generated invoices with reserved layouts and state pairs (seed 4242), built after the original hidden split was exposed, and never used for training or tuning. Paired bootstrap CIs: `results/stage1/ci_hidden_v2_A0_vs_A4.json`.
 - **5-Model Cross-Architecture Fleet:** All 5 AutoScientist LoRA adapters (**Qwen3.5-4B, Qwen3.5-9B, Qwen3.6-35B MoE, Gemma-4-31B, Llama-3.3-70B**) are published on Hugging Face.
 - **Independent verification:** `Generator A` and `Verifier B` agree `1.0` on all splits; `250+` passing unit tests. The hidden split is never uploaded or used for training. (Note: on 27 Nov 2026 per-item rules-baseline outputs for `hidden_test` were committed by mistake; they were removed on 2 Dec 2026 and a guard test now blocks this. A fresh hidden split will be used for the final number.)
 
 ![Performance Delta Benchmark](docs/assets/benchmark_delta.png)
 
-_The hidden-set bars in this chart use the provisional n=97 slice described above, not the full hidden set._
+_Unseen bars: full 600-invoice `hidden_v2` run, both arms on identical IDs._
 
 ---
 

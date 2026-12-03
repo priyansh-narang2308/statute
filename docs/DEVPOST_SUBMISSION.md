@@ -4,7 +4,7 @@
 **Statute**
 
 ## Tagline / One-Liner
-Sovereign adaptive intelligence pairing Adaption-trained 4B–70B neural extractors with a deterministic Indian GST statutory compliance engine (`91.7%` vs `78.3%` regex exact match on frozen dev; unseen-layout evaluation in progress).
+Sovereign adaptive intelligence pairing Adaption-trained 4B–70B neural extractors with a deterministic Indian GST statutory compliance engine (`85.7%` vs `22.3%` regex exact match on 600 fresh unseen invoices, +63.3 pp [95% CI +59.2, +67.5]; `91.7%` vs `78.3%` on dev).
 
 ## Links to Include in Submission Form
 - **GitHub Repository:** `https://github.com/priyansh-narang2308/statute`
@@ -39,6 +39,6 @@ General-purpose LLMs fail completely when asked to do end-to-end tax auditing fr
    - **Frontier 5 (Judge Pitch Deck & Video Demonstration):** Authored a second-by-second 3-minute video walkthrough script ([docs/DEMO_VIDEO_SCRIPT.md](file:///Users/priyanshnarang/Developer/adaption-hack/docs/DEMO_VIDEO_SCRIPT.md)) and an executive 10-slide championship deck with judge FAQ prep ([docs/PRESENTATION_DECK.md](file:///Users/priyanshnarang/Developer/adaption-hack/docs/PRESENTATION_DECK.md)) for the December 19 presentation.
 
 ## Key Results
-- **Provisional unseen-template result:** On the first 97 of 600 held-out `hidden_test` invoices (not a random sample; full run pending), `A4` achieved `86.60%` exact match (`99.32%` field accuracy, `+6.17%` heavy-noise delta) vs **`20.62%`** for regex rules on the exact same IDs.
+- **Unseen-template result (`hidden_v2`, n=600):** **`85.7%` vs `22.3%` exact match on 600 fresh unseen invoices (`hidden_v2`), +63.3 pp (95% CI +59.2 to +67.5); verdict accuracy `92.2%` vs `52.0%`; `0` false negatives.**
 - **91.67% Exact Match on Dev Subset (`n=120`):** `95.83%` verdict accuracy, `6.38%` false-positive rate (down from `68.1%` untuned / `23.4%` regex), and **`0.0%` false-negative rate**.
 - **Synthetic ERP-style stress set (`n=35`):** field accuracy `90.97%` vs `43.64%` for regex; exact match `31.4%` vs `0%`.

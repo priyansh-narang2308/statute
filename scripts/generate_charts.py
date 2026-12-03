@@ -45,20 +45,20 @@ def chart_benchmark_delta() -> None:
         "Hosted Gemma-4-26B\n(untuned, dev n=600)",
         "A1 End-to-End\n(Gemma4-e2b, dev n=120)",
         "A2 Prompt+Rules\n(Gemma4-e2b, dev n=120)",
-        "A0 Regex Rules\n(Hidden Unseen, n=97)",
+        "A0 Regex Rules\n(Fresh Unseen, n=600)",
         "A3v2 Prompt Hybrid\n(Gemma4-e2b, dev n=120)",
         "A0 Regex Rules\n(Dev Subset, n=120)",
-        "A4 Fine-Tuned 4B\n(Hidden Unseen*, n=97)",
+        "A4 Fine-Tuned 4B\n(Fresh Unseen, n=600)",
         "A4 Fine-Tuned 4B\n(Dev Subset, n=120)",
     ]
     values = [
         matrix["hosted_gemma4_26b_dev600"]["M4_invoice_exact"] * 100,
         matrix["stage0_arms"]["A1_gemma4_e2b"]["M4_invoice_exact"] * 100,
         matrix["stage0_arms"]["A2_gemma4_e2b"]["M4_invoice_exact"] * 100,
-        matrix["A0_rules_hidden97_matched"]["M4_invoice_exact"] * 100,
+        matrix["A0_rules_hidden_v2_600"]["M4_invoice_exact"] * 100,
         matrix["stage0_arms"]["A3v2_gemma4_e2b"]["M4_invoice_exact"] * 100,
         matrix["A0_rules_dev120"]["M4_invoice_exact"] * 100,
-        matrix["A4_qwen4b_hidden97_partial"]["M4_invoice_exact"] * 100,
+        matrix["A4_qwen4b_hidden_v2_600"]["M4_invoice_exact"] * 100,
         matrix["A4_qwen4b_dev120"]["M4_invoice_exact"] * 100,
     ]
     colors = [
@@ -80,8 +80,8 @@ def chart_benchmark_delta() -> None:
         ax1.text(val + 1.5, bar.get_y() + bar.get_height() / 2, f"{val:.1f}%", va="center", fontsize=9.2, fontweight="bold", color="#e6edf3")
 
     ax1.annotate(
-        "+66.0 pp on unseen\nhidden layouts (4.2x)",
-        xy=(86.6, 6), xytext=(48, 3.8),
+        "+63.3 pp on 600 unseen\ninvoices (95% CI +59.2 to +67.5)",
+        xy=(85.7, 6), xytext=(48, 3.8),
         arrowprops=dict(arrowstyle="->", color="#3fb950", lw=1.6),
         fontsize=9.2, fontweight="bold", color="#3fb950",
         bbox=dict(boxstyle="round,pad=0.35", facecolor="#0d1117", edgecolor="#3fb950", alpha=0.9)
@@ -130,7 +130,7 @@ def chart_benchmark_delta() -> None:
 
     fig.text(
         0.5, 0.015,
-        "*Hidden Unseen (n=97) reflects the 97 held-out hidden_test invoices cached prior to local thermal pause (matched A0 on identical IDs: 20.6%; full hidden A0 n=600: 17.5%).",
+        "Fresh Unseen = hidden_v2: 600 newly generated held-out invoices with reserved layouts and state pairs (seed 4242), never used for training or tuning; both arms scored on identical IDs.",
         ha="center", fontsize=8.3, color="#8b949e"
     )
     plt.tight_layout(rect=[0, 0.04, 1, 0.93])

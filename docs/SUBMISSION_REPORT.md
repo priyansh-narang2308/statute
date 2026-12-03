@@ -17,7 +17,7 @@ Untuned frontier and local models fail badly on deterministic invoice auditing: 
 
 By training `Qwen/Qwen3.5-4B` with Adaption AutoScientist on `3,939` leak-free statutory SFT pairs, our **`A4` (`gst-audit-a4:latest`)** model achieves:
 - **`91.67%` exact match (`M4`)** on the frozen dev subset (`n=120`), with **`95.83%`** verdict accuracy, **`6.38%`** false positive rate, and **`0.0%`** false negative rate.
-- **Provisional:** `86.60%` exact match (`M4`) on the first 97 of 600 unseen `hidden_test` invoices (not a random sample), versus `20.62%` for `A0` regex on the same 97 IDs. The full 600-invoice run with 95% CIs is pending and supersedes this.
+- **`85.7%` vs `22.3%` exact match on 600 fresh unseen invoices (`hidden_v2`), +63.3 pp (95% CI +59.2 to +67.5); verdict accuracy `92.2%` vs `52.0%`; `0` false negatives.** `hidden_v2` (seed 4242) replaced the original hidden split after its baseline outputs were exposed; it shares no text with any other split and its labels agree 100% with the independent verifier.
 
 ---
 
@@ -34,16 +34,16 @@ All metrics below are reproduced from `results/stage1/benchmark_matrix.json` and
 | **A0 (Regex Rules)** | Deterministic regex | `dev` subset (`n=120`) | 96.11% | 63.80% | **78.33%** | 86.67% | 23.40% | 2.00% | -17.95% |
 | **A4 (Fine-Tuned SFT)** | **`gst-audit-a4:latest`** | `dev` subset (`n=120`) | **99.68%** | **91.55%** | **91.67%** | **95.83%** | **6.38%** | **0.00%** | **-5.49%** |
 | **A0 (Regex Rules)** | Deterministic regex | `hidden_test` (`n=600`) | 74.92% | 31.53% | **17.50%** | 47.00% | 88.89% | 0.00% | -5.42% |
-| **A0 (Regex Matched)** | Deterministic regex | `hidden_test` (`n=97`) | — | — | **20.62%** | 52.58% | — | — | — |
-| **A4 (Fine-Tuned SFT)** | **`gst-audit-a4:latest`** | `hidden_test` (`n=97` provisional) | **99.32%** | **67.02%** | **86.60%** | **88.66%** | **13.64%** | **2.70%** | **+6.17%** |
+| **A0 (Regex Rules)** | Deterministic regex | `hidden_v2` (`n=600`) | 76.06% | 31.36% | **22.33%** | 52.00% | 86.89% | 0.00% | -7.11% |
+| **A4 (Fine-Tuned SFT)** | **`gst-audit-a4:latest`** | `hidden_v2` (`n=600`) | **99.43%** | **63.43%** | **85.67%** | **92.17%** | **10.66%** | **0.00%** | +0.07% |
 
 *\*Note on Hosted `gemma-4-26b-a4b-it`: `score_extraction=False` for end-to-end arms where field-level extraction was skipped; end-to-end audit exact match (`M4`) was `0/600` (`0.00%`).*  
-*\*Note on Hidden Subset (`n=97`): Represents the first 97 held-out `hidden_test` invoices cached cleanly before pausing local Ollama inference for thermal management. Matched `A0` score is computed over the exact same 97 invoice IDs.*
+*Note: `hidden_v2` is a fresh 600-invoice held-out split (reserved layouts and state pairs, seed 4242) generated on 2 Dec 2026. Both arms are scored on identical IDs; paired bootstrap 95% CI for the exact-match gain is +59.2 to +67.5 pp (`results/stage1/ci_hidden_v2_A0_vs_A4.json`). Raw pre-repair schema validity for A4 is 69.5%; all outputs were valid JSON.*
 
 ### Why Untuned Models & Regex Both Fail Where A4 Succeeds
 1. **End-to-end LLMs fail statutory arithmetic and abstention boundaries:** When asked to memorize Rule 46, s.14 bank-credit provisos, and rate tables simultaneously in context (`A1`/`A2`/`Hosted 26B`), models trigger 81%–100% false positives on valid invoices.
 2. **Regex collapses under layout shift:** `A0` drops from `78.33%` (`dev120`) to `20.62%` (`hidden97`) / `17.50%` (`hidden600`) because reserved unseen templates break positional pattern heuristics.
-3. **Early sign of generalization (provisional, n=97):** `A4` holds `86.60%` exact match and `99.32%` field accuracy on unseen `hidden_test` layouts while maintaining positive heavy-noise resilience (`M9 = +6.17%`).
+3. **SFT extraction + deterministic engine generalizes to unseen layouts:** `A4` holds `85.67%` exact match and `99.43%` field accuracy on 600 unseen `hidden_v2` invoices, where regex drops to `22.33%`.
 
 ---
 
