@@ -10,11 +10,29 @@ OLLAMA = "http://localhost:11434"
 ALLOWED_MODELS = {"qwen3.5:2b", "gemma4:e2b", "gst-audit-a4:latest", "gst-audit-a4"}  # cached / local models only; never pull
 
 
-def chat(model: str, system: str, user: str, seed: int = 0, num_ctx: int = 8192, timeout: int = 600) -> dict:
+def _inline_refs(node, defs):
+    if isinstance(node, dict):
+        if "$ref" in node:
+            return _inline_refs(defs[node["$ref"].split("/")[-1]], defs)
+        return {k: _inline_refs(v, defs) for k, v in node.items() if k not in ("$defs", "$id", "title", "description")}
+    if isinstance(node, list):
+        return [_inline_refs(v, defs) for v in node]
+    return node
+
+
+def extraction_format() -> dict:
+    """extraction.v2 JSON schema with $refs inlined, for Ollama constrained decoding (format=<schema>)."""
+    from gst_audit.schema import extraction_schema
+    s = extraction_schema()
+    return _inline_refs(s, s.get("$defs", {}))
+
+
+def chat(model: str, system: str, user: str, seed: int = 0, num_ctx: int = 8192, timeout: int = 600,
+         fmt: "str | dict" = "json") -> dict:
     if model not in ALLOWED_MODELS:
         raise ValueError(f"model {model} not in allowed cached set")
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}] if system else [{"role": "user", "content": user}]
-    body = {"model": model, "stream": False, "think": False, "format": "json", "keep_alive": "30m",
+    body = {"model": model, "stream": False, "think": False, "format": fmt, "keep_alive": "30m",
             "options": {"temperature": 0, "seed": seed, "num_ctx": num_ctx, "num_predict": 3072},
             "messages": messages}
     t0 = time.time()

@@ -55,3 +55,10 @@ results/engine_tests_junit.xml
 # Downloaded fine-tuned adapters / imported models (large, local only).
 models/
 results/stage1/*hidden*/failed_conn/
+
+# Real invoices (anonymised, hand-labelled): local only, never commit.
+data/real/
+
+# Local agent tooling (not part of the project)
+.agents/
+skills-lock.json

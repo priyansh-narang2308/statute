@@ -19,7 +19,7 @@ from gst_audit.models import Extraction
 from gst_audit.schema import validate_extraction
 
 from . import prompts
-from .llm import chat, parse_json
+from .llm import chat, extraction_format, parse_json
 from .metrics import aggregate, gold_label, label_of
 from .rules_parser import extract as rules_extract, parse_date
 
@@ -109,7 +109,7 @@ ABSTAIN_INVALID = {"verdict": "NEEDS_REVIEW", "codes": [], "needs_review": ["EXT
 
 
 def run(split: Path, ids: list[str], arm: str, model: str | None, out: Path, seed: int = 0) -> dict:
-    if arm == "A4" and not model:
+    if arm in ("A4", "A4s") and not model:
         model = "gst-audit-a4:latest"
     eng = Engine()
     (out / "raw").mkdir(parents=True, exist_ok=True)
@@ -125,11 +125,12 @@ def run(split: Path, ids: list[str], arm: str, model: str | None, out: Path, see
         elif arm == "A0":
             raw = {"content": json.dumps(rules_extract(text)), "wall_s": 0}
             rawp.write_text(json.dumps(raw))
-        elif arm == "A4":
+        elif arm in ("A4", "A4s"):
             model_name = model or "gst-audit-a4:latest"
             prompt_text = prompts.SFT_SYSTEM + "\n\nINVOICE TEXT:\n" + text
             try:  # one user turn = the exact training prompt (SFT_SYSTEM + blank line + invoice)
-                raw = chat(model_name, system="", user=prompt_text, seed=seed)
+                fmt = extraction_format() if arm == "A4s" else "json"  # A4s: schema-constrained decoding
+                raw = chat(model_name, system="", user=prompt_text, seed=seed, fmt=fmt)
             except Exception as e:  # keep the failure as data
                 raw = {"content": None, "error": repr(e)}
             raw.update(id=iid, arm=arm, model=model_name)
@@ -145,7 +146,7 @@ def run(split: Path, ids: list[str], arm: str, model: str | None, out: Path, see
         obj, valid_json = parse_json(raw.get("content"))
         row = {"id": iid, "gold_ext": gold_ext, "gold_lab": gold_label(meta), "valid_json": valid_json,
                "heavy": len(meta["noise_ops"]) >= 3, "wall_s": raw.get("wall_s")}
-        if arm in ("A0", "A3", "A3v2", "A4"):
+        if arm in ("A0", "A3", "A3v2", "A4", "A4s"):
             raw_errs = validate_extraction(obj) if obj is not None else ["no json"]
             ext = sanitize(obj) if (obj is not None and arm != "A0") else obj
             errs = validate_extraction(ext) if ext is not None else ["no json"]
@@ -187,7 +188,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", required=True)
     ap.add_argument("--ids")
-    ap.add_argument("--arm", required=True, choices=["A0", "A1", "A2", "A3", "A3v2", "A4"])
+    ap.add_argument("--arm", required=True, choices=["A0", "A1", "A2", "A3", "A3v2", "A4", "A4s"])
     ap.add_argument("--model")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()

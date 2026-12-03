@@ -1,3 +1,5 @@
+> The slide deck itself is published separately; this file is the speaker outline.
+
 # Statute: December 19 Finalist Presentation Deck
 **Adaption Adaptive Intelligence Challenge (Adaption × HackCulture 2026)**
 *Presenter:* Priyansh Narang  
@@ -11,9 +13,9 @@
 - **Badges:**
   - Adaption AutoScientist H100 Fleet (4B to 70B Parameters)
   - 14,000 Sovereign Dispute Rows Invented on Adaption Cloud (Grade A, 9.0/10)
-  - 250 Passing Pytest Unit Tests · Apache 2.0 Open Source
+  - 85.7% vs 22.3% exact match on 600 fresh unseen invoices · Apache 2.0 Open Source
 - **Speaker Script:**  
-  "Good afternoon, judges. Today, we are presenting Statute, an enterprise-grade sovereign adaptive intelligence system designed to automate Indian Goods and Services Tax compliance. Indian B2B commerce processes billions of tax invoices annually under strict statutory rules. Statute pairs fine-tuned sensory neural language models trained via Adaption AutoScientist with a zero-hallucination deterministic legal engine to eliminate tax dispute exposure."
+  "Good afternoon, judges. Today, we are presenting Statute, an enterprise-grade sovereign adaptive intelligence system designed to automate Indian Goods and Services Tax compliance. Indian B2B commerce processes billions of tax invoices annually under strict statutory rules. Statute pairs fine-tuned sensory neural language models trained via Adaption AutoScientist with a deterministic, source-cited rules engine that makes every tax decision."
 
 ---
 
@@ -37,7 +39,7 @@
   - Trigger **`81% – 100%` False Positive Rates** on completely clean invoices.
   - Language models suffer from numerical hallucination, arithmetic inconsistency, and ignorance of gazette effective dates.
 - **Why Classical Regex Breaks:**
-  - Classical regex (`A0`) achieves 78% on memorized synthetic templates, but collapses to **`17.5%` on unseen hidden test splits** and **`0.0%` exact match on real-world commercial ERP formats**.
+  - Classical regex (`A0`) achieves 78% on memorized synthetic templates, but collapses to **`22.3%` on 600 fresh unseen invoices** and **`0.0%` exact match on our synthetic ERP-style stress set**.
 - **Speaker Script:**  
   "The obvious developer reaction is: 'Can't we just prompt GPT-4 or Gemma to audit the invoice?' The answer is an empirical NO. Untuned models hallucinate calculations, invent fictional tax rates, and trigger up to a 100% false positive rate on perfectly compliant invoices. Conversely, hardcoded regex parsers fail the moment an ERP layout shifts. We needed a fundamentally different architecture."
 
@@ -56,7 +58,7 @@
     4. Rate-change time-of-supply rules under CGST Section 14, including the statutory 4-working-day bank credit proviso.
     5. Clean abstention: Outputs `NEEDS_REVIEW` or `OUT_OF_SCOPE` when facts are insufficient.
 - **Speaker Script:**  
-  "Statute decouples sensory parsing from legal adjudication. The language model is never asked to calculate tax liability or cite legal sections. The model's sole job is high-fidelity sensory extraction into typed schemas. Every mathematical calculation, tax rate, and statutory rule is adjudicated deterministically by a verified engine grounded directly in official CBIC gazettes. This guarantees mathematical zero hallucination."
+  "Statute decouples sensory parsing from legal adjudication. The language model is never asked to calculate tax liability or cite legal sections. The model's sole job is high-fidelity sensory extraction into typed schemas. Every mathematical calculation, tax rate, and statutory rule is adjudicated deterministically by a verified engine grounded directly in official CBIC gazettes. The model never invents a rate or a rule: those come only from the engine."
 
 ---
 
@@ -101,7 +103,7 @@
   - **M2 Required Statutory Field F1:** Regex `61.60%` vs Fine-Tuned `100.00%` (**+38.40 pp**).
   - **M4 Exact Match:** Regex `0.00%` vs Fine-Tuned `31.43%` (**+31.43 pp**).
 - **Speaker Script:**  
-  "To prove real-world viability, we tested Statute on thirty-five commercial invoice formats from real Indian ERPs. Classical regex collapsed to 43% field accuracy and zero percent exact match. Our fine-tuned model achieved 91% field accuracy and a perfect 100% F1 score on mandatory statutory fields. It never drops a compliance field."
+  "To prove real-world viability, we built a synthetic stress set of thirty-five invoices modelled on common Indian ERP layouts. Classical regex collapsed to 43% field accuracy and zero percent exact match. Our fine-tuned model achieved 91% field accuracy and a perfect 100% F1 score on mandatory statutory fields. It never drops a compliance field."
 
 ---
 
@@ -122,19 +124,19 @@
 
 ## Slide 9: Verification, Reproducibility & Open Source
 - **Engineering Rigor:**
-  - **250 Passing Pytest Tests** in 7 seconds covering golden legal matrices, SHA-256 rate table integrity, and API contracts.
-  - **Zero Data Leakage:** Independent `Generator A` and `Verifier B` with 1.0 agreement. Held-out test sets never leave local disk.
+  - **260+ Passing Pytest Tests** in about 10 seconds covering golden legal matrices, SHA-256 rate table integrity, and API contracts.
+  - **Independent labels:** `Generator A` and `Verifier B` agree 1.0. Held-out sets are never trained on or uploaded; after an earlier split was exposed by mistake, we retired it and evaluated on a fresh one (`hidden_v2`).
   - **1-Click Cloud Reproducibility:** Runnable Kaggle and Google Colab notebook ([notebooks/statute_interactive_audit_demo.ipynb](file:///Users/priyanshnarang/Developer/adaption-hack/notebooks/statute_interactive_audit_demo.ipynb)) running out of the box with zero setup.
   - **Permissive Open Source:** Licensed under Apache 2.0.
 - **Speaker Script:**  
-  "Every claim we make is independently verifiable. Statute includes two hundred and fifty passing unit tests. Any judge can open our Kaggle demo notebook right now and run live inference with a single click. The code, datasets, and models are fully open source."
+  "Every claim we make is independently verifiable. Statute includes over two hundred and sixty passing unit tests. Any judge can open our Kaggle demo notebook right now and run live inference with a single click. The code, datasets, and models are fully open source."
 
 ---
 
 ## Slide 10: Conclusion & Commercial Vision
 - **Summary:**
-  - Sovereign, zero-hallucination tax compliance powered by Adaption AutoScientist.
-  - 91.7% vs 78.3% on dev; regex 17.5% on unseen layouts; A4 85.7% vs regex 22.3% on 600 fresh unseen invoices (+63.3 pp, 95% CI +59.2 to +67.5).
+  - Local, rule-grounded tax compliance powered by Adaption AutoScientist.
+  - 91.7% vs 78.3% on dev; A4 85.7% vs regex 22.3% on 600 fresh unseen invoices (+63.3 pp, 95% CI +59.2 to +67.5).
   - Complete legal document automation with Form GST DRC-01A.
 - **Future Expansion:**
   - Integration with GSTN API / e-Invoice portal (IRN/QR code verification).
