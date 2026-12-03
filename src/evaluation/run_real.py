@@ -7,7 +7,7 @@ Layout:
 
 usage:
   python -m evaluation.run_real draft     # write DRAFT labels from model+engine, for a human to check and correct
-  python -m evaluation.run_real eval      # score A0 (regex) vs A4s (fine-tuned, constrained) on REVIEWED labels only
+  python -m evaluation.run_real eval      # score A0 (regex) vs A4 (fine-tuned) on REVIEWED labels only
 
 A draft label (draft: true) is never scored: a human must check it against docs/RULES.md and set draft to false.
 Only aggregate metrics are written to results/real/ (no invoice text).
@@ -24,7 +24,7 @@ from gst_audit.models import Extraction
 from gst_audit.schema import validate_extraction
 
 from . import prompts
-from .llm import chat, extraction_format, parse_json
+from .llm import chat, parse_json
 from .metrics import label_of
 from .rules_parser import extract as rules_extract
 from .run_headroom import sanitize
@@ -40,7 +40,7 @@ def predict(arm: str, text: str) -> dict:
     if arm == "A0":
         obj = rules_extract(text)
     else:
-        raw = chat("gst-audit-a4:latest", "", prompts.SFT_SYSTEM + "\n\nINVOICE TEXT:\n" + text, fmt=extraction_format())
+        raw = chat("gst-audit-a4:latest", "", prompts.SFT_SYSTEM + "\n\nINVOICE TEXT:\n" + text, fmt="json")
         obj, _ = parse_json(raw.get("content"))
         obj = sanitize(obj) if obj is not None else None
     if obj is None or validate_extraction(obj):
@@ -58,7 +58,7 @@ def draft() -> None:
         p = REAL / "labels" / f"{iid}.json"
         if p.exists():
             continue
-        lab = predict("A4s", (REAL / "texts" / f"{iid}.txt").read_text())
+        lab = predict("A4", (REAL / "texts" / f"{iid}.txt").read_text())
         p.write_text(json.dumps({**lab, "reviewed_by": None, "draft": True}, indent=1))
         print("draft", iid, lab["verdict"])
 
@@ -81,7 +81,7 @@ def evaluate() -> dict:
         g = {k: sorted(gold.get(k, [])) if k != "verdict" else gold["verdict"] for k in ("verdict", "codes", "needs_review", "out_of_scope")}
         text = (REAL / "texts" / f"{iid}.txt").read_text()
         row = {"id": iid}
-        for arm in ("A0", "A4s"):
+        for arm in ("A0", "A4"):
             p = predict(arm, text)
             row[arm] = {"exact": p == g, "verdict_ok": p["verdict"] == g["verdict"]}
         rows.append(row)
@@ -90,8 +90,8 @@ def evaluate() -> dict:
     out = {"n": len(rows)}
     for k in ("exact", "verdict_ok"):
         a = [float(r["A0"][k]) for r in rows]
-        c = [float(r["A4s"][k]) for r in rows]
-        out[k] = {"A0": round(sum(a) / len(a), 4), "A4s": round(sum(c) / len(c), 4),
+        c = [float(r["A4"][k]) for r in rows]
+        out[k] = {"A0": round(sum(a) / len(a), 4), "A4": round(sum(c) / len(c), 4),
                   "delta": round((sum(c) - sum(a)) / len(a), 4), "delta_ci95": _ci([y - x for x, y in zip(a, c)])}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "metrics.json").write_text(json.dumps(out, indent=1))

@@ -14,7 +14,13 @@ def _inline_refs(node, defs):
     if isinstance(node, dict):
         if "$ref" in node:
             return _inline_refs(defs[node["$ref"].split("/")[-1]], defs)
-        return {k: _inline_refs(v, defs) for k, v in node.items() if k not in ("$defs", "$id", "title", "description")}
+        out = {k: _inline_refs(v, defs) for k, v in node.items()
+               if k != "properties" and k not in ("$defs", "$id", "title", "description")}
+        if isinstance(node.get("properties"), dict):  # property NAMES (e.g. a line's "description") are kept
+            out["properties"] = {k: _inline_refs(v, defs) for k, v in node["properties"].items()}
+        if isinstance(out.get("properties"), dict):  # every key must be emitted (null allowed), else decoding stops early
+            out["required"] = list(out["properties"])
+        return out
     if isinstance(node, list):
         return [_inline_refs(v, defs) for v in node]
     return node
@@ -23,8 +29,35 @@ def _inline_refs(node, defs):
 def extraction_format() -> dict:
     """extraction.v2 JSON schema with $refs inlined, for Ollama constrained decoding (format=<schema>)."""
     from gst_audit.schema import extraction_schema
+    from .prompts import EXTRACT_TEMPLATE
     s = extraction_schema()
-    return _inline_refs(s, s.get("$defs", {}))
+    template = json.loads(json.dumps(EXTRACT_TEMPLATE))
+    template["lines"] = [dict.fromkeys(TRAINED_LINE_ORDER)]  # order of a line in the SFT targets
+    return _order_like(_inline_refs(s, s.get("$defs", {})), template)
+
+
+TRAINED_LINE_ORDER = ["description", "hsn", "qty", "unit", "unit_price", "discount", "taxable_value",
+                      "cgst_rate", "cgst_amount", "sgst_rate", "sgst_amount", "utgst_rate", "utgst_amount",
+                      "igst_rate", "igst_amount"]
+
+
+def _order_like(schema, template):
+    """Constrained decoding emits keys in schema order: use the training-target order (EXTRACT_TEMPLATE)."""
+    if isinstance(template, list) and template:
+        template = template[0]
+    if not isinstance(schema, dict) or not isinstance(template, dict):
+        return schema
+    for k in ("anyOf", "oneOf"):
+        if k in schema:
+            schema[k] = [_order_like(x, template) for x in schema[k]]
+    if "items" in schema:
+        schema["items"] = _order_like(schema["items"], template)
+    props = schema.get("properties")
+    if isinstance(props, dict):
+        keys = [k for k in template if k in props] + [k for k in props if k not in template]
+        schema["properties"] = {k: _order_like(props[k], template.get(k)) for k in keys}
+        schema["required"] = keys
+    return schema
 
 
 def chat(model: str, system: str, user: str, seed: int = 0, num_ctx: int = 8192, timeout: int = 600,

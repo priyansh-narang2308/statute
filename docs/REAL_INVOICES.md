@@ -49,6 +49,6 @@ A labeller who doesn't trust the draft should label from scratch. The score is o
 PYTHONPATH=src python -m evaluation.run_real eval
 ```
 
-This scores regex rules (A0) against the fine-tuned constrained model (A4s) on reviewed labels only. It reports exact-match and verdict accuracy, with paired 95% CIs, and writes only aggregate numbers to `results/real/metrics.json`.
+This scores regex rules (A0) against the fine-tuned model (A4) on reviewed labels only. It reports exact-match and verdict accuracy, with paired 95% CIs, and writes only aggregate numbers to `results/real/metrics.json`.
 
 Report the result as it comes out, including if it is worse than the synthetic numbers.
