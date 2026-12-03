@@ -164,6 +164,7 @@ class Gen:
         self.rng = random.Random(seed)
         self.split = split
         self.hidden = split == "hidden_test"
+        self.renderer = render.render  # swappable: scripts/build_ood_layouts.py uses unseen layouts
 
     # ---- parties
     def _party(self, state: str, firm_b=None):
@@ -376,7 +377,7 @@ class Gen:
 
         for k in ("_grand_delta", "_words_delta", "_touched"):
             facts.pop(k, None)
-        template_id, text = render.render(facts, r, hidden=self.hidden)
+        template_id, text = self.renderer(facts, r, hidden=self.hidden)
         text, noise_ops = apply_noise(text, r, heavy=r.random() < 0.3)
         meta = {
             "split": self.split, "scenario": scen, "template_id": template_id, "noise_ops": noise_ops,

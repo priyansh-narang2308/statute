@@ -156,3 +156,19 @@ For evaluation without local dependencies or GPU setup, we authored and validate
 ## Negative result: schema-constrained decoding (A4s)
 
 About 30% of raw A4 outputs fail the schema before the deterministic `sanitize` repair (mostly `doc_type: "GST_TAX_INVOICE"` and a `quantity` key). We tried forcing valid output with Ollama's JSON-schema `format` (arm `A4s` in `evaluation.run_headroom`, with every key required and in training order). Raw validity went to 100%, but on dev invoices accuracy dropped: in a spot check of 5 dev invoices that unconstrained A4 gets all right, A4s got 2 of 5; after reordering keys to match training it recovered only 1 of the 3 it missed. Typical errors were HSN emitted as null and wrong quantities. We kept unconstrained A4 plus `sanitize`, and we report raw validity as measured. A4s was not run on hidden_v2.
+
+## Stress test: unseen invoice layouts (`ood_layouts`)
+
+Every earlier split uses the same family of text templates. To test layout transfer we wrote 8 new layouts (`src/gen/render_ood.py`) that never appear in train, dev or hidden data: marketplace-style table, ERP grid with HSN summary, e-invoice-style sectioned print, professional-services letter, ERP key=value export, two-column header, Hindi-English bilingual, and a bill-summary statement. Facts and labels come from the same generator (fresh seed 7171), so labels stay valid; the independent verifier agrees 1.0. All invoices are synthetic.
+
+| Metric (n=100) | A0 regex | A4 fine-tuned | Delta (95% paired CI) |
+|---|---|---|---|
+| Invoice exact | 5% | 41% | +36 pp [+26, +46] |
+| Verdict accuracy | 42% | 67% | +25 pp [+17, +33] |
+| Field accuracy | 47.9% | 96.4% | |
+| False-negative rate | 0% | 0% | |
+| False-positive rate | 100% | 68.6% | |
+
+The model reads nearly every field correctly but, on unfamiliar layouts, sometimes leaves a unit of measure or the grand total empty; the deterministic engine then reports "missing field" issues the invoice does not have. It still never misses a real issue. Broader layout diversity in training is the obvious next step; we did not tune anything on this set.
+
+Disclosure: in a first run, one layout was headed "e-Invoice" although those invoices carry no IRN, which made the model (reasonably) flag them as e-invoices. We corrected that heading, regenerated the set and re-ran both arms from scratch; the numbers above are from that second run. The first run gave A4 41% exact, 63% verdict.

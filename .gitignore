@@ -62,3 +62,4 @@ data/real/
 # Local agent tooling (not part of the project)
 .agents/
 skills-lock.json
+results/stage1/*ood_layouts*/raw/
