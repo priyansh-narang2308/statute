@@ -31,7 +31,6 @@ venv/
 
 # ---- Secrets and local config ----
 .env
-.env.*
 *.key
 .claude/settings.local.json
 
