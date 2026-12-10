@@ -330,7 +330,7 @@ print_audit_dossier("Custom User Invoice Audit", custom_res)""")
 | **Frozen Dev** | `n=120` | `78.33%` | **`91.67%`** | **+13.34 pp** | `95.83%` verdict accuracy, `0.0%` false negatives |
 | **Unseen Held-Out (`hidden_v2`)** | `n=600` | `22.33%` | **`85.67%`** | **+63.33 pp** | 95% CI +59.2 to +67.5 |
 | **Synthetic ERP-style (`dev_wild`)** | `n=35` | `0.00%` | **`31.43%`** | **+31.43 pp** | 7 sectors, 5 ERP formats (Tally, Zoho, SAP, Marg, Busy) |
-| **M1 Field Accuracy (`dev_wild`)** | `n=35` | `43.64%` | **`90.97%`** | **+47.33 pp** | Recovers from split headers and multi-column tables |
+| **Unseen layouts (`ood_layouts`)** | `n=100` | `5.00%` | **`41.00%`** | **+36.00 pp** | 8 never-seen layouts, 95% CI +26 to +46, 0% false negatives |\n| **M1 Field Accuracy (`dev_wild`)** | `n=35` | `43.64%` | **`90.97%`** | **+47.33 pp** | Recovers from split headers and multi-column tables |
 | **M2 Required Field F1 (`dev_wild`)** | `n=35` | `61.60%` | **`100.00%`** | **+38.40 pp** | Never drops Rule 46 mandatory compliance particulars |
 
 ---
