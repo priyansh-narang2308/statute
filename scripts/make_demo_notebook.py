@@ -98,7 +98,7 @@ from evaluation.rules_parser import extract as rules_extract
 
 # Initialize deterministic statutory legal engine
 ENGINE = Engine(config=Config(fictional_mode=False))
-print(f"[OK] Deterministic Legal Engine Initialized | Engine Version: {ENGINE.config.fictional_mode}")
+print(f"[OK] Deterministic Legal Engine Initialized | fictional GSTINs allowed: {ENGINE.cfg.fictional_mode}")
 print("[OK] Rate table loaded with verified HSN families: 2523, 3208, 3917, 7318, 8481, 8544, 4012")""")
 
     # Cell 3: Neural Model Option
